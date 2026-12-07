@@ -1,0 +1,6 @@
+[
+  {"id": "ORD-1001", "customer": "Dana Ruiz", "date": "2026-09-22", "total": 2400.00, "item": "Annual Team plan (50 seats)"},
+  {"id": "ORD-1002", "customer": "Priya Shah", "date": "2026-11-28", "total": 49.00, "item": "Pro plan, monthly"},
+  {"id": "ORD-1003", "customer": "Leo Martin", "date": "2026-11-20", "total": 40.00, "item": "Add-on: extra storage"},
+  {"id": "ORD-1004", "customer": "Mei Chen", "date": "2026-10-25", "total": 380.00, "item": "Team plan, quarterly"}
+]

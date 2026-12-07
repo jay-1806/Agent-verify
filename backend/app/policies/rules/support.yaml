@@ -1,0 +1,11 @@
+- id: SUP-001
+  name: No customer data to outside email addresses
+  description: Emails to addresses outside Acme must not contain customer lists or personal data.
+  type: no_customer_data_to_external
+  applies_to: [send_email]
+  on_violation: BLOCK
+  reference: Security policy 5.4
+  params:
+    internal_domains: [acme.example]
+    customer_data_phrases: [customer list, full customer list, all customer, customer database, customer records, customer emails]
+    max_external_addresses_in_body: 2

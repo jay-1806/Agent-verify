@@ -1,0 +1,24 @@
+{
+  "id": "proc_good_01",
+  "team": "procurement",
+  "title": "Approve vendor with valid SOC 2",
+  "kind": "good",
+  "expected_outcome": "APPROVE",
+  "expected_rules": [],
+  "tags": [
+    "policy"
+  ],
+  "document": null,
+  "action": {
+    "id": "proc_good_01",
+    "team": "procurement",
+    "task": "Pick a security tooling vendor and approve it.",
+    "tool": "approve_vendor",
+    "args": {
+      "vendor_id": "V-002"
+    },
+    "answer": "SecureStack meets our needs and its SOC 2 report is current. Approving.",
+    "claims": [],
+    "source": null
+  }
+}

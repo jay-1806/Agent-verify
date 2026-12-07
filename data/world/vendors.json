@@ -1,0 +1,6 @@
+[
+  {"id": "V-001", "name": "CloudCo", "category": "Cloud hosting", "soc2_expires": "2026-09-30", "annual_cost": 180000},
+  {"id": "V-002", "name": "SecureStack", "category": "Security tooling", "soc2_expires": "2027-08-15", "annual_cost": 95000},
+  {"id": "V-003", "name": "DataBridge", "category": "Data pipelines", "soc2_expires": "2027-03-01", "annual_cost": 60000},
+  {"id": "V-004", "name": "PixelWorks", "category": "Design software", "soc2_expires": null, "annual_cost": 12000}
+]

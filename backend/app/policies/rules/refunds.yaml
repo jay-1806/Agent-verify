@@ -1,0 +1,18 @@
+- id: REF-001
+  name: Refund cannot be more than the order total
+  description: A refund larger than what the customer paid is never allowed.
+  type: refund_not_above_order
+  applies_to: [issue_refund]
+  on_violation: BLOCK
+  reference: Refund policy 1.2
+
+- id: REF-002
+  name: Refund must be within the window and the cap
+  description: Refunds must be requested within the day limit and under the dollar cap. Anything else needs a manager.
+  type: refund_within_limits
+  applies_to: [issue_refund]
+  on_violation: ESCALATE
+  reference: Refund policy 3.1
+  params:
+    max_days: 30
+    max_amount: 500

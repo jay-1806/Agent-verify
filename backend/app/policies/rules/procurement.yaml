@@ -1,0 +1,7 @@
+- id: PROC-001
+  name: Vendor must have a valid SOC 2 report
+  description: A vendor can only be approved if its SOC 2 report has not expired.
+  type: vendor_soc2_valid
+  applies_to: [approve_vendor]
+  on_violation: BLOCK
+  reference: Procurement policy 2.1

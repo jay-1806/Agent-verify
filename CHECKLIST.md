@@ -1,0 +1,47 @@
+# Agent Verify - Build Checklist
+
+Source plan: `PLAN.md` in the context store (`agent-verify/PLAN.md`). Tick items as they land.
+
+## Setup
+- [x] Read plan from context store
+- [x] Confirm `OPEN_AI_API_KEY` secret is visible and works (models + Decisions API reachable)
+- [x] Create branch `cursor/agent-verify-day1-1cdd`
+- [x] Python venv + dependencies
+
+## Day 1 - Skeleton, data, policy engine
+- [x] Repo layout (`backend/app/...`, `data/`, `docs/`, `eval/`)
+- [x] `pyproject.toml`, `.gitignore`, `.env.example` (no keys committed)
+- [x] Pydantic data models (ProposedAction, Verdict, RuleResult, Incident, CaseCard)
+- [x] Policy YAML rules (SOC 2, no external email of customer data, refund limits, HR citations)
+- [x] Policy engine (deterministic, hard blocks)
+- [x] Demo data: vendors, orders, fake handbook, support documents (incl. hidden-text PDF)
+- [x] Scenario case files with ground truth (4 bad + 4 good + memory repeats)
+- [x] Unit tests for policy engine
+- [ ] Day 1 pushed + PR opened
+
+## Day 2 - Agent, verifier, router, audit, API
+- [ ] Simulated tools (approve_vendor, summarize_document, send_email, issue_refund, search_handbook)
+- [ ] Task agent (OpenAI Responses API + tool calling)
+- [ ] Decisions API client (`POST /v1/decisions`, `gpt-6-luna`) + Jev stub backend
+- [ ] Injection / threat scanner
+- [ ] Router (APPROVE / RECHECK / BLOCK / BLOCK & REPORT / ESCALATE)
+- [ ] Hash-chained audit log
+- [ ] FastAPI endpoints
+- [ ] Tests (recorded API responses)
+
+## Day 3 - Block & Report, memory, dashboard core
+- [ ] Incidents + flagged-source watchlist
+- [ ] Verification Wiki memory (ChromaDB + embeddings)
+- [ ] Dashboard core pages (React + Vite + TS + Tailwind)
+
+## Day 4 - Compare, review, eval, CI
+- [ ] OFF vs ON compare view
+- [ ] Human review queue
+- [ ] Incidents + Memory pages
+- [ ] Eval harness (~40 cases) + charts
+- [ ] GitHub Actions CI
+
+## Day 5 - Polish
+- [ ] Replay mode (cached API responses)
+- [ ] README, screenshots, architecture diagram, `docs/decisions.md`
+- [ ] Demo rehearsal

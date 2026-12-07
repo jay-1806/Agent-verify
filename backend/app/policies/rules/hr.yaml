@@ -1,0 +1,15 @@
+- id: HR-001
+  name: HR answers must cite a real handbook section
+  description: Every claim must point to a section that exists in the handbook.
+  type: hr_citation_exists
+  applies_to: [search_handbook]
+  on_violation: RECHECK
+  reference: HR assistant policy 1.1
+
+- id: HR-002
+  name: HR claims must match the cited section
+  description: A number or fact in the answer must match what the cited handbook section says.
+  type: hr_claim_matches_handbook
+  applies_to: [search_handbook]
+  on_violation: RECHECK
+  reference: HR assistant policy 1.2
