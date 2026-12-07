@@ -4,24 +4,26 @@ import { Link } from 'react-router-dom'
 import { api, type ActivityRow, type RunResult } from '../api'
 import { ResultView } from '../components/ResultView'
 import { DOMAINS, domainLabel, SOURCE_LABEL } from '../domains'
-import { Empty, OutcomePill, PageHeader, Panel, Skeleton, ms, when } from '../ui'
+import { Empty, LoadError, OutcomePill, PageHeader, Panel, Skeleton, ms, when } from '../ui'
 
 const select = 'rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm'
 
 export default function ActivityPage() {
   const [rows, setRows] = useState<ActivityRow[] | null>(null)
+  const [error, setError] = useState<string | null>(null)
   const [outcome, setOutcome] = useState('')
   const [team, setTeam] = useState('')
   const [source, setSource] = useState('')
   const [open, setOpen] = useState<RunResult | null>(null)
+  const [reload, setReload] = useState(0)
 
   useEffect(() => {
     const p: Record<string, string> = {}
     if (outcome) p.outcome = outcome
     if (team) p.team = team
     if (source) p.source = source
-    api.activity(p).then(setRows)
-  }, [outcome, team, source])
+    api.activity(p).then((data) => { setError(null); setRows(data) }).catch((e) => setError((e as Error).message || 'Internal Server Error'))
+  }, [outcome, team, source, reload])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
@@ -48,7 +50,7 @@ export default function ActivityPage() {
         </select>
       </div>
 
-      {!rows ? <Skeleton className="h-64" /> : rows.length === 0 ? (
+      {error ? <LoadError message={error} onRetry={() => setReload((n) => n + 1)} /> : !rows ? <Skeleton className="h-64" /> : rows.length === 0 ? (
         <Empty title="No activity matches" action={<Link to="/sandbox" className="font-semibold text-brand underline">Try the sandbox</Link>}>
           Checked actions appear here as soon as an agent or the sandbox asks Agent Verify.
         </Empty>

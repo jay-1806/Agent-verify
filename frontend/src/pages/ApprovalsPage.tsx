@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, type ReviewItem } from '../api'
 import { domainLabel, SOURCE_LABEL } from '../domains'
-import { Button, Empty, PageHeader, Panel, Pill, Skeleton, useToast, when } from '../ui'
+import { Button, Empty, LoadError, PageHeader, Panel, Pill, Skeleton, useToast, when } from '../ui'
 
 function Pending({ item, onDone }: { item: ReviewItem; onDone: () => void }) {
   const toast = useToast()
@@ -64,9 +64,18 @@ function Pending({ item, onDone }: { item: ReviewItem; onDone: () => void }) {
 
 export default function ApprovalsPage() {
   const [items, setItems] = useState<ReviewItem[] | null>(null)
-  const load = () => api.reviews().then(setItems)
+  const [error, setError] = useState<string | null>(null)
+  const load = () => api.reviews().then((data) => { setError(null); setItems(data) }).catch((e) => setError((e as Error).message || 'Internal Server Error'))
   useEffect(() => { load() }, [])
 
+  if (error) {
+    return (
+      <>
+        <PageHeader title="Approvals" intro="Actions that broke a limit or could not be trusted wait here for a person. Your decision is logged and remembered for similar cases." />
+        <LoadError message={error} onRetry={() => { setItems(null); load() }} />
+      </>
+    )
+  }
   if (!items) return <Skeleton className="h-64" />
   const pending = items.filter((i) => i.status === 'pending')
   const done = items.filter((i) => i.status !== 'pending')

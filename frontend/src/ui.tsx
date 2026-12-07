@@ -143,6 +143,14 @@ export function Empty({ title, children, action }: { title: string; children?: R
   )
 }
 
+export function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <Empty title="This page could not be loaded" action={<Button onClick={onRetry}>Try again</Button>}>
+      {message}
+    </Empty>
+  )
+}
+
 export function Callout({ tone = 'warn', children }: { tone?: 'warn' | 'bad' | 'brand'; children: ReactNode }) {
   const t = { warn: 'bg-warn-soft text-warn', bad: 'bg-bad-soft text-bad', brand: 'bg-brand-soft text-brand-deep' }[tone]
   return (

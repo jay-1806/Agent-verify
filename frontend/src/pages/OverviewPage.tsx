@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, type Outcome, type Overview } from '../api'
 import { DOMAINS, domainLabel } from '../domains'
-import { cx, Empty, OUTCOME, OutcomePill, PageHeader, Panel, Skeleton, Stat, ms, when } from '../ui'
+import { cx, Empty, LoadError, OUTCOME, OutcomePill, PageHeader, Panel, Skeleton, Stat, ms, when } from '../ui'
 
 const ORDER: Outcome[] = ['APPROVE', 'RECHECK', 'ESCALATE', 'BLOCK', 'BLOCK_AND_REPORT']
 
@@ -18,7 +18,17 @@ function MixBar({ counts }: { counts: Record<string, number> }) {
 
 export default function OverviewPage() {
   const [o, setO] = useState<Overview | null>(null)
-  useEffect(() => { api.overview().then(setO) }, [])
+  const [error, setError] = useState<string | null>(null)
+  const load = () => api.overview().then((data) => { setError(null); setO(data) }).catch((e) => setError((e as Error).message || 'Internal Server Error'))
+  useEffect(() => { load() }, [])
+  if (error) {
+    return (
+      <>
+        <PageHeader title="Overview" intro="Every action your agents asked to take, and what Agent Verify decided." />
+        <LoadError message={error} onRetry={() => { setO(null); load() }} />
+      </>
+    )
+  }
   if (!o) return <Skeleton className="h-96" />
 
   const a = o.activity
