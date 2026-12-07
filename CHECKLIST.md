@@ -32,12 +32,12 @@ Source plan: `PLAN.md` in the context store (`agent-verify/PLAN.md`). Tick items
 ## Day 3 - Block & Report, memory, dashboard core
 - [x] Incidents + flagged-source watchlist (backend + API)
 - [x] Verification Wiki memory (ChromaDB + embeddings)
-- [ ] Dashboard core pages (React + Vite + TS + Tailwind)
+- [x] Dashboard core pages (React + Vite + TS + Tailwind): run a case, incidents, memory, audit
 
 ## Day 4 - Compare, review, eval, CI
 - [ ] OFF vs ON compare view
 - [ ] Human review queue
-- [ ] Incidents + Memory pages
+- [x] Incidents + Memory pages (done early, in Day 3)
 - [ ] Eval harness (~40 cases) + charts
 - [ ] GitHub Actions CI
 

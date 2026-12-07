@@ -5,12 +5,26 @@ from functools import lru_cache
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from pydantic import BaseModel
 
 from ..cases import load_cases
-from ..config import get_settings
+from ..config import ROOT, get_settings
 from ..models import ProposedAction, Verdict
 from ..pipeline import AgentVerifyService, RunResult, build_service
+
+
+class SPAStaticFiles(StaticFiles):
+    """Serves the dashboard and falls back to index.html so page reloads on /incidents etc. work."""
+
+    async def get_response(self, path, scope):
+        try:
+            return await super().get_response(path, scope)
+        except StarletteHTTPException as err:
+            if err.status_code == 404 and not path.startswith("api"):
+                return await super().get_response("index.html", scope)
+            raise
 
 
 class RunRequest(BaseModel):
@@ -119,6 +133,10 @@ def create_app() -> FastAPI:
     def demo_reset(service: AgentVerifyService = Depends(get_service)):
         service.reset_demo_state()
         return {"ok": True}
+
+    dist = ROOT / "frontend" / "dist"
+    if dist.exists():
+        app.mount("/", SPAStaticFiles(directory=dist, html=True), name="dashboard")
 
     return app
 

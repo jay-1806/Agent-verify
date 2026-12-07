@@ -21,6 +21,13 @@ pytest
 uvicorn app.api.main:app --app-dir backend --reload   # API at http://localhost:8000/docs
 ```
 
+Dashboard (needs Node 20+):
+
+```bash
+cd frontend && npm install && npm run dev      # http://localhost:5173 (proxies /api to :8000)
+cd frontend && npm run build                   # the API then also serves the dashboard at :8000
+```
+
 Saved OpenAI responses live in `data/replay/`, so tests and demos work with no key and no internet.
 Set `AV_REPLAY_MODE=live` to always call OpenAI, or `auto` (default) to call it only for new requests.
 
