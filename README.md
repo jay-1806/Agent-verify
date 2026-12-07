@@ -36,7 +36,7 @@ Full verification costs about $0.00015 and 217 ms per case. Thresholds were tune
 
 ![Results](docs/results/accuracy_and_false_approvals.png)
 
-Test run: [docs/screenshots/tests-passing.png](docs/screenshots/tests-passing.png) (251 tests).
+Test run: [docs/screenshots/tests-passing.png](docs/screenshots/tests-passing.png) (257 tests).
 
 ## Setup
 
