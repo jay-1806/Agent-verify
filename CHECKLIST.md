@@ -59,3 +59,13 @@ Source plan: `PLAN.md` in the context store (`agent-verify/PLAN.md`). Tick items
 - [x] 10 featured scenarios (30 more behind a toggle), guided demo
 - [x] Results page in plain words with a live "run all 40" panel
 - [x] Mobile layout (scenario picker becomes a dropdown)
+
+## Product pass (after second round of feedback)
+- [x] Professional navigation: Overview, Activity, Approvals, Incidents, Policies, Sandbox, Connect, Audit log
+- [x] One action button ("Ask Agent Verify"); no scripted/live or on/off toggles
+- [x] New domains: payments, access, data exports (25 new scenarios, 65 total)
+- [x] Public API (`/api/v1/verify`, approvals, optional API key), Python client, MCP server with guarded tools
+- [x] Activity record, Overview, Policies page (rules on/off, confidence thresholds)
+- [x] Custom action check with PDF upload (hidden text detected)
+- [x] Integration guide with an honest note on enforcement and on ChatGPT and Claude
+- [ ] Real systems of record, users and roles, SSO (next)

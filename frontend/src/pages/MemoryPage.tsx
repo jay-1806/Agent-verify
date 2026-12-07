@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, type Card as CardT, type MemoryStats } from '../api'
 import { Empty, PageHeader, Panel, Pill, Skeleton, Stat, money, ms, when } from '../ui'
 
-export default function MemoryPage() {
+export default function MemoryPage({ embedded = false }: { embedded?: boolean }) {
   const [cards, setCards] = useState<CardT[] | null>(null)
   const [stats, setStats] = useState<MemoryStats | null>(null)
   useEffect(() => {
@@ -14,7 +14,11 @@ export default function MemoryPage() {
   if (!cards || !stats) return <Skeleton className="h-64" />
   return (
     <>
-      <PageHeader title="Memory" intro="Agent Verify remembers past cases as short cards. Memory can make blocking faster and checks cheaper, but it never approves anything on its own. Rules always run." />
+      {embedded ? (
+        <p className="mb-5 max-w-3xl text-muted">Agent Verify remembers past cases as short cards. Memory can make blocking faster and checks cheaper, but it never approves anything on its own. Rules always run.</p>
+      ) : (
+        <PageHeader title="Case memory" intro="Agent Verify remembers past cases as short cards. Memory can make blocking faster and checks cheaper, but it never approves anything on its own. Rules always run." />
+      )}
       <Panel className="mb-6 grid grid-cols-2 gap-6 p-6 md:grid-cols-5">
         <Stat value={stats.cards} label="Cards saved" />
         <Stat value={`${Math.round(stats.hit_rate * 100)}%`} label="Reused" note={`${stats.hits} of ${stats.lookups} lookups`} />
@@ -23,7 +27,7 @@ export default function MemoryPage() {
         <Stat value={money(stats.saved_usd)} label="Money saved" />
       </Panel>
       {cards.length === 0 ? (
-        <Empty title="Memory is empty" action={<Link to="/" className="font-semibold text-brand underline">Run a scenario</Link>}>
+        <Empty title="Memory is empty" action={<Link to="/sandbox" className="font-semibold text-brand underline">Try the sandbox</Link>}>
           Every checked case becomes a card, so a repeat can be handled faster.
         </Empty>
       ) : (

@@ -45,6 +45,15 @@ Every API response is saved by request hash in `data/replay/`. Tests, the evalua
 ## Graceful when the AI check cannot run
 If there is no key, no internet, or no saved answer for a request, the evidence check cannot run. The pipeline does not fail. Rules and the threat scan still decide, and anything that would have needed the AI check goes to the review queue with a plain reason. The live agent says clearly that it needs a key. A `.env` file at the repo root is loaded for `OPENAI_API_KEY`.
 
+## From a demo to a product
+Early versions showed four sample teams and a "demo" page. The product shape is now:
+- **A service agents call**, not a script that runs scenarios. `POST /api/v1/verify` is the contract; the Python client and the MCP server are thin layers on it.
+- **MCP guarded tools for enforcement.** An agent that is merely told to ask can skip the question. Giving it only guarded tools (or wrapping the real function) puts Agent Verify in the only path to the action. `verify_action` exists too, and is documented as advice, not a lock.
+- **Every check is recorded** (Activity, Overview) whoever asked: sandbox, API or MCP.
+- **Policies are visible and controllable.** Rules can be switched off, confidence thresholds changed, both written to the audit log.
+- **Realistic domains.** Payments (duplicate invoices, overpayment, recent bank change, spoofed bank account), access (contractors, tickets, admin roles) and data exports (personal data leaving the company, huge exports) joined procurement, refunds, support and HR. These are the actions where an agent mistake costs money or leaks data. Invoice, ticket and request PDFs hide instructions the way real business-email-compromise and prompt-injection attacks do.
+- **Custom checks with a PDF** so a reviewer can try their own case instead of only prepared ones.
+
 ## Dashboard design
 The dashboard was redesigned around one job: watch an agent action get checked and see the decision, with no scrolling to find the Run button. The five checks appear as a row that settles in order after each run (the one animation). Scenarios are cut to ten featured ones with the other thirty behind a toggle. The compare view runs the action without and with Agent Verify so the difference is the first thing you see. A person's decision is made inline, and a guided demo walks through five scenarios.
 

@@ -89,6 +89,20 @@ export function PageHeader({ title, intro, aside }: { title: string; intro?: str
   )
 }
 
+export function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
+  return (
+    <button
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={() => onChange(!on)}
+      className={cx('relative h-6 w-11 shrink-0 rounded-full transition-colors', on ? 'bg-brand' : 'bg-line-strong')}
+    >
+      <span className={cx('absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all', on ? 'left-[22px]' : 'left-0.5')} />
+    </button>
+  )
+}
+
 export function Panel({ children, className }: { children: ReactNode; className?: string }) {
   return <section className={cx('rounded-xl border border-line bg-surface', className)}>{children}</section>
 }

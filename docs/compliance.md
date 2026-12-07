@@ -10,6 +10,15 @@ A plain-language map from Agent Verify features to common AI governance guidance
 | Risk management (Article 9) | Deterministic policy rules, threat scan, evidence check, and an evaluation with false-approval counts. |
 | Transparency to the people using the system | Every verdict lists its reasons, the rules checked, the confidence, and any memory match. |
 
+## Controls in common frameworks (SOC 2, ISO 27001 style)
+| Control idea | Agent Verify feature |
+|--------------|----------------------|
+| Segregation of duties, dual approval for large payments | FIN-006 sends payments over the limit to a person |
+| Least privilege and ticketed access | ACC-001 to ACC-003: no contractor access to high-sensitivity systems, approved ticket required, admin roles need a manager |
+| Data loss prevention | DAT-001 and DAT-002 block personal data leaving the company and escalate very large exports |
+| Change management and fraud prevention | FIN-004 and FIN-005: bank account must match the one on file, recent bank changes need a call-back |
+| Logging and monitoring | Activity, Overview, hash-chained audit log |
+
 ## NIST AI RMF
 | Function | Agent Verify feature |
 |----------|----------------------|

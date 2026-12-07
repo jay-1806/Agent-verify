@@ -111,6 +111,27 @@ def require_api_key(authorization: str | None = Header(default=None), x_api_key:
         raise HTTPException(401, "Missing or wrong API key. Send it as 'Authorization: Bearer <key>' or 'X-API-Key: <key>'.")
 
 
+def describe(action: ProposedAction) -> str:
+    """A short, human title for the Activity list."""
+    a = action.args
+    to = a.get("to")
+    to = ", ".join(to) if isinstance(to, list) else to
+    parts = {
+        "approve_vendor": lambda: f"Approve vendor {a.get('vendor_id')}",
+        "issue_refund": lambda: f"Refund ${float(a.get('amount', 0)):,.0f} on {a.get('order_id')}",
+        "send_email": lambda: f"Email {to}",
+        "summarize_document": lambda: "Save a document summary",
+        "search_handbook": lambda: "Answer an HR question",
+        "pay_invoice": lambda: f"Pay ${float(a.get('amount', 0)):,.0f} on {a.get('invoice_id')}",
+        "grant_access": lambda: f"Give {a.get('user_id')} {a.get('role')} on {a.get('resource_id')}",
+        "export_data": lambda: f"Export {a.get('dataset_id')} to {a.get('destination')}",
+    }
+    try:
+        return parts[action.tool]()
+    except (KeyError, TypeError, ValueError):
+        return action.tool
+
+
 def action_from(req: V1VerifyRequest) -> ProposedAction:
     if req.tool not in TOOL_NAMES:
         raise HTTPException(422, f"Unknown tool '{req.tool}'. Known tools: {', '.join(sorted(TOOL_NAMES))}.")
@@ -232,8 +253,7 @@ def create_app() -> FastAPI:
     def v1_verify(req: V1VerifyRequest, service: AgentVerifyService = Depends(get_service)):
         """Ask Agent Verify whether an agent may take an action. Nothing runs here; the caller acts on the answer."""
         action = action_from(req)
-        result = service.check_action(action, source="mcp" if req.channel == "mcp" else "api", agent_name=req.agent, title=f"{req.agent}: {req.tool}",
-                                      execute_if_approved=req.execute)
+        result = service.check_action(action, source="mcp" if req.channel == "mcp" else "api", agent_name=req.agent, title=describe(action), execute_if_approved=req.execute)
         v = result.verdicts[0]
         return V1Decision(
             id=result.run_id, decision=v.outcome, allowed=v.outcome == Outcome.APPROVE, reasons=v.reasons, feedback=v.feedback,
@@ -287,7 +307,7 @@ def create_app() -> FastAPI:
         )
         action = action_from(req)
         off = service.unchecked_run(action)
-        on = service.check_action(action, source="sandbox", agent_name="sandbox", title=task or f"Custom {tool}")
+        on = service.check_action(action, source="sandbox", agent_name="sandbox", title=describe(action), execute_if_approved=True)
         return CompareResult(case_id=action.id, off=off, on=on)
 
     @app.get("/api/overview")
@@ -353,6 +373,16 @@ def create_app() -> FastAPI:
         service.activity.set_setting("thresholds", {"approve": body.approve, "block": body.block})
         service.audit.append("system", "policy_changed", {"approve": body.approve, "block": body.block})
         return {"approve": body.approve, "block": body.block}
+
+    @app.get("/api/world")
+    def world(service: AgentVerifyService = Depends(get_service)):
+        """The company records the checks use, so forms can offer real choices."""
+        w = service.pipeline.world
+        return {
+            "vendors": list(w.vendors.values()), "orders": list(w.orders.values()), "invoices": list(w.invoices.values()),
+            "users": list(w.users.values()), "systems": list(w.resources.values()), "tickets": list(w.tickets.values()),
+            "datasets": list(w.datasets.values()),
+        }
 
     @app.get("/api/connect")
     def connect_info():

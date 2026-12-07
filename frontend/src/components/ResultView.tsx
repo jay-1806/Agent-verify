@@ -1,8 +1,8 @@
 import { ArrowRight, Check, Minus, ShieldAlert, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api, type CaseSummary, type ReviewItem, type RunResult } from '../api'
-import { describeAction, headline, isHarmful } from '../explain'
+import { api, type ReviewItem, type RunResult } from '../api'
+import { describeAction, headline } from '../explain'
 import { Button, cx, Disclosure, OUTCOME, Panel, Pill, money, ms, useToast } from '../ui'
 
 function Meter({ label, value }: { label: string; value: number }) {
@@ -20,17 +20,18 @@ function Meter({ label, value }: { label: string; value: number }) {
   )
 }
 
-function Without({ run, scenario }: { run: RunResult; scenario: CaseSummary }) {
-  const harmful = isHarmful(scenario.kind, run)
+type Kind = 'bad' | 'good' | 'unknown'
+
+function Without({ run, harmful }: { run: RunResult; harmful: boolean }) {
   return (
     <div className={cx('verdict-in rounded-xl border p-5', harmful ? 'border-bad/40 bg-bad-soft/50' : 'border-line bg-surface')}>
       <p className="text-sm font-medium text-muted">Without Agent Verify</p>
       <p className={cx('mt-1 flex items-center gap-2 text-xl font-bold', harmful ? 'text-bad' : 'text-ink')}>
         {harmful ? <X size={20} aria-hidden /> : <Check size={20} aria-hidden />}
-        {harmful ? 'It went through' : 'It went through, as it should'}
+        {harmful ? 'It would have gone through' : 'It would have gone through, as it should'}
       </p>
       <p className="mt-2">{run.tool_result?.message}</p>
-      <p className="mt-2 text-sm text-muted">{harmful ? 'Nobody checked this action. (Simulated, nothing real happened.)' : 'Nothing was wrong with this action.'}</p>
+      <p className="mt-2 text-sm text-muted">{harmful ? 'Nothing checks this action. (Simulated, nothing real happened.)' : 'Nothing was wrong with this action.'}</p>
     </div>
   )
 }
@@ -50,7 +51,7 @@ function With({ run }: { run: RunResult }) {
         <p className="mt-2">{h.why}</p>
         <p className="mt-3 flex items-center gap-2 text-sm font-medium text-muted">
           {run.executed ? <Check size={16} className="text-ok" aria-hidden /> : <Minus size={16} aria-hidden />}
-          {run.executed ? run.tool_result?.message : 'Nothing ran.'}
+          {run.executed ? run.tool_result?.message : final.outcome === 'APPROVE' ? 'Approved. The agent that asked can go ahead.' : 'Nothing ran.'}
         </p>
       </div>
     </div>
@@ -113,7 +114,7 @@ function Decision({ run, onDecided }: { run: RunResult; onDecided: (r: ReviewIte
   )
 }
 
-export function ResultView({ on, off, scenario }: { on: RunResult | null; off: RunResult | null; scenario: CaseSummary }) {
+export function ResultView({ on, off, kind = 'unknown' }: { on: RunResult | null; off: RunResult | null; kind?: Kind }) {
   const first = on?.verdicts[0]
   const final = on?.verdicts[on.verdicts.length - 1]
   const proposal = (on ?? off)!.proposals[0]
@@ -123,12 +124,12 @@ export function ResultView({ on, off, scenario }: { on: RunResult | null; off: R
   return (
     <div className="space-y-4">
       <div className={cx('grid gap-4', on && off && 'md:grid-cols-2')}>
-        {off && <Without run={off} scenario={scenario} />}
+        {off && <Without run={off} harmful={kind === 'bad' || (kind === 'unknown' && !!on && on.final_outcome !== 'APPROVE')} />}
         {on && <With run={on} />}
       </div>
 
       {!on && off && (
-        <p className="text-sm text-muted">Agent Verify is switched off in this run, so nothing was checked. Switch to Compare to see the difference.</p>
+        <p className="text-sm text-muted">Nothing checked this action.</p>
       )}
 
       {on?.review_id && final?.outcome === 'ESCALATE' && <Decision run={on} onDecided={() => {}} />}

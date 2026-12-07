@@ -4,8 +4,8 @@ Agent Verify sits between a task agent and the tools it wants to use. Nothing ru
 
 ```mermaid
 flowchart TD
-    U[User task] --> A[Layer 1: Task agent<br/>OpenAI Responses API + tool calling]
-    A -->|proposed tool call| V
+    U[User task] --> A[Layer 1: Any agent<br/>OpenAI, Claude, Cursor, your own code]
+    A -->|asks first: MCP, Python SDK or REST| V
     subgraph V[Layer 2: Agent Verify]
         direction TB
         M0[0. Memory lookup<br/>Verification Wiki: ChromaDB + embeddings]
@@ -23,7 +23,7 @@ flowchart TD
     RT -->|BLOCK and REPORT| I[Security incident + watchlist]
     H -->|approve or reject| T
     H -->|decision saved as precedent| M0
-    AU --> D[Dashboard + REST API]
+    AU --> D[Overview, Activity, Approvals,<br/>Incidents, Policies, Audit log]
 ```
 
 ## Who decides what
@@ -47,7 +47,9 @@ flowchart TD
 
 | Path | Role |
 |------|------|
-| `backend/app/agents/` | Simulated tools, scripted and live task agents |
+| `backend/app/agents/` | Simulated tools, scripted and live task agents (for the sandbox) |
+| `backend/app/mcp_server.py`, `backend/agentverify/` | MCP server and Python client for connecting real agents |
+| `backend/app/activity/` | Record of every checked action, settings |
 | `backend/app/policies/` | YAML rules and the deterministic engine |
 | `backend/app/verifier/` | Decisions API client, evidence builder, injection scan, backends (OpenAI, Jev stub) |
 | `backend/app/router/` | Combines all checks into one outcome |

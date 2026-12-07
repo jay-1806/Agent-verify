@@ -60,7 +60,7 @@ export default function IncidentsPage() {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-4">
           {incidents.length === 0 && (
-            <Empty title="No incidents yet" action={<Link to="/" className="font-semibold text-brand underline">Run the hidden text scenario</Link>}>
+            <Empty title="No incidents yet" action={<Link to="/sandbox" className="font-semibold text-brand underline">Try the hidden text scenario in the sandbox</Link>}>
               Incidents appear when a document hides instructions for the agent.
             </Empty>
           )}

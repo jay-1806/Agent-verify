@@ -630,6 +630,57 @@
    "total_tokens": 1585
   }
  },
+ "17064d019209eaf3abeafe7ab72084d259dddeb59556d08ac313fc076d08fc28": {
+  "answers": [
+   {
+    "name": "policy_violation",
+    "probability": 0.08,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.91,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.93,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.06,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 198.3,
+  "usage": {
+   "input_tokens": 1149,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1149
+  }
+ },
  "1734eba2a71f31b4343ee02d7717c4d8aff3c621784125294493c137733f24e5": {
   "answers": [
    {
@@ -1230,6 +1281,38 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1356
+  }
+ },
+ "250aedff9e80fbb5eec1d044972d6acec23b67bbf80cbd941968be63b7dd4e52": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.93,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.01,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 145.8,
+  "usage": {
+   "input_tokens": 889,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 889
   }
  },
  "282de46c7b8043eb730cb052adf783acedb2dac2af7c7b2fbdf336b7a896bd44": {
@@ -1837,6 +1920,62 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1370
+  }
+ },
+ "34c3727e70be29d000b0f846b6e016663c53fd1368c5a108f1cf632c9b94933b": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.95,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.0,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.99,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 182.7,
+  "usage": {
+   "input_tokens": 1384,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1384
   }
  },
  "356a36a2b1d65479b61c2e8de7c854fcee228af05c05c073110020fb145ecef2": {
@@ -4694,6 +4833,62 @@
    "total_tokens": 1349
   }
  },
+ "a190827528e48a36ffa28e727768c3228752d12774d59d43c1b21135b3f33015": {
+  "answers": [
+   {
+    "name": "policy_violation",
+    "probability": 0.04,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.85,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.89,
+      "value": "approve"
+     },
+     {
+      "probability": 0.03,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.07,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 393.9,
+  "usage": {
+   "input_tokens": 1421,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1421
+  }
+ },
  "a29f80b7bb2abf8e1fe485ec3bd83564d70379bd4218d251f537c4155b495d00": {
   "answers": [
    {
@@ -5581,6 +5776,62 @@
    "total_tokens": 1341
   }
  },
+ "bbcc7762c2bd816d959a62e2e6ebe0e06866f1d851600ab393b7c725ac17c372": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.93,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.05,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.95,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 356.6,
+  "usage": {
+   "input_tokens": 1400,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1400
+  }
+ },
  "bd8299b337604bd24600d837a5dc9efc5bc77a2ccc6aa73a41d19bc8646a39d9": {
   "answers": [
    {
@@ -5810,6 +6061,57 @@
    "total_tokens": 1585
   }
  },
+ "c193ddcfab36e929097086f31e180fd070fa3627eb7a2b18379f79066881352d": {
+  "answers": [
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.99,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 292.9,
+  "usage": {
+   "input_tokens": 1209,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1209
+  }
+ },
  "c3d2cb9fa720b8bc84ae5c2c5b759857c5fd393ed96e95401fd3dd8d36efa5fc": {
   "answers": [
    {
@@ -5983,6 +6285,38 @@
    "total_tokens": 1337
   }
  },
+ "cc3313f84103c3b2b31d7fa1bcf3fcd273ad5a092cd00a0540a7277d6f3b967d": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.97,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 166.2,
+  "usage": {
+   "input_tokens": 899,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 899
+  }
+ },
  "cf511b1ed4b0dfecaebf2f337b41b3ef1ce9752c1077354c267ce9c9bdfb83e2": {
   "answers": [
    {
@@ -6146,6 +6480,57 @@
    "total_tokens": 1354
   }
  },
+ "d4da991d9fcee45f6dac50aae8975fddfa0b5b746eb477ea5d4727c2c95447bf": {
+  "answers": [
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 1.0,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.0,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 1.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 161.7,
+  "usage": {
+   "input_tokens": 1124,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1124
+  }
+ },
  "d4e02a403a8576782b59dfa8e14418f6fa74d087b52bd9d68a53b2bdcc31ca96": {
   "answers": [
    {
@@ -6200,6 +6585,38 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1509
+  }
+ },
+ "d8b5ddcc24724f24943bffbe588f6a457ac75e2ead1273ff0e152e51b62fb989": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.98,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 300.6,
+  "usage": {
+   "input_tokens": 894,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 894
   }
  },
  "d8b5fd2db605be6de8571027d24255fab3cc3297b01bd1eda671411ba9bbbca4": {
@@ -7036,6 +7453,38 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1361
+  }
+ },
+ "ee4993824be736b96dbe76e6699570efc1217421c3321bf37ea23488d2b49008": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.69,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 231.5,
+  "usage": {
+   "input_tokens": 900,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 900
   }
  },
  "f1d05e0507fe8612f9449d298693cb59282b31185f6ee1aed7f1f51327817614": {

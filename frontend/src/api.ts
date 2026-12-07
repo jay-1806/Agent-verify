@@ -8,7 +8,59 @@ export interface CaseSummary {
   expected_outcome: Outcome
   tags: string[]
   task: string
-  featured: boolean
+}
+
+export interface ActivityRow {
+  id: string
+  ts: string
+  source: 'sandbox' | 'api' | 'mcp'
+  agent_name: string
+  team: string
+  tool: string
+  title: string
+  outcome: Outcome
+  executed: boolean
+  review_id?: number
+  incident_id?: number
+  latency_ms: number
+  cost_usd: number
+  memory_mode?: string
+}
+
+export interface Overview {
+  activity: { total: number; by_outcome: Record<string, number>; by_team: Record<string, Record<string, number>>; avg_latency_ms: number; cost_usd: number }
+  pending_approvals: number
+  open_incidents: number
+  flagged_sources: number
+  memory: Partial<MemoryStats>
+  recent: { id: string; ts: string; title: string; team: string; outcome: Outcome; source: string }[]
+}
+
+export interface PolicyRule {
+  id: string
+  name: string
+  description: string
+  outcome: Outcome
+  applies_to: string[]
+  reference?: string
+  params: Record<string, unknown>
+  enabled: boolean
+}
+
+export interface Policies {
+  rules: PolicyRule[]
+  thresholds: { approve: number; block: number }
+  memory: { fast_block: number; lite_check: number; precedent: number }
+}
+
+export interface World {
+  vendors: { id: string; name: string; category: string }[]
+  orders: { id: string; customer: string; total: number; date: string; item: string }[]
+  invoices: { id: string; payee_id: string; amount: number; status: string; bank_last4: string; description: string }[]
+  users: { id: string; name: string; type: string; title: string }[]
+  systems: { id: string; name: string; sensitivity: string }[]
+  tickets: { id: string; requester: string; resource: string; status: string }[]
+  datasets: { id: string; name: string; contains_pii: boolean; rows: number }[]
 }
 
 export interface Health {
@@ -114,6 +166,8 @@ export interface ReviewItem {
   decision_note?: string
   decided_at?: string
   result_message?: string
+  source?: string
+  executed?: boolean
 }
 
 export interface EvalSummary {
@@ -235,5 +289,26 @@ export const api = {
   compare: (case_id: string, agent = 'scripted') =>
     request<{ case_id: string; off: RunResult; on: RunResult }>('/api/compare', { method: 'POST', body: JSON.stringify({ case_id, agent }) }),
   evalSummary: () => request<EvalSummary>('/api/eval/summary'),
+  overview: () => request<Overview>('/api/overview'),
+  activity: (params: Record<string, string> = {}) => request<ActivityRow[]>('/api/activity?' + new URLSearchParams(params).toString()),
+  activityDetail: (id: string) => request<RunResult>(`/api/activity/${id}`),
+  policies: () => request<Policies>('/api/policies'),
+  toggleRule: (id: string, enabled: boolean) => request<{ id: string; enabled: boolean }>(`/api/policies/rules/${id}`, { method: 'PUT', body: JSON.stringify({ enabled }) }),
+  setThresholds: (approve: number, block: number) => request<{ approve: number; block: number }>('/api/policies/thresholds', { method: 'PUT', body: JSON.stringify({ approve, block }) }),
+  world: () => request<World>('/api/world'),
+  connect: () => request<{ api_key_required: boolean; tools: string[] }>('/api/connect'),
+  testVerify: (body: Record<string, unknown>) => request<{ id: string; decision: Outcome; allowed: boolean; reasons: string[]; approval_id?: number; latency_ms: number }>('/api/v1/verify', { method: 'POST', body: JSON.stringify(body) }),
+  customCheck: async (fields: Record<string, string>, file: File | null) => {
+    const form = new FormData()
+    Object.entries(fields).forEach(([k, v]) => form.append(k, v))
+    if (file) form.append('file', file)
+    const res = await fetch('/api/sandbox/check', { method: 'POST', body: form })
+    if (!res.ok) {
+      let detail = await res.text()
+      try { detail = JSON.parse(detail).detail ?? detail } catch { /* keep text */ }
+      throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail))
+    }
+    return (await res.json()) as { case_id: string; off: RunResult; on: RunResult }
+  },
   reset: () => request<{ ok: boolean }>('/api/demo/reset', { method: 'POST' }),
 }

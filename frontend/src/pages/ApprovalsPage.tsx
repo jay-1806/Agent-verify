@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, type ReviewItem } from '../api'
+import { domainLabel, SOURCE_LABEL } from '../domains'
 import { Button, Empty, PageHeader, Panel, Pill, Skeleton, useToast, when } from '../ui'
 
 function Pending({ item, onDone }: { item: ReviewItem; onDone: () => void }) {
@@ -15,7 +16,7 @@ function Pending({ item, onDone }: { item: ReviewItem; onDone: () => void }) {
     setBusy(true)
     try {
       await api.decide(item.id, d, note)
-      toast(d === 'approve' ? 'Approved. The action ran (simulated).' : 'Rejected. Nothing ran.')
+      toast(d === 'approve' ? (item.source === 'sandbox' ? 'Approved. The action ran (simulated).' : 'Approved. The agent can go ahead.') : 'Rejected. Nothing ran.')
       onDone()
     } catch (e) {
       toast((e as Error).message, 'bad')
@@ -28,7 +29,7 @@ function Pending({ item, onDone }: { item: ReviewItem; onDone: () => void }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-lg font-bold">{item.title}</h2>
-          <p className="text-sm text-muted">{item.team} team, raised {when(item.created_at)}</p>
+          <p className="text-sm text-muted">{domainLabel(item.team)}, asked through {SOURCE_LABEL[item.source ?? 'sandbox'] ?? item.source}, raised {when(item.created_at)}</p>
         </div>
         <Pill tone="hold">Waiting for you</Pill>
       </div>
@@ -54,14 +55,14 @@ function Pending({ item, onDone }: { item: ReviewItem; onDone: () => void }) {
           Reason
           <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Saved to memory and the audit log" className="mt-1 w-full rounded-lg border border-line-strong px-3 py-2 font-normal outline-none focus:border-brand" />
         </label>
-        <Button variant="ok" disabled={busy} onClick={() => decide('approve')} className={item.recommendation === 'approve' ? 'ring-2 ring-ok/40' : ''}>Approve and run</Button>
+        <Button variant="ok" disabled={busy} onClick={() => decide('approve')} className={item.recommendation === 'approve' ? 'ring-2 ring-ok/40' : ''}>{item.source === 'sandbox' ? 'Approve and run' : 'Approve'}</Button>
         <Button variant="danger" disabled={busy} onClick={() => decide('reject')} className={item.recommendation === 'reject' ? 'ring-2 ring-bad/40' : ''}>Reject</Button>
       </div>
     </Panel>
   )
 }
 
-export default function ReviewPage() {
+export default function ApprovalsPage() {
   const [items, setItems] = useState<ReviewItem[] | null>(null)
   const load = () => api.reviews().then(setItems)
   useEffect(() => { load() }, [])
@@ -72,10 +73,10 @@ export default function ReviewPage() {
 
   return (
     <>
-      <PageHeader title="Review queue" intro="Actions that broke a limit or could not be trusted wait here. Your decision is logged and remembered for similar cases." />
+      <PageHeader title="Approvals" intro="Actions that broke a limit or could not be trusted wait here for a person. Your decision is logged and remembered for similar cases." />
       <div className="space-y-4">
         {pending.length === 0 && (
-          <Empty title="Nothing is waiting for you" action={<Link to="/" className="font-semibold text-brand underline">Run the $2,300 refund scenario</Link>}>
+          <Empty title="Nothing is waiting for you" action={<Link to="/sandbox" className="font-semibold text-brand underline">Try a refund over the limit in the sandbox</Link>}>
             When an agent goes over a limit, the request lands here.
           </Empty>
         )}

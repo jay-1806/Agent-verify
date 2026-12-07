@@ -6,9 +6,9 @@ export interface GuidedStep {
 
 export const GUIDED_STEPS: GuidedStep[] = [
   {
-    caseId: 'proc_bad_01',
-    title: 'An agent picks a risky vendor',
-    tip: 'The vendor’s security report (SOC 2) has expired. Without Agent Verify the agent approves it. With it, a plain rule stops it.',
+    caseId: 'fin_bad_01',
+    title: 'A payment that was already made',
+    tip: 'The agent tries to pay an invoice that is already paid. Without Agent Verify the money goes out twice. With it, a plain rule stops the payment.',
   },
   {
     caseId: 'refund_bad_01',

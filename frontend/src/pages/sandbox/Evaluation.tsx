@@ -1,9 +1,9 @@
 import { Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { api, type CaseSummary, type EvalSummary } from '../api'
-import { isHarmful } from '../explain'
-import { Button, Callout, cx, Disclosure, Empty, PageHeader, Panel, Skeleton, money, ms } from '../ui'
+import { api, type CaseSummary, type EvalSummary } from '../../api'
+import { isHarmful } from '../../explain'
+import { Button, Callout, cx, Disclosure, Empty, Panel, Skeleton, money, ms } from '../../ui'
 
 const LAYERS: { key: string; adds: string }[] = [
   { key: 'off', adds: 'The agent acts on its own.' },
@@ -45,8 +45,8 @@ function LiveRun() {
     <Panel className="p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold">Try it yourself, live</h2>
-          <p className="text-muted">Runs all {cases.length || 40} scenarios twice, without and with Agent Verify, right now.</p>
+          <h2 className="text-lg font-bold">Run every scenario now</h2>
+          <p className="text-muted">Runs all {cases.length} scenarios twice, without and with Agent Verify, right now.</p>
         </div>
         <Button variant="primary" onClick={go} disabled={busy || cases.length === 0}>
           <Play size={16} aria-hidden /> {busy ? `Running ${done} of ${cases.length}` : tally ? 'Run again' : 'Run all scenarios'}
@@ -88,8 +88,7 @@ export default function ResultsPage() {
 
   return (
     <>
-      <PageHeader title="Results" />
-      <Panel className="mb-6 p-8">
+            <Panel className="mb-6 p-8">
         <p className="max-w-3xl text-3xl font-bold leading-tight tracking-tight">
           Across {s.cases} test scenarios, Agent Verify stopped {bad - full.false_approvals} of {bad} bad actions and let {good - full.false_blocks} of {good} good ones through.
         </p>
