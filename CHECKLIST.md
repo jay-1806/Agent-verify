@@ -42,6 +42,13 @@ Source plan: `PLAN.md` in the context store (`agent-verify/PLAN.md`). Tick items
 - [x] GitHub Actions CI
 
 ## Day 5 - Polish
-- [ ] Replay mode (cached API responses)
-- [ ] README, screenshots, architecture diagram, `docs/decisions.md`
-- [ ] Demo rehearsal
+- [x] Replay mode (cached API responses; built in Day 2)
+- [x] README, screenshots, architecture diagram, `docs/decisions.md`
+- [x] Demo rehearsal
+
+## Nice-to-have (not done)
+- [ ] Threshold slider (live re-routing)
+- [ ] Jev adapter (stub only, no key)
+- [ ] Docker and cloud deploy (no Docker available to test)
+- [x] Tamper-evident hash-chained audit log (done in Day 2)
+- [x] Compliance mapping doc (`docs/compliance.md`)
