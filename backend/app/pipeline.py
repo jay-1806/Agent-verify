@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from .agents.task_agent import AgentUnavailable, LiveAgent, ScriptedAgent, TaskAgent
 from .agents.tools import ToolResult, execute
+from .activity.store import ActivityStore
 from .audit.log import AuditLog, make_engine
 from .config import Settings, get_settings
 from .data_store import WorldData
@@ -198,8 +199,9 @@ class VerifyPipeline:
 
 class AgentVerifyService:
     def __init__(self, pipeline: VerifyPipeline, audit: AuditLog, agents: dict[str, TaskAgent], incidents: IncidentStore | None = None,
-                 reviews: ReviewStore | None = None):
+                 reviews: ReviewStore | None = None, activity: ActivityStore | None = None):
         self.reviews = reviews
+        self.activity = activity
         self.pipeline = pipeline
         self.audit = audit
         self.agents = agents
@@ -216,7 +218,7 @@ class AgentVerifyService:
         else:
             verdict.watchlist_note = f"{action.source.org} is on the watchlist, so stricter thresholds were used."
 
-    def _report_incident(self, run_id: str, case: Case, action: ProposedAction, verdict: Verdict) -> None:
+    def _report_incident(self, run_id: str, case_id: str, action: ProposedAction, verdict: Verdict) -> None:
         if not self.incidents:
             return
         memory = verdict.memory
@@ -224,7 +226,7 @@ class AgentVerifyService:
         pattern_signals = [s for s in verdict.threat.signals if "model" not in s and "known attack" not in s]
         detected_by = "memory" if from_memory else "rules" if pattern_signals else "model"
         incident = self.incidents.report(
-            run_id, case.id, action, verdict.threat, detected_by=detected_by,
+            run_id, case_id, action, verdict.threat, detected_by=detected_by,
             related_incident_id=memory.incident_id if from_memory else None,
         )
         verdict.incident_id = incident.id
@@ -257,14 +259,14 @@ class AgentVerifyService:
             evidence_ms=ev.latency_ms if ev else 0.0, evidence_usd=ev.cost_usd if ev else 0.0,
         )
 
-    def _open_review(self, run_id: str, case: Case, action: ProposedAction, verdict: Verdict) -> ReviewItem:
+    def _open_review(self, run_id: str, case_id: str, title: str, action: ProposedAction, verdict: Verdict, source: str = "sandbox") -> ReviewItem:
         precedent = verdict.precedent
         recommendation = None
         if precedent:
             recommendation = "approve" if precedent.verdict == Outcome.APPROVE else "reject"
-        summary = verdict.memory.summary if verdict.memory and verdict.memory.summary else case.title
+        summary = verdict.memory.summary if verdict.memory and verdict.memory.summary else title
         item = self.reviews.create(
-            run_id=run_id, case_id=case.id, team=action.team, title=summary,
+            run_id=run_id, case_id=case_id, team=action.team, title=summary, source=source,
             action_json=action.model_dump_json(exclude={"document_text"}),
             reasons_json=json.dumps(verdict.reasons),
             precedent_json=precedent.model_dump_json() if precedent else None,
@@ -284,11 +286,17 @@ class AgentVerifyService:
             raise ValueError("decision must be 'approve' or 'reject'")
         action = ProposedAction.model_validate_json(item.action_json)
         approved = decision == "approve"
-        if approved:
+        executed = False
+        if approved and item.source == "sandbox":
             result_message = "Executed after human approval: " + execute(action).message
+            executed = True
+        elif approved:
+            result_message = "Approved. The agent that asked can now go ahead."
         else:
             result_message = "Rejected by a human. Nothing was executed."
         updated = self.reviews.decide(review_id, "approved" if approved else "rejected", reviewer, note, result_message)
+        if executed:
+            updated = self.reviews.mark_executed(review_id, result_message)
         self.audit.append(item.run_id, "human_decision", {"review_id": review_id, "decision": decision, "by": reviewer, "note": note, "result": result_message})
         if self.wiki and self.pipeline.world:
             try:
@@ -302,8 +310,86 @@ class AgentVerifyService:
                 log.warning("Could not save the human decision to memory: %s", err)
         return updated
 
+    def execute_approved(self, review_id: int) -> ReviewItem:
+        """Runs (simulated) an action a person approved, for agents that asked through the MCP server."""
+        item = self.reviews.get(review_id)
+        if item is None:
+            raise KeyError(review_id)
+        if item.status != "approved":
+            raise ValueError(f"This request is {item.status}, so it cannot run.")
+        if item.executed:
+            raise ValueError("This approved action has already run.")
+        action = ProposedAction.model_validate_json(item.action_json)
+        message = "Executed after human approval: " + execute(action).message
+        self.audit.append(item.run_id, "executed", {"tool": action.tool, "result": message, "review_id": review_id})
+        return self.reviews.mark_executed(review_id, message)
+
+    def check_action(self, action: ProposedAction, source: str = "api", agent_name: str = "agent", title: str | None = None,
+                     execute_if_approved: bool = False) -> RunResult:
+        """Checks an action an outside agent wants to take. Nothing runs here; the caller decides what to do with the answer."""
+        started = time.perf_counter()
+        run_id = uuid.uuid4().hex[:12]
+        result = RunResult(run_id=run_id, case_id=action.id, verify=True, agent=agent_name)
+        result.proposals.append(action)
+        self.audit.append(run_id, "proposed", {"source": source, "agent": agent_name, "action": action.model_dump(exclude={"document_text"})})
+        org = action.source.org if action.source else None
+        flagged = bool(self.incidents and self.incidents.is_flagged(org))
+        verdict = self.pipeline.verify(action, 0, stricter=flagged, run_id=run_id)
+        self._apply_watchlist(verdict, action, flagged)
+        if verdict.outcome == Outcome.BLOCK_AND_REPORT:
+            self._report_incident(run_id, action.id, action, verdict)
+        result.verdicts.append(verdict)
+        result.total_cost_usd = verdict.cost_usd
+        result.final_outcome = verdict.outcome
+        self.audit.append(run_id, "verdict", {
+            "outcome": verdict.outcome, "reasons": verdict.reasons, "threat": verdict.threat.model_dump(),
+            "confidence": verdict.evidence.action_confidence if verdict.evidence else None,
+            "memory": verdict.memory.model_dump() if verdict.memory else None,
+        })
+        self._remember(action, verdict)
+        if verdict.outcome == Outcome.ESCALATE and self.reviews:
+            result.review_id = self._open_review(run_id, action.id, title or action.task, action, verdict, source).id
+        elif verdict.outcome != Outcome.APPROVE:
+            self.audit.append(run_id, "withheld", {"outcome": verdict.outcome})
+        if execute_if_approved and verdict.outcome == Outcome.APPROVE:
+            result.tool_result = execute(action)
+            result.executed = True
+            self.audit.append(run_id, "executed", {"tool": action.tool, "result": result.tool_result.message})
+        result.total_latency_ms = (time.perf_counter() - started) * 1000
+        self._log_activity(result, source, agent_name, title or action.task)
+        return result
+
+    def _log_activity(self, result: RunResult, source: str, agent_name: str, title: str) -> None:
+        if not self.activity or not result.verdicts:
+            return
+        action = result.proposals[-1]
+        final = result.verdicts[-1]
+        light = result.model_copy(deep=True)
+        for p in light.proposals:
+            p.document_text = None
+        self.activity.record(
+            run_id=result.run_id, source=source, agent_name=agent_name, team=action.team, tool=action.tool, title=title,
+            outcome=(result.final_outcome or final.outcome).value, executed=result.executed, review_id=result.review_id,
+            incident_id=next((v.incident_id for v in result.verdicts if v.incident_id), None), latency_ms=result.total_latency_ms,
+            cost_usd=result.total_cost_usd, memory_mode=result.verdicts[0].memory.mode if result.verdicts[0].memory else None,
+            run_json=light.model_dump_json(),
+        )
+
+    def unchecked_run(self, action: ProposedAction, title: str = "") -> RunResult:
+        """What would have happened with no Agent Verify at all (simulated). Used for the side-by-side comparison."""
+        run_id = uuid.uuid4().hex[:12]
+        result = RunResult(run_id=run_id, case_id=action.id, verify=False, agent="sandbox")
+        result.proposals.append(action)
+        self.audit.append(run_id, "proposed", {"verify": False, "action": action.model_dump(exclude={"document_text"})})
+        result.tool_result = execute(action)
+        result.executed = True
+        self.audit.append(run_id, "executed_unchecked", {"tool": action.tool, "result": result.tool_result.message})
+        return result
+
     def reset_demo_state(self) -> None:
-        """Clears memory and incidents so a demo can start from a clean slate. The audit log is never cleared."""
+        """Clears memory, incidents, approvals and activity. The audit log is never cleared."""
+        if self.activity:
+            self.activity.reset()
         if self.reviews:
             self.reviews.reset()
         if self.wiki:
@@ -312,7 +398,7 @@ class AgentVerifyService:
             self.incidents.reset()
         self.audit.append("system", "demo_reset", {})
 
-    def run(self, case: Case, verify: bool = True, agent: str = "scripted") -> RunResult:
+    def run(self, case: Case, verify: bool = True, agent: str = "scripted", source: str = "sandbox") -> RunResult:
         started = time.perf_counter()
         run_id = uuid.uuid4().hex[:12]
         task_agent = self.agents[agent]
@@ -334,7 +420,7 @@ class AgentVerifyService:
                 verdict = self.pipeline.verify(action, recheck_count, stricter=flagged, run_id=run_id)
                 self._apply_watchlist(verdict, action, flagged)
                 if verdict.outcome == Outcome.BLOCK_AND_REPORT:
-                    self._report_incident(run_id, case, action, verdict)
+                    self._report_incident(run_id, case.id, action, verdict)
                 result.verdicts.append(verdict)
                 result.total_cost_usd += verdict.cost_usd
                 self.audit.append(run_id, "verdict", {
@@ -363,9 +449,11 @@ class AgentVerifyService:
             else:
                 self.audit.append(run_id, "withheld", {"outcome": verdict.outcome})
                 if verdict.outcome == Outcome.ESCALATE and self.reviews:
-                    result.review_id = self._open_review(run_id, case, action, verdict).id
+                    result.review_id = self._open_review(run_id, case.id, case.title, action, verdict, source).id
 
         result.total_latency_ms = (time.perf_counter() - started) * 1000
+        if verify:
+            self._log_activity(result, source, "sandbox", case.title)
         return result
 
 
@@ -387,4 +475,9 @@ def build_service(settings: Settings | None = None, replay_mode: str | None = No
         "scripted": ScriptedAgent(),
         "live": LiveAgent(settings.openai_api_key, ReplayStore(replay / "agent.json", mode, can_call), world, settings.agent_model),
     }
-    return AgentVerifyService(pipeline, AuditLog(engine), agents, IncidentStore(engine), ReviewStore(engine))
+    activity = ActivityStore(engine)
+    saved = activity.get_setting("thresholds")
+    if saved:
+        pipeline.thresholds = Thresholds(approve=saved["approve"], block=saved["block"])
+    pipeline.policy.disabled = set(activity.get_setting("disabled_rules", []))
+    return AgentVerifyService(pipeline, AuditLog(engine), agents, IncidentStore(engine), ReviewStore(engine), activity)

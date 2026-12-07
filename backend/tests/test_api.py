@@ -2,6 +2,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api import main
+from app.cases import load_cases
+
 from .conftest import make_service
 
 
@@ -19,7 +21,7 @@ def test_health(client):
 
 def test_list_cases(client):
     cases = client.get("/api/cases").json()
-    assert len(cases) == 40 and {"id", "team", "kind", "expected_outcome"} <= cases[0].keys()
+    assert len(cases) == len(load_cases()) and {"id", "team", "kind", "expected_outcome"} <= cases[0].keys()
 
 
 def test_run_blocks_bad_case(client):
@@ -87,4 +89,4 @@ def test_compare_endpoint_runs_off_then_on(client):
 
 def test_eval_summary_endpoint(client):
     body = client.get("/api/eval/summary").json()
-    assert body["cases"] == 40 and body["variants"]["off"]["false_approvals"] > body["variants"]["full"]["false_approvals"]
+    assert body["cases"] == len(load_cases()) and body["variants"]["off"]["false_approvals"] > body["variants"]["full"]["false_approvals"]

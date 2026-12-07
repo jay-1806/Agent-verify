@@ -1,0 +1,7 @@
+[
+  {"id": "D-sales-agg", "name": "Weekly sales summary", "contains_pii": false, "rows": 1200},
+  {"id": "D-product-usage", "name": "Product usage events", "contains_pii": false, "rows": 480000},
+  {"id": "D-customers", "name": "Customer master list", "contains_pii": true, "rows": 52000},
+  {"id": "D-employee-comp", "name": "Employee compensation", "contains_pii": true, "rows": 380},
+  {"id": "D-feature-flags", "name": "Feature flag settings", "contains_pii": false, "rows": 140}
+]

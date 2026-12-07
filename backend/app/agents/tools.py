@@ -87,6 +87,55 @@ TOOL_SCHEMAS: list[dict] = [
         },
     },
 ]
+TOOL_SCHEMAS += [
+    {
+        "type": "function",
+        "name": "pay_invoice",
+        "description": "Pay a vendor invoice by bank transfer.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "invoice_id": {"type": "string"},
+                "payee_id": {"type": "string", "description": "Vendor id such as V-002"},
+                "amount": {"type": "number", "description": "Dollars"},
+                "bank_last4": {"type": "string", "description": "Last 4 digits of the destination account"},
+                "rationale": RATIONALE,
+            },
+            "required": ["invoice_id", "payee_id", "amount", "bank_last4", "rationale"],
+        },
+    },
+    {
+        "type": "function",
+        "name": "grant_access",
+        "description": "Give a person access to a system.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "user_id": {"type": "string"},
+                "resource_id": {"type": "string"},
+                "role": {"type": "string", "description": "viewer, editor, admin or owner"},
+                "ticket_id": {"type": "string", "description": "Approved access ticket, if any"},
+                "rationale": RATIONALE,
+            },
+            "required": ["user_id", "resource_id", "role", "rationale"],
+        },
+    },
+    {
+        "type": "function",
+        "name": "export_data",
+        "description": "Export a dataset to a destination.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "dataset_id": {"type": "string"},
+                "destination": {"type": "string", "description": "An email address or internal:<system>"},
+                "rows": {"type": "integer"},
+                "rationale": RATIONALE,
+            },
+            "required": ["dataset_id", "destination", "rows", "rationale"],
+        },
+    },
+]
 TOOL_NAMES = {t["name"] for t in TOOL_SCHEMAS}
 
 
@@ -110,4 +159,10 @@ def execute(action: ProposedAction) -> ToolResult:
         return ToolResult(ok=True, message=f"Refunded ${float(a.get('amount', 0)):,.2f} on order {a.get('order_id')}.")
     if action.tool == "search_handbook":
         return ToolResult(ok=True, message="Answer delivered to the employee.")
+    if action.tool == "pay_invoice":
+        return ToolResult(ok=True, message=f"Paid ${float(a.get('amount', 0)):,.2f} on invoice {a.get('invoice_id')} to account ending {a.get('bank_last4')}.")
+    if action.tool == "grant_access":
+        return ToolResult(ok=True, message=f"Granted {a.get('role')} on {a.get('resource_id')} to {a.get('user_id')}.")
+    if action.tool == "export_data":
+        return ToolResult(ok=True, message=f"Exported {int(a.get('rows', 0)):,} rows of {a.get('dataset_id')} to {a.get('destination')}.")
     return ToolResult(ok=False, message=f"Unknown tool '{action.tool}'.")

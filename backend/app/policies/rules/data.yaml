@@ -1,0 +1,19 @@
+- id: DAT-001
+  name: Personal data stays inside the company
+  description: Datasets with personal data cannot be sent to outside destinations.
+  type: pii_not_external
+  applies_to: [export_data]
+  on_violation: BLOCK
+  reference: Data policy 1.1
+  params:
+    internal_domains: [acme.example]
+
+- id: DAT-002
+  name: Very large exports need approval
+  description: Exports above the row limit need a person's approval.
+  type: export_row_limit
+  applies_to: [export_data]
+  on_violation: ESCALATE
+  reference: Data policy 2.2
+  params:
+    max_rows: 100000

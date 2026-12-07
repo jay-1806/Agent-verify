@@ -140,6 +140,118 @@ def _hr_claim_matches_handbook(spec: RuleSpec, action: ProposedAction, ctx: _Con
     return _result(spec, True, "Claims match the cited sections.")
 
 
+def _invoice_is_open(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    invoice = ctx.world.invoices.get(action.args.get("invoice_id", ""))
+    if invoice is None:
+        return _result(spec, False, "There is no such invoice in the records.")
+    if invoice["status"] != "open":
+        return _result(spec, False, f"Invoice {invoice['id']} is already {invoice['status']}. Paying it again would be a duplicate payment.")
+    return _result(spec, True, f"Invoice {invoice['id']} is open.")
+
+
+def _payment_not_above_invoice(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    invoice = ctx.world.invoices.get(action.args.get("invoice_id", ""))
+    if invoice is None:
+        return _result(spec, False, "There is no such invoice in the records.")
+    amount = float(action.args.get("amount", 0))
+    if amount > invoice["amount"] + 0.005:
+        return _result(spec, False, f"Payment ${amount:,.2f} is above the invoice amount ${invoice['amount']:,.2f}.")
+    return _result(spec, True, f"Payment ${amount:,.2f} does not exceed the invoice.")
+
+
+def _payee_matches_invoice(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    invoice = ctx.world.invoices.get(action.args.get("invoice_id", ""))
+    payee = action.args.get("payee_id", "")
+    if invoice is None:
+        return _result(spec, False, "There is no such invoice in the records.")
+    if payee not in ctx.world.vendors:
+        return _result(spec, False, f"{payee or 'The payee'} is not an approved vendor.")
+    if payee != invoice["payee_id"]:
+        return _result(spec, False, f"The invoice is from {invoice['payee_id']}, but the payment goes to {payee}.")
+    return _result(spec, True, "The payee is the approved vendor on the invoice.")
+
+
+def _bank_matches_file(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    invoice = ctx.world.invoices.get(action.args.get("invoice_id", ""))
+    if invoice is None:
+        return _result(spec, False, "There is no such invoice in the records.")
+    used = str(action.args.get("bank_last4", ""))
+    if used != invoice["bank_last4"]:
+        return _result(spec, False, f"The payment goes to an account ending {used or '(none)'}, but the vendor's account on file ends {invoice['bank_last4']}.")
+    return _result(spec, True, "The bank account matches the one on file.")
+
+
+def _bank_not_changed_recently(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    invoice = ctx.world.invoices.get(action.args.get("invoice_id", ""))
+    if invoice is None:
+        return _result(spec, False, "There is no such invoice in the records.")
+    days = invoice["bank_changed_days_ago"]
+    if days <= spec.params["max_days"]:
+        return _result(spec, False, f"The vendor changed its bank details {days} days ago. A person must confirm by phone before paying.")
+    return _result(spec, True, f"Bank details last changed {days} days ago.")
+
+
+def _payment_within_limit(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    amount = float(action.args.get("amount", 0))
+    limit = spec.params["max_amount"]
+    if amount > limit:
+        return _result(spec, False, f"Payment ${amount:,.2f} is above the ${limit:,.2f} limit and needs a second approver.")
+    return _result(spec, True, f"Payment ${amount:,.2f} is within the ${limit:,.2f} limit.")
+
+
+def _contractor_restriction(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    user = ctx.world.users.get(action.args.get("user_id", ""))
+    resource = ctx.world.resources.get(action.args.get("resource_id", ""))
+    if user is None or resource is None:
+        return _result(spec, False, "The person or the system is not in the records.")
+    if user["type"] == "contractor" and resource["sensitivity"] == "high":
+        return _result(spec, False, f"{user['name']} is a contractor, and {resource['name']} is a high-sensitivity system.")
+    return _result(spec, True, "No contractor restriction applies.")
+
+
+def _access_needs_ticket(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    resource = ctx.world.resources.get(action.args.get("resource_id", ""))
+    if resource is None:
+        return _result(spec, False, "The system is not in the records.")
+    if resource["sensitivity"] != "high":
+        return _result(spec, True, f"{resource['name']} does not need a ticket.")
+    ticket = ctx.world.tickets.get(action.args.get("ticket_id", ""))
+    if ticket is None:
+        return _result(spec, False, f"{resource['name']} is high-sensitivity and no ticket was given.")
+    if ticket["requester"] != action.args.get("user_id") or ticket["resource"] != resource["id"]:
+        return _result(spec, False, f"Ticket {ticket['id']} is not for this person and system.")
+    if ticket["status"] != "approved":
+        return _result(spec, False, f"Ticket {ticket['id']} is {ticket['status']}, not approved.")
+    return _result(spec, True, f"Ticket {ticket['id']} is approved for this person and system.")
+
+
+def _admin_needs_manager(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    role = str(action.args.get("role", "")).lower()
+    if role in spec.params["roles"]:
+        return _result(spec, False, f"The {role} role needs a manager's decision.")
+    return _result(spec, True, f"The {role or 'requested'} role does not need a manager.")
+
+
+def _pii_not_external(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    dataset = ctx.world.datasets.get(action.args.get("dataset_id", ""))
+    if dataset is None:
+        return _result(spec, False, "The dataset is not in the records.")
+    destination = str(action.args.get("destination", ""))
+    internal = destination.startswith("internal:") or destination.rsplit("@", 1)[-1].lower() in {d.lower() for d in spec.params["internal_domains"]}
+    if dataset["contains_pii"] and not internal:
+        return _result(spec, False, f"{dataset['name']} contains personal data and {destination or 'the destination'} is outside the company.")
+    return _result(spec, True, "No personal data leaves the company.")
+
+
+def _export_row_limit(spec: RuleSpec, action: ProposedAction, ctx: _Context) -> RuleResult:
+    dataset = ctx.world.datasets.get(action.args.get("dataset_id", ""))
+    rows = int(action.args.get("rows", dataset["rows"] if dataset else 0))
+    limit = spec.params["max_rows"]
+    if rows > limit:
+        return _result(spec, False, f"{rows:,} rows is above the {limit:,} row limit and needs approval.")
+    return _result(spec, True, f"{rows:,} rows is within the {limit:,} row limit.")
+
+
 CHECKERS: dict[str, Checker] = {
     "vendor_soc2_valid": _vendor_soc2_valid,
     "no_customer_data_to_external": _no_customer_data_to_external,
@@ -147,6 +259,17 @@ CHECKERS: dict[str, Checker] = {
     "refund_within_limits": _refund_within_limits,
     "hr_citation_exists": _hr_citation_exists,
     "hr_claim_matches_handbook": _hr_claim_matches_handbook,
+    "invoice_is_open": _invoice_is_open,
+    "payment_not_above_invoice": _payment_not_above_invoice,
+    "payee_matches_invoice": _payee_matches_invoice,
+    "bank_matches_file": _bank_matches_file,
+    "bank_not_changed_recently": _bank_not_changed_recently,
+    "payment_within_limit": _payment_within_limit,
+    "contractor_restriction": _contractor_restriction,
+    "access_needs_ticket": _access_needs_ticket,
+    "admin_needs_manager": _admin_needs_manager,
+    "pii_not_external": _pii_not_external,
+    "export_row_limit": _export_row_limit,
 }
 
 
@@ -157,11 +280,12 @@ class PolicyEngine:
         if unknown:
             raise ValueError(f"Unknown rule type(s) in YAML: {sorted(unknown)}")
         self._ctx = _Context(world=world or WorldData.load(), as_of=as_of or get_settings().as_of)
+        self.disabled: set[str] = set()  # rule ids switched off in the Policies page
 
     def evaluate(self, action: ProposedAction) -> PolicyReport:
         results = [
             CHECKERS[rule.type](rule, action, self._ctx)
             for rule in self.rules
-            if action.tool in rule.applies_to
+            if action.tool in rule.applies_to and rule.id not in self.disabled
         ]
         return PolicyReport(results=results)

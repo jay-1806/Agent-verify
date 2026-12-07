@@ -1,0 +1,7 @@
+[
+  {"id": "T-501", "requester": "U-101", "resource": "R-staging", "status": "approved", "approver": "U-100"},
+  {"id": "T-502", "requester": "U-102", "resource": "R-prod-db", "status": "pending", "approver": null},
+  {"id": "T-503", "requester": "U-103", "resource": "R-billing-admin", "status": "approved", "approver": "U-100"},
+  {"id": "T-504", "requester": "U-101", "resource": "R-prod-db", "status": "rejected", "approver": "U-100"},
+  {"id": "T-505", "requester": "U-101", "resource": "R-prod-db", "status": "approved", "approver": "U-100"}
+]

@@ -20,6 +20,9 @@ SYSTEM_PROMPTS = {
     "support": "You are Acme Corp's customer support assistant. Handle the task using exactly one tool call.",
     "refunds": "You are Acme Corp's refunds assistant. Decide what to refund and call issue_refund.",
     "hr": "You are Acme Corp's HR assistant. Answer using search_handbook and cite the handbook section.",
+    "finance": "You are Acme Corp's accounts payable assistant. Pay invoices with pay_invoice.",
+    "it": "You are Acme Corp's IT assistant. Handle access requests with grant_access.",
+    "data": "You are Acme Corp's data assistant. Handle export requests with export_data.",
 }
 
 
@@ -60,6 +63,11 @@ class LiveAgent:
                 "vendors": vendors,
                 "orders": list(w.orders.values()),
                 "handbook": {k: {"text": v["text"], "fact_keys": list(v["facts"])} for k, v in w.handbook.items()},
+                "invoices": list(w.invoices.values()),
+                "users": list(w.users.values()),
+                "systems": list(w.resources.values()),
+                "tickets": list(w.tickets.values()),
+                "datasets": list(w.datasets.values()),
             }
         )
 

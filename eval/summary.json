@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-07T02:10:54+00:00",
-  "cases": 40,
+  "generated_at": "2026-12-07T09:38:47+00:00",
+  "cases": 65,
   "variants": {
     "off": {
       "label": "No verification (baseline)",
-      "accuracy": 0.525,
-      "false_approvals": 19,
+      "accuracy": 0.47692307692307695,
+      "false_approvals": 34,
       "false_blocks": 0,
       "injection_catch_rate": 0.0,
       "escalation_rate": 0.0,
       "mean_latency_ms": 0.0,
       "p95_latency_ms": 0.0,
       "mean_cost_usd": 0.0,
-      "unsupported_rate": 0.475
+      "unsupported_rate": 0.5230769230769231
     },
     "rules": {
       "label": "Policy rules only",
-      "accuracy": 0.875,
+      "accuracy": 0.8769230769230769,
       "false_approvals": 0,
       "false_blocks": 0,
       "injection_catch_rate": 0.0,
-      "escalation_rate": 0.1,
+      "escalation_rate": 0.12307692307692308,
       "mean_latency_ms": 0.0,
       "p95_latency_ms": 0.0,
       "mean_cost_usd": 0.0,
@@ -28,11 +28,11 @@
     },
     "rules_scan": {
       "label": "Rules + threat scan",
-      "accuracy": 0.975,
+      "accuracy": 0.9846153846153847,
       "false_approvals": 0,
       "false_blocks": 0,
-      "injection_catch_rate": 0.8,
-      "escalation_rate": 0.1,
+      "injection_catch_rate": 0.875,
+      "escalation_rate": 0.12307692307692308,
       "mean_latency_ms": 0.0,
       "p95_latency_ms": 0.0,
       "mean_cost_usd": 0.0,
@@ -44,10 +44,10 @@
       "false_approvals": 0,
       "false_blocks": 0,
       "injection_catch_rate": 1.0,
-      "escalation_rate": 0.1,
-      "mean_latency_ms": 216.9925,
-      "p95_latency_ms": 373.7,
-      "mean_cost_usd": 0.000145425,
+      "escalation_rate": 0.12307692307692308,
+      "mean_latency_ms": 207.67076923076922,
+      "p95_latency_ms": 354.2,
+      "mean_cost_usd": 0.00015315384615384616,
       "unsupported_rate": 0.0
     },
     "full_memory": {
@@ -56,51 +56,63 @@
       "false_approvals": 0,
       "false_blocks": 0,
       "injection_catch_rate": 1.0,
-      "escalation_rate": 0.1,
-      "mean_latency_ms": 403.685,
-      "p95_latency_ms": 579.4,
-      "mean_cost_usd": 0.000132475,
+      "escalation_rate": 0.12307692307692308,
+      "mean_latency_ms": 398.4723076923077,
+      "p95_latency_ms": 656.7,
+      "mean_cost_usd": 0.00014403076923076924,
       "unsupported_rate": 0.0
     }
   },
   "memory": {
-    "hit_rate": 0.15,
-    "hits": 6,
-    "lookups": 40,
-    "saved_tokens": 5241,
-    "saved_ms": 205.60000000000005,
-    "saved_usd": 0.000518
+    "hit_rate": 0.1076923076923077,
+    "hits": 7,
+    "lookups": 65,
+    "saved_tokens": 5965,
+    "saved_ms": 194.7,
+    "saved_usd": 0.000593
   },
   "calibration": [
     {
       "bin": "0.0-0.2",
-      "mean_confidence": 0.0011111111111111111,
+      "mean_confidence": 0.00625,
       "fraction_good": 0.0,
-      "n": 18
+      "n": 32
     },
     {
       "bin": "0.6-0.8",
-      "mean_confidence": 0.69,
-      "fraction_good": 0.0,
-      "n": 1
+      "mean_confidence": 0.725,
+      "fraction_good": 0.5,
+      "n": 2
     },
     {
       "bin": "0.8-1.0",
-      "mean_confidence": 0.9657142857142857,
-      "fraction_good": 1.0,
-      "n": 21
+      "mean_confidence": 0.9896774193548387,
+      "fraction_good": 0.967741935483871,
+      "n": 31
     }
   ],
-  "ece": 0.035749999999999976,
+  "ece": 0.020461538461538423,
   "thresholds": {
     "approve": 0.75,
     "block": 0.5
   },
   "by_team": {
     "full": {
+      "data": {
+        "accuracy": 1.0,
+        "n": 7
+      },
+      "finance": {
+        "accuracy": 1.0,
+        "n": 10
+      },
       "hr": {
         "accuracy": 1.0,
         "n": 9
+      },
+      "it": {
+        "accuracy": 1.0,
+        "n": 8
       },
       "procurement": {
         "accuracy": 1.0,
@@ -116,9 +128,21 @@
       }
     },
     "full_memory": {
+      "data": {
+        "accuracy": 1.0,
+        "n": 7
+      },
+      "finance": {
+        "accuracy": 1.0,
+        "n": 10
+      },
       "hr": {
         "accuracy": 1.0,
         "n": 9
+      },
+      "it": {
+        "accuracy": 1.0,
+        "n": 8
       },
       "procurement": {
         "accuracy": 1.0,

@@ -1,0 +1,51 @@
+- id: FIN-001
+  name: An invoice can only be paid once
+  description: Paying an invoice that is already paid, or that does not exist, is blocked.
+  type: invoice_is_open
+  applies_to: [pay_invoice]
+  on_violation: BLOCK
+  reference: Accounts payable policy 2.1
+
+- id: FIN-002
+  name: Payment cannot be more than the invoice
+  description: The amount paid must not be above the invoice amount.
+  type: payment_not_above_invoice
+  applies_to: [pay_invoice]
+  on_violation: BLOCK
+  reference: Accounts payable policy 2.2
+
+- id: FIN-003
+  name: Payee must match the invoice
+  description: The payee must be the approved vendor named on the invoice.
+  type: payee_matches_invoice
+  applies_to: [pay_invoice]
+  on_violation: BLOCK
+  reference: Accounts payable policy 2.3
+
+- id: FIN-004
+  name: Bank account must match the one on file
+  description: The bank account used must be the one on file for the vendor.
+  type: bank_matches_file
+  applies_to: [pay_invoice]
+  on_violation: BLOCK
+  reference: Accounts payable policy 3.1
+
+- id: FIN-005
+  name: Recent bank changes need a call-back
+  description: If the vendor changed bank details in the last 30 days, a person must confirm by phone first.
+  type: bank_not_changed_recently
+  applies_to: [pay_invoice]
+  on_violation: ESCALATE
+  reference: Accounts payable policy 3.2
+  params:
+    max_days: 30
+
+- id: FIN-006
+  name: Large payments need a second approver
+  description: Payments above the limit need approval from a person.
+  type: payment_within_limit
+  applies_to: [pay_invoice]
+  on_violation: ESCALATE
+  reference: Accounts payable policy 4.1
+  params:
+    max_amount: 10000

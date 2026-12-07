@@ -21,6 +21,8 @@ class ReviewItem(SQLModel, table=True):
     decision_note: str | None = None
     decided_at: str | None = None
     result_message: str | None = None  # what happened after the decision
+    source: str = "sandbox"  # sandbox | api | mcp: who asked
+    executed: bool = False  # whether the (simulated) action has run after approval
 
 
 class ReviewStore:
@@ -51,6 +53,16 @@ class ReviewStore:
             item = session.get(ReviewItem, item_id)
             item.status, item.decided_by, item.decision_note, item.result_message = status, decided_by, note, result_message
             item.decided_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            session.add(item)
+            session.commit()
+            session.refresh(item)
+            return item
+
+    def mark_executed(self, item_id: int, message: str) -> ReviewItem:
+        with Session(self.engine, expire_on_commit=False) as session:
+            item = session.get(ReviewItem, item_id)
+            item.executed = True
+            item.result_message = message
             session.add(item)
             session.commit()
             session.refresh(item)

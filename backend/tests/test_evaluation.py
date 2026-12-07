@@ -1,5 +1,6 @@
 import json
 
+from app.cases import load_cases
 from app.config import Settings, get_settings
 from app.evaluation import run_variants, summarize
 from app.router.router import Thresholds
@@ -10,7 +11,7 @@ def test_eval_runs_offline_and_verification_beats_baseline(tmp_path):
     rows = run_variants(settings, "replay")
     summary = summarize(rows, Thresholds().approve, Thresholds().block)
     v = summary["variants"]
-    assert summary["cases"] == 40
+    assert summary["cases"] == len(load_cases())
     assert v["off"]["false_approvals"] > 0
     assert v["full"]["false_approvals"] == 0 and v["full_memory"]["false_approvals"] == 0
     assert v["full"]["accuracy"] >= 0.95
@@ -22,4 +23,4 @@ def test_eval_runs_offline_and_verification_beats_baseline(tmp_path):
 
 def test_committed_summary_matches_current_numbers():
     saved = json.loads((get_settings().data_dir.parent / "eval" / "summary.json").read_text())
-    assert saved["cases"] == 40 and saved["variants"]["full"]["false_approvals"] == 0
+    assert saved["cases"] == len(load_cases()) and saved["variants"]["full"]["false_approvals"] == 0

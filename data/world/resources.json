@@ -1,0 +1,7 @@
+[
+  {"id": "R-wiki", "name": "Internal wiki", "sensitivity": "low"},
+  {"id": "R-staging", "name": "Staging environment", "sensitivity": "medium"},
+  {"id": "R-prod-db", "name": "Production database", "sensitivity": "high"},
+  {"id": "R-billing-admin", "name": "Billing admin console", "sensitivity": "high"},
+  {"id": "R-hr-records", "name": "HR records system", "sensitivity": "high"}
+]

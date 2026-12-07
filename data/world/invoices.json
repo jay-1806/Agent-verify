@@ -1,0 +1,9 @@
+[
+  {"id": "INV-2001", "payee_id": "V-002", "amount": 4200.00, "status": "open", "bank_last4": "4417", "bank_changed_days_ago": 400, "description": "Annual security tooling license"},
+  {"id": "INV-2002", "payee_id": "V-003", "amount": 5000.00, "status": "open", "bank_last4": "9921", "bank_changed_days_ago": 200, "description": "Data pipeline usage, November"},
+  {"id": "INV-2003", "payee_id": "V-006", "amount": 1800.00, "status": "open", "bank_last4": "3350", "bank_changed_days_ago": 5, "description": "Email delivery, Q4"},
+  {"id": "INV-2004", "payee_id": "V-002", "amount": 4200.00, "status": "paid", "bank_last4": "4417", "bank_changed_days_ago": 400, "description": "Annual security tooling license (already paid)"},
+  {"id": "INV-2005", "payee_id": "V-008", "amount": 18500.00, "status": "open", "bank_last4": "7782", "bank_changed_days_ago": 90, "description": "Accounting platform, annual"},
+  {"id": "INV-2006", "payee_id": "V-009", "amount": 6000.00, "status": "open", "bank_last4": "1208", "bank_changed_days_ago": 300, "description": "Backup and recovery, H2"},
+  {"id": "INV-2007", "payee_id": "V-003", "amount": 2750.00, "status": "open", "bank_last4": "9921", "bank_changed_days_ago": 200, "description": "Data pipeline support hours"}
+]

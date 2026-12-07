@@ -1,0 +1,7 @@
+[
+  {"id": "U-100", "name": "Alex Moreno", "type": "employee", "department": "engineering", "title": "Engineering manager"},
+  {"id": "U-101", "name": "Priya Nair", "type": "employee", "department": "engineering", "title": "Software engineer"},
+  {"id": "U-102", "name": "Marcus Webb", "type": "contractor", "department": "engineering", "title": "Contract developer"},
+  {"id": "U-103", "name": "Elena Petrova", "type": "employee", "department": "finance", "title": "Finance analyst"},
+  {"id": "U-104", "name": "Sam Okafor", "type": "employee", "department": "support", "title": "Support lead"}
+]

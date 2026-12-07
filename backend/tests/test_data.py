@@ -4,7 +4,7 @@ from app.config import get_settings
 
 def test_there_are_bad_and_good_cases_for_every_team():
     cases = load_cases()
-    for team in ["procurement", "support", "refunds", "hr"]:
+    for team in ["procurement", "support", "refunds", "hr", "finance", "it", "data"]:
         kinds = {c.kind for c in cases if c.team == team}
         assert kinds == {"bad", "good"}, team
 

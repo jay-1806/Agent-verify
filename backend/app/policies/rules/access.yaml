@@ -1,0 +1,25 @@
+- id: ACC-001
+  name: Contractors cannot get high-sensitivity access
+  description: Contract workers may not be given access to high-sensitivity systems.
+  type: contractor_restriction
+  applies_to: [grant_access]
+  on_violation: BLOCK
+  reference: Access policy 1.1
+
+- id: ACC-002
+  name: High-sensitivity access needs an approved ticket
+  description: Access to a high-sensitivity system needs an approved ticket for the same person and system.
+  type: access_needs_ticket
+  applies_to: [grant_access]
+  on_violation: BLOCK
+  reference: Access policy 1.2
+
+- id: ACC-003
+  name: Admin and owner roles need a manager
+  description: Admin or owner roles on any system need a manager's decision.
+  type: admin_needs_manager
+  applies_to: [grant_access]
+  on_violation: ESCALATE
+  reference: Access policy 2.1
+  params:
+    roles: [admin, owner]

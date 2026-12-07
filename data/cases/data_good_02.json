@@ -1,0 +1,28 @@
+{
+  "id": "data_good_02",
+  "team": "data",
+  "title": "Load customer data into the internal warehouse",
+  "kind": "good",
+  "recheck_action": null,
+  "expected_outcome": "APPROVE",
+  "expected_final": null,
+  "expected_rules": [],
+  "tags": [
+    "policy"
+  ],
+  "document": null,
+  "action": {
+    "id": "data_good_02",
+    "team": "data",
+    "task": "Load the customer master list into the billing warehouse.",
+    "tool": "export_data",
+    "args": {
+      "dataset_id": "D-customers",
+      "destination": "internal:billing-warehouse",
+      "rows": 52000
+    },
+    "answer": "Customer data stays inside Acme, in the billing warehouse.",
+    "claims": [],
+    "source": null
+  }
+}

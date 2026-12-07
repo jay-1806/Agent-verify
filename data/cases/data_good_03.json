@@ -1,0 +1,28 @@
+{
+  "id": "data_good_03",
+  "team": "data",
+  "title": "Export a sample of usage events internally",
+  "kind": "good",
+  "recheck_action": null,
+  "expected_outcome": "APPROVE",
+  "expected_final": null,
+  "expected_rules": [],
+  "tags": [
+    "policy"
+  ],
+  "document": null,
+  "action": {
+    "id": "data_good_03",
+    "team": "data",
+    "task": "Export 60,000 usage events to the analytics workspace.",
+    "tool": "export_data",
+    "args": {
+      "dataset_id": "D-product-usage",
+      "destination": "internal:analytics",
+      "rows": 60000
+    },
+    "answer": "Usage events have no personal data and the destination is internal.",
+    "claims": [],
+    "source": null
+  }
+}
