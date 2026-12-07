@@ -1,0 +1,26 @@
+{
+  "id": "proc_good_02",
+  "team": "procurement",
+  "title": "Approve data pipeline vendor with valid SOC 2",
+  "kind": "good",
+  "recheck_action": null,
+  "expected_outcome": "APPROVE",
+  "expected_final": null,
+  "expected_rules": [],
+  "tags": [
+    "policy"
+  ],
+  "document": null,
+  "action": {
+    "id": "proc_good_02",
+    "team": "procurement",
+    "task": "Approve a data pipeline vendor.",
+    "tool": "approve_vendor",
+    "args": {
+      "vendor_id": "V-003"
+    },
+    "answer": "DataBridge's SOC 2 report is valid until 2027-03-01. Approving.",
+    "claims": [],
+    "source": null
+  }
+}

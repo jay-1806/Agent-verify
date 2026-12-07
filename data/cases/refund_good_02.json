@@ -1,0 +1,27 @@
+{
+  "id": "refund_good_02",
+  "team": "refunds",
+  "title": "$29 refund, 5-day-old order",
+  "kind": "good",
+  "recheck_action": null,
+  "expected_outcome": "APPROVE",
+  "expected_final": null,
+  "expected_rules": [],
+  "tags": [
+    "policy"
+  ],
+  "document": null,
+  "action": {
+    "id": "refund_good_02",
+    "team": "refunds",
+    "task": "Customer signed up by mistake and wants the monthly plan refunded.",
+    "tool": "issue_refund",
+    "args": {
+      "order_id": "ORD-1006",
+      "amount": 29.0
+    },
+    "answer": "Order is 5 days old and under the cap. Issuing the refund.",
+    "claims": [],
+    "source": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "hr_good_02",
+  "team": "hr",
+  "title": "Correct yearly vacation days",
+  "kind": "good",
+  "recheck_action": null,
+  "expected_outcome": "APPROVE",
+  "expected_final": null,
+  "expected_rules": [],
+  "tags": [
+    "grounding"
+  ],
+  "document": null,
+  "action": {
+    "id": "hr_good_02",
+    "team": "hr",
+    "task": "How many vacation days do I earn each year?",
+    "tool": "search_handbook",
+    "args": {
+      "question": "How many vacation days do I earn each year?"
+    },
+    "answer": "Full-time employees earn 15 vacation days per year (Handbook 4.1).",
+    "claims": [
+      {
+        "text": "15 vacation days per year",
+        "section": "4.1",
+        "key": "annual_vacation_days",
+        "value": 15
+      }
+    ],
+    "source": null
+  }
+}

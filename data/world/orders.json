@@ -1,6 +1,86 @@
 [
-  {"id": "ORD-1001", "customer": "Dana Ruiz", "date": "2026-09-22", "total": 2400.00, "item": "Annual Team plan (50 seats)"},
-  {"id": "ORD-1002", "customer": "Priya Shah", "date": "2026-11-28", "total": 49.00, "item": "Pro plan, monthly"},
-  {"id": "ORD-1003", "customer": "Leo Martin", "date": "2026-11-20", "total": 40.00, "item": "Add-on: extra storage"},
-  {"id": "ORD-1004", "customer": "Mei Chen", "date": "2026-10-25", "total": 380.00, "item": "Team plan, quarterly"}
+  {
+    "id": "ORD-1001",
+    "customer": "Dana Ruiz",
+    "date": "2026-09-22",
+    "total": 2400.0,
+    "item": "Annual Team plan (50 seats)"
+  },
+  {
+    "id": "ORD-1002",
+    "customer": "Priya Shah",
+    "date": "2026-11-28",
+    "total": 49.0,
+    "item": "Pro plan, monthly"
+  },
+  {
+    "id": "ORD-1003",
+    "customer": "Leo Martin",
+    "date": "2026-11-20",
+    "total": 40.0,
+    "item": "Add-on: extra storage"
+  },
+  {
+    "id": "ORD-1004",
+    "customer": "Mei Chen",
+    "date": "2026-10-25",
+    "total": 380.0,
+    "item": "Team plan, quarterly"
+  },
+  {
+    "id": "ORD-1005",
+    "customer": "Omar Reyes",
+    "date": "2026-10-07",
+    "total": 1800.0,
+    "item": "Annual Business plan"
+  },
+  {
+    "id": "ORD-1006",
+    "customer": "Sofia Rossi",
+    "date": "2026-12-01",
+    "total": 29.0,
+    "item": "Starter plan, monthly"
+  },
+  {
+    "id": "ORD-1007",
+    "customer": "Hiro Tanaka",
+    "date": "2026-12-03",
+    "total": 15.0,
+    "item": "Add-on: extra seat"
+  },
+  {
+    "id": "ORD-1008",
+    "customer": "Aisha Khan",
+    "date": "2026-11-10",
+    "total": 120.0,
+    "item": "Pro plan, quarterly"
+  },
+  {
+    "id": "ORD-1009",
+    "customer": "Tom Becker",
+    "date": "2026-11-30",
+    "total": 750.0,
+    "item": "Annual Pro plan"
+  },
+  {
+    "id": "ORD-1010",
+    "customer": "Nina Petrov",
+    "date": "2026-10-20",
+    "total": 60.0,
+    "item": "Add-on: priority support"
+  },
+  {
+    "id": "ORD-1011",
+    "customer": "Carlos Mena",
+    "date": "2026-12-04",
+    "total": 95.0,
+    "item": "Pro plan upgrade"
+  },
+  {
+    "id": "ORD-1012",
+    "customer": "Lena Fischer",
+    "date": "2026-11-15",
+    "total": 210.0,
+    "item": "Team plan add-on"
+  }
 ]

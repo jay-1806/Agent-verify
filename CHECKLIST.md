@@ -35,11 +35,11 @@ Source plan: `PLAN.md` in the context store (`agent-verify/PLAN.md`). Tick items
 - [x] Dashboard core pages (React + Vite + TS + Tailwind): run a case, incidents, memory, audit
 
 ## Day 4 - Compare, review, eval, CI
-- [ ] OFF vs ON compare view
-- [ ] Human review queue
+- [x] OFF vs ON compare view
+- [x] Human review queue
 - [x] Incidents + Memory pages (done early, in Day 3)
-- [ ] Eval harness (~40 cases) + charts
-- [ ] GitHub Actions CI
+- [x] Eval harness (~40 cases) + charts
+- [x] GitHub Actions CI
 
 ## Day 5 - Polish
 - [ ] Replay mode (cached API responses)

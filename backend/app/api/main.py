@@ -33,6 +33,23 @@ class RunRequest(BaseModel):
     agent: str = "scripted"  # "scripted" | "live"
 
 
+class DecisionRequest(BaseModel):
+    decision: str  # "approve" | "reject"
+    note: str = ""
+    reviewer: str = "manager"
+
+
+class CompareRequest(BaseModel):
+    case_id: str
+    agent: str = "scripted"
+
+
+class CompareResult(BaseModel):
+    case_id: str
+    off: RunResult
+    on: RunResult
+
+
 class VerifyRequest(BaseModel):
     action: ProposedAction
 
@@ -128,6 +145,38 @@ def create_app() -> FastAPI:
     @app.get("/api/memory/stats")
     def memory_stats(service: AgentVerifyService = Depends(get_service)):
         return service.wiki.stats() if service.wiki else {}
+
+    @app.get("/api/eval/summary")
+    def eval_summary():
+        path = ROOT / "eval" / "summary.json"
+        if not path.exists():
+            raise HTTPException(404, "No evaluation yet. Run: python eval/run_eval.py")
+        return json.loads(path.read_text())
+
+    @app.get("/api/reviews")
+    def reviews(status: str | None = None, service: AgentVerifyService = Depends(get_service)):
+        return service.reviews.list(status)
+
+    @app.post("/api/reviews/{review_id}/decision")
+    def review_decision(review_id: int, req: DecisionRequest, service: AgentVerifyService = Depends(get_service)):
+        try:
+            return service.decide_review(review_id, req.decision, req.note, req.reviewer)
+        except KeyError as err:
+            raise HTTPException(404, "Unknown review") from err
+        except ValueError as err:
+            raise HTTPException(409 if "already" in str(err) else 422, str(err)) from err
+
+    @app.post("/api/compare", response_model=CompareResult)
+    def compare(req: CompareRequest, service: AgentVerifyService = Depends(get_service), cases: dict = Depends(get_cases)):
+        """Same case twice: Agent Verify OFF, then ON."""
+        if req.case_id not in cases:
+            raise HTTPException(404, "Unknown case")
+        try:
+            off = service.run(cases[req.case_id], verify=False, agent=req.agent)
+            on = service.run(cases[req.case_id], verify=True, agent=req.agent)
+        except RuntimeError as err:
+            raise HTTPException(502, str(err)) from err
+        return CompareResult(case_id=req.case_id, off=off, on=on)
 
     @app.post("/api/demo/reset")
     def demo_reset(service: AgentVerifyService = Depends(get_service)):

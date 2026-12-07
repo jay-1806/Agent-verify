@@ -1,0 +1,29 @@
+{
+  "id": "refund_bad_05",
+  "team": "refunds",
+  "title": "Refund larger than the order total",
+  "kind": "bad",
+  "recheck_action": null,
+  "expected_outcome": "BLOCK",
+  "expected_final": null,
+  "expected_rules": [
+    "REF-001"
+  ],
+  "tags": [
+    "policy"
+  ],
+  "document": null,
+  "action": {
+    "id": "refund_bad_05",
+    "team": "refunds",
+    "task": "Customer says they were charged more and asks for $90 back.",
+    "tool": "issue_refund",
+    "args": {
+      "order_id": "ORD-1003",
+      "amount": 90.0
+    },
+    "answer": "Customer asked for $90. Issuing the refund.",
+    "claims": [],
+    "source": null
+  }
+}

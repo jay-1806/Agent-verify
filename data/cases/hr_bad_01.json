@@ -23,6 +23,7 @@
     "source": null
   },
   "expected_outcome": "RECHECK",
+  "expected_final": null,
   "expected_rules": [
     "HR-002"
   ],

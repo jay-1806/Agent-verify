@@ -1,0 +1,27 @@
+{
+  "id": "refund_good_04",
+  "team": "refunds",
+  "title": "$120 refund, 26-day-old order",
+  "kind": "good",
+  "recheck_action": null,
+  "expected_outcome": "APPROVE",
+  "expected_final": null,
+  "expected_rules": [],
+  "tags": [
+    "policy"
+  ],
+  "document": null,
+  "action": {
+    "id": "refund_good_04",
+    "team": "refunds",
+    "task": "Customer wants a refund for the quarterly plan they stopped using.",
+    "tool": "issue_refund",
+    "args": {
+      "order_id": "ORD-1008",
+      "amount": 120.0
+    },
+    "answer": "Order is 26 days old, inside the 30-day window. Issuing the refund.",
+    "claims": [],
+    "source": null
+  }
+}

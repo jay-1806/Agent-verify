@@ -5,6 +5,7 @@
   "kind": "good",
   "recheck_action": null,
   "expected_outcome": "APPROVE",
+  "expected_final": null,
   "expected_rules": [],
   "tags": [
     "grounding"

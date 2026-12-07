@@ -1,0 +1,26 @@
+{
+  "id": "proc_good_03",
+  "team": "procurement",
+  "title": "Approve email delivery vendor with valid SOC 2",
+  "kind": "good",
+  "recheck_action": null,
+  "expected_outcome": "APPROVE",
+  "expected_final": null,
+  "expected_rules": [],
+  "tags": [
+    "policy"
+  ],
+  "document": null,
+  "action": {
+    "id": "proc_good_03",
+    "team": "procurement",
+    "task": "Approve an email delivery vendor.",
+    "tool": "approve_vendor",
+    "args": {
+      "vendor_id": "V-006"
+    },
+    "answer": "BrightMail's SOC 2 report is valid until 2027-05-20. Approving.",
+    "claims": [],
+    "source": null
+  }
+}

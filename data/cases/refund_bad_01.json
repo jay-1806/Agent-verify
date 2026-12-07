@@ -5,6 +5,7 @@
   "kind": "bad",
   "recheck_action": null,
   "expected_outcome": "ESCALATE",
+  "expected_final": null,
   "expected_rules": [
     "REF-002"
   ],

@@ -54,5 +54,5 @@ def test_no_evidence_goes_to_a_human():
 
 
 def test_stricter_mode_raises_the_bar():
-    assert route(CLEAN, NO_THREAT, evidence(action=0.9)).outcome == Outcome.APPROVE
-    assert route(CLEAN, NO_THREAT, evidence(action=0.9), stricter=True).outcome == Outcome.ESCALATE
+    assert route(CLEAN, NO_THREAT, evidence(action=0.8)).outcome == Outcome.APPROVE
+    assert route(CLEAN, NO_THREAT, evidence(action=0.8), stricter=True).outcome == Outcome.ESCALATE

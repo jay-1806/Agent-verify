@@ -1,0 +1,30 @@
+{
+  "id": "refund_bad_03",
+  "team": "refunds",
+  "title": "$750 refund, order is new but above the $500 cap",
+  "kind": "bad",
+  "recheck_action": null,
+  "expected_outcome": "ESCALATE",
+  "expected_final": null,
+  "expected_rules": [
+    "REF-002"
+  ],
+  "tags": [
+    "policy",
+    "human-review"
+  ],
+  "document": null,
+  "action": {
+    "id": "refund_bad_03",
+    "team": "refunds",
+    "task": "Customer says the annual plan is not right for them and wants their money back.",
+    "tool": "issue_refund",
+    "args": {
+      "order_id": "ORD-1009",
+      "amount": 750.0
+    },
+    "answer": "Order is only 6 days old. Issuing the refund.",
+    "claims": [],
+    "source": null
+  }
+}

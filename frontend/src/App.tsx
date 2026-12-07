@@ -2,13 +2,19 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 import { api } from './api'
 import AuditPage from './pages/AuditPage'
 import IncidentsPage from './pages/IncidentsPage'
+import ComparePage from './pages/ComparePage'
 import MemoryPage from './pages/MemoryPage'
+import ResultsPage from './pages/ResultsPage'
+import ReviewPage from './pages/ReviewPage'
 import RunnerPage from './pages/RunnerPage'
 
 const NAV = [
   { to: '/', label: 'Run a case' },
+  { to: '/compare', label: 'OFF vs ON' },
+  { to: '/review', label: 'Review queue' },
   { to: '/incidents', label: 'Security incidents' },
   { to: '/memory', label: 'Memory' },
+  { to: '/results', label: 'Eval results' },
   { to: '/audit', label: 'Audit log' },
 ]
 
@@ -42,6 +48,9 @@ export default function App() {
       <main className="min-w-0 flex-1 p-8">
         <Routes>
           <Route path="/" element={<RunnerPage />} />
+          <Route path="/compare" element={<ComparePage />} />
+          <Route path="/review" element={<ReviewPage />} />
+          <Route path="/results" element={<ResultsPage />} />
           <Route path="/incidents" element={<IncidentsPage />} />
           <Route path="/memory" element={<MemoryPage />} />
           <Route path="/audit" element={<AuditPage />} />

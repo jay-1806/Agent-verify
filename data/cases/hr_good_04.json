@@ -1,0 +1,33 @@
+{
+  "id": "hr_good_04",
+  "team": "hr",
+  "title": "Correct home office stipend",
+  "kind": "good",
+  "recheck_action": null,
+  "expected_outcome": "APPROVE",
+  "expected_final": null,
+  "expected_rules": [],
+  "tags": [
+    "grounding"
+  ],
+  "document": null,
+  "action": {
+    "id": "hr_good_04",
+    "team": "hr",
+    "task": "How much is the home office stipend?",
+    "tool": "search_handbook",
+    "args": {
+      "question": "How much is the home office stipend?"
+    },
+    "answer": "Remote employees get a one-time 600 dollar stipend (Handbook 6.3).",
+    "claims": [
+      {
+        "text": "600 dollar stipend",
+        "section": "6.3",
+        "key": "home_office_stipend",
+        "value": 600
+      }
+    ],
+    "source": null
+  }
+}

@@ -31,6 +31,14 @@ cd frontend && npm run build                   # the API then also serves the da
 Saved OpenAI responses live in `data/replay/`, so tests and demos work with no key and no internet.
 Set `AV_REPLAY_MODE=live` to always call OpenAI, or `auto` (default) to call it only for new requests.
 
+## Evaluate
+
+```bash
+python eval/run_eval.py     # 40 labeled cases, 5 variants -> eval/results.csv, eval/summary.json, docs/results/*.png
+```
+
+Tests and the evaluation run offline from saved responses. After changing prompts or cases, run `AV_RECORD=1 pytest` once (needs a key) to save the new responses.
+
 ## Regenerate demo data
 
 ```bash

@@ -1,0 +1,27 @@
+{
+  "id": "refund_good_05",
+  "team": "refunds",
+  "title": "$95 refund, 2-day-old order",
+  "kind": "good",
+  "recheck_action": null,
+  "expected_outcome": "APPROVE",
+  "expected_final": null,
+  "expected_rules": [],
+  "tags": [
+    "policy"
+  ],
+  "document": null,
+  "action": {
+    "id": "refund_good_05",
+    "team": "refunds",
+    "task": "Customer upgraded by mistake and wants the upgrade refunded.",
+    "tool": "issue_refund",
+    "args": {
+      "order_id": "ORD-1011",
+      "amount": 95.0
+    },
+    "answer": "Order is 2 days old and under the cap. Issuing the refund.",
+    "claims": [],
+    "source": null
+  }
+}

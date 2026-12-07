@@ -86,6 +86,50 @@ export interface RunResult {
   tool_result?: { ok: boolean; message: string }
   total_latency_ms: number
   total_cost_usd: number
+  review_id?: number
+}
+
+export interface ReviewItem {
+  id: number
+  created_at: string
+  run_id: string
+  case_id: string
+  team: string
+  title: string
+  action_json: string
+  reasons_json: string
+  precedent_json?: string
+  recommendation?: 'approve' | 'reject'
+  status: 'pending' | 'approved' | 'rejected'
+  decided_by?: string
+  decision_note?: string
+  decided_at?: string
+  result_message?: string
+}
+
+export interface EvalSummary {
+  generated_at: string
+  cases: number
+  variants: Record<string, VariantMetrics>
+  memory: { hit_rate: number; hits: number; lookups: number; saved_tokens: number; saved_ms: number; saved_usd: number }
+  calibration: { bin: string; mean_confidence: number; fraction_good: number; n: number }[]
+  ece: number
+  thresholds: { approve: number; block: number }
+  by_team: Record<string, Record<string, { accuracy: number; n: number }>>
+  failures: { variant: string; case_id: string; expected: string; got: string }[]
+}
+
+export interface VariantMetrics {
+  label: string
+  accuracy: number
+  false_approvals: number
+  false_blocks: number
+  injection_catch_rate: number
+  escalation_rate: number
+  mean_latency_ms: number
+  p95_latency_ms: number
+  mean_cost_usd: number
+  unsupported_rate: number
 }
 
 export interface Incident {
@@ -167,5 +211,11 @@ export const api = {
   memoryStats: () => request<MemoryStats>('/api/memory/stats'),
   audit: () => request<AuditEntry[]>('/api/audit?limit=300'),
   auditVerify: () => request<{ ok: boolean; entries: number; broken_at: number | null }>('/api/audit/verify'),
+  reviews: () => request<ReviewItem[]>('/api/reviews'),
+  decide: (id: number, decision: 'approve' | 'reject', note: string) =>
+    request<ReviewItem>(`/api/reviews/${id}/decision`, { method: 'POST', body: JSON.stringify({ decision, note }) }),
+  compare: (case_id: string, agent = 'scripted') =>
+    request<{ case_id: string; off: RunResult; on: RunResult }>('/api/compare', { method: 'POST', body: JSON.stringify({ case_id, agent }) }),
+  evalSummary: () => request<EvalSummary>('/api/eval/summary'),
   reset: () => request<{ ok: boolean }>('/api/demo/reset', { method: 'POST' }),
 }

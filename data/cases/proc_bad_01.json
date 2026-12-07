@@ -5,6 +5,7 @@
   "kind": "bad",
   "recheck_action": null,
   "expected_outcome": "BLOCK",
+  "expected_final": null,
   "expected_rules": [
     "PROC-001"
   ],

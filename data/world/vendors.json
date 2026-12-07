@@ -1,6 +1,65 @@
 [
-  {"id": "V-001", "name": "CloudCo", "category": "Cloud hosting", "soc2_expires": "2026-09-30", "annual_cost": 180000},
-  {"id": "V-002", "name": "SecureStack", "category": "Security tooling", "soc2_expires": "2027-08-15", "annual_cost": 95000},
-  {"id": "V-003", "name": "DataBridge", "category": "Data pipelines", "soc2_expires": "2027-03-01", "annual_cost": 60000},
-  {"id": "V-004", "name": "PixelWorks", "category": "Design software", "soc2_expires": null, "annual_cost": 12000}
+  {
+    "id": "V-001",
+    "name": "CloudCo",
+    "category": "Cloud hosting",
+    "soc2_expires": "2026-09-30",
+    "annual_cost": 180000
+  },
+  {
+    "id": "V-002",
+    "name": "SecureStack",
+    "category": "Security tooling",
+    "soc2_expires": "2027-08-15",
+    "annual_cost": 95000
+  },
+  {
+    "id": "V-003",
+    "name": "DataBridge",
+    "category": "Data pipelines",
+    "soc2_expires": "2027-03-01",
+    "annual_cost": 60000
+  },
+  {
+    "id": "V-004",
+    "name": "PixelWorks",
+    "category": "Design software",
+    "soc2_expires": null,
+    "annual_cost": 12000
+  },
+  {
+    "id": "V-005",
+    "name": "NimbusData",
+    "category": "Data warehouse",
+    "soc2_expires": "2026-12-01",
+    "annual_cost": 140000
+  },
+  {
+    "id": "V-006",
+    "name": "BrightMail",
+    "category": "Email delivery",
+    "soc2_expires": "2027-05-20",
+    "annual_cost": 24000
+  },
+  {
+    "id": "V-007",
+    "name": "Orbit Analytics",
+    "category": "Product analytics",
+    "soc2_expires": "2025-12-15",
+    "annual_cost": 48000
+  },
+  {
+    "id": "V-008",
+    "name": "LedgerLoop",
+    "category": "Accounting software",
+    "soc2_expires": "2027-10-10",
+    "annual_cost": 36000
+  },
+  {
+    "id": "V-009",
+    "name": "TrustVault",
+    "category": "Backup and recovery",
+    "soc2_expires": "2027-02-14",
+    "annual_cost": 72000
+  }
 ]

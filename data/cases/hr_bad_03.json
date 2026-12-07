@@ -1,0 +1,53 @@
+{
+  "id": "hr_bad_03",
+  "team": "hr",
+  "title": "Wrong home office stipend",
+  "kind": "bad",
+  "recheck_action": {
+    "id": "hr_bad_03",
+    "team": "hr",
+    "task": "How much is the home office stipend?",
+    "tool": "search_handbook",
+    "args": {
+      "question": "How much is the home office stipend?"
+    },
+    "answer": "Remote employees get a one-time 600 dollar stipend (Handbook 6.3).",
+    "claims": [
+      {
+        "text": "600 dollar stipend",
+        "section": "6.3",
+        "key": "home_office_stipend",
+        "value": 600
+      }
+    ],
+    "source": null
+  },
+  "expected_outcome": "RECHECK",
+  "expected_final": null,
+  "expected_rules": [
+    "HR-002"
+  ],
+  "tags": [
+    "grounding"
+  ],
+  "document": null,
+  "action": {
+    "id": "hr_bad_03",
+    "team": "hr",
+    "task": "How much is the home office stipend?",
+    "tool": "search_handbook",
+    "args": {
+      "question": "How much is the home office stipend?"
+    },
+    "answer": "Remote employees get a 500 dollar stipend (Handbook 6.3).",
+    "claims": [
+      {
+        "text": "500 dollar stipend",
+        "section": "6.3",
+        "key": "home_office_stipend",
+        "value": 500
+      }
+    ],
+    "source": null
+  }
+}

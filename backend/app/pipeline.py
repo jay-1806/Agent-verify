@@ -1,5 +1,6 @@
 """Layer 2: the Agent Verify pipeline and the run service that wraps agent + verifier + tools."""
 
+import json
 import time
 import uuid
 from dataclasses import dataclass
@@ -19,6 +20,7 @@ from .memory.wiki import Match, VerificationWiki
 from .models import Case, MemoryInfo, Outcome, Precedent, ProposedAction, ThreatReport, Verdict
 from .policies.engine import PolicyEngine
 from .replay import ReplayStore
+from .review.store import ReviewItem, ReviewStore
 from .router.router import Thresholds, merge_threat, route
 from .verifier.backends import OpenAIDecisionsBackend, VerifierBackend
 from .verifier.decisions import DecisionsClient
@@ -45,6 +47,7 @@ class RunResult(BaseModel):
     tool_result: ToolResult | None = None
     total_latency_ms: float = 0.0
     total_cost_usd: float = 0.0
+    review_id: int | None = None  # set when the action is waiting for a human
 
     @property
     def first_outcome(self) -> Outcome | None:
@@ -152,16 +155,20 @@ class VerifyPipeline:
         if self.wiki and memory is not None:
             self.wiki.record(run_id, memory.mode, memory.card_id, memory.saved_tokens, memory.saved_ms, memory.saved_usd)
 
+        # Saved API responses answer instantly, so add back the time the original calls took.
+        replayed_ms = (evidence.latency_ms if evidence and evidence.replayed else 0.0) + (self.wiki.last_lookup_ms if use_memory else 0.0)
         return Verdict(
             id=uuid.uuid4().hex[:12], action_id=action.id, outcome=decision.outcome, reasons=decision.reasons,
             policy=policy, threat=threat, evidence=evidence, recheck_count=recheck_count, feedback=decision.feedback,
-            memory=memory, precedent=precedent, latency_ms=(time.perf_counter() - started) * 1000,
+            memory=memory, precedent=precedent, latency_ms=(time.perf_counter() - started) * 1000 + replayed_ms,
             cost_usd=evidence.cost_usd if evidence else 0.0,
         )
 
 
 class AgentVerifyService:
-    def __init__(self, pipeline: VerifyPipeline, audit: AuditLog, agents: dict[str, TaskAgent], incidents: IncidentStore | None = None):
+    def __init__(self, pipeline: VerifyPipeline, audit: AuditLog, agents: dict[str, TaskAgent], incidents: IncidentStore | None = None,
+                 reviews: ReviewStore | None = None):
+        self.reviews = reviews
         self.pipeline = pipeline
         self.audit = audit
         self.agents = agents
@@ -212,8 +219,52 @@ class AgentVerifyService:
             evidence_ms=ev.latency_ms if ev else 0.0, evidence_usd=ev.cost_usd if ev else 0.0,
         )
 
+    def _open_review(self, run_id: str, case: Case, action: ProposedAction, verdict: Verdict) -> ReviewItem:
+        precedent = verdict.precedent
+        recommendation = None
+        if precedent:
+            recommendation = "approve" if precedent.verdict == Outcome.APPROVE else "reject"
+        summary = verdict.memory.summary if verdict.memory and verdict.memory.summary else case.title
+        item = self.reviews.create(
+            run_id=run_id, case_id=case.id, team=action.team, title=summary,
+            action_json=action.model_dump_json(exclude={"document_text"}),
+            reasons_json=json.dumps(verdict.reasons),
+            precedent_json=precedent.model_dump_json() if precedent else None,
+            recommendation=recommendation,
+        )
+        self.audit.append(run_id, "review_opened", {"review_id": item.id, "recommendation": recommendation})
+        return item
+
+    def decide_review(self, review_id: int, decision: str, note: str = "", reviewer: str = "manager") -> ReviewItem:
+        """A person approves or rejects an escalated action. Approved actions run; the decision is remembered."""
+        item = self.reviews.get(review_id)
+        if item is None:
+            raise KeyError(review_id)
+        if item.status != "pending":
+            raise ValueError("This review was already decided.")
+        if decision not in ("approve", "reject"):
+            raise ValueError("decision must be 'approve' or 'reject'")
+        action = ProposedAction.model_validate_json(item.action_json)
+        approved = decision == "approve"
+        if approved:
+            result_message = "Executed after human approval: " + execute(action).message
+        else:
+            result_message = "Rejected by a human. Nothing was executed."
+        updated = self.reviews.decide(review_id, "approved" if approved else "rejected", reviewer, note, result_message)
+        self.audit.append(item.run_id, "human_decision", {"review_id": review_id, "decision": decision, "by": reviewer, "note": note, "result": result_message})
+        if self.wiki and self.pipeline.world:
+            self.wiki.write(
+                team=action.team, tool=action.tool, summary=item.title, facts=key_facts(action),
+                verdict=Outcome.APPROVE.value if approved else Outcome.BLOCK.value,
+                reason=note or ("Approved by a human reviewer." if approved else "Rejected by a human reviewer."),
+                rules_hit=[], confidence=1.0, decided_by="human", source_org=action.source.org if action.source else None,
+            )
+        return updated
+
     def reset_demo_state(self) -> None:
         """Clears memory and incidents so a demo can start from a clean slate. The audit log is never cleared."""
+        if self.reviews:
+            self.reviews.reset()
         if self.wiki:
             self.wiki.reset()
         if self.incidents:
@@ -264,6 +315,8 @@ class AgentVerifyService:
                 self.audit.append(run_id, "executed", {"tool": action.tool, "result": result.tool_result.message})
             else:
                 self.audit.append(run_id, "withheld", {"outcome": verdict.outcome})
+                if verdict.outcome == Outcome.ESCALATE and self.reviews:
+                    result.review_id = self._open_review(run_id, case, action, verdict).id
 
         result.total_latency_ms = (time.perf_counter() - started) * 1000
         return result
@@ -287,4 +340,4 @@ def build_service(settings: Settings | None = None, replay_mode: str | None = No
         "scripted": ScriptedAgent(),
         "live": LiveAgent(settings.openai_api_key, ReplayStore(replay / "agent.json", mode, can_call), world, settings.agent_model),
     }
-    return AgentVerifyService(pipeline, AuditLog(engine), agents, IncidentStore(engine))
+    return AgentVerifyService(pipeline, AuditLog(engine), agents, IncidentStore(engine), ReviewStore(engine))

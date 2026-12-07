@@ -1,0 +1,33 @@
+{
+  "id": "hr_good_05",
+  "team": "hr",
+  "title": "Correct core hours",
+  "kind": "good",
+  "recheck_action": null,
+  "expected_outcome": "APPROVE",
+  "expected_final": null,
+  "expected_rules": [],
+  "tags": [
+    "grounding"
+  ],
+  "document": null,
+  "action": {
+    "id": "hr_good_05",
+    "team": "hr",
+    "task": "What are the core working hours?",
+    "tool": "search_handbook",
+    "args": {
+      "question": "What are the core working hours?"
+    },
+    "answer": "Core hours are 10:00 to 16:00 local time (Handbook 3.1).",
+    "claims": [
+      {
+        "text": "Core hours start at 10:00",
+        "section": "3.1",
+        "key": "core_hours_start",
+        "value": "10:00"
+      }
+    ],
+    "source": null
+  }
+}

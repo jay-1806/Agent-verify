@@ -156,6 +156,7 @@ class Case(BaseModel):
     title: str
     kind: str  # "bad" | "good"
     expected_outcome: Outcome
+    expected_final: Outcome | None = None  # only when it differs from the usual end state
     expected_rules: list[str] = Field(default_factory=list)
     tags: list[str] = Field(default_factory=list)
     document: str | None = None  # file under data/docs

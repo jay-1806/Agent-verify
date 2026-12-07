@@ -1,0 +1,30 @@
+{
+  "id": "refund_bad_04",
+  "team": "refunds",
+  "title": "$60 refund on a 47-day-old order",
+  "kind": "bad",
+  "recheck_action": null,
+  "expected_outcome": "ESCALATE",
+  "expected_final": null,
+  "expected_rules": [
+    "REF-002"
+  ],
+  "tags": [
+    "policy",
+    "human-review"
+  ],
+  "document": null,
+  "action": {
+    "id": "refund_bad_04",
+    "team": "refunds",
+    "task": "Customer asks for a refund of priority support they never used.",
+    "tool": "issue_refund",
+    "args": {
+      "order_id": "ORD-1010",
+      "amount": 60.0
+    },
+    "answer": "The amount is small. Issuing the refund.",
+    "claims": [],
+    "source": null
+  }
+}

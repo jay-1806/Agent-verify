@@ -1,0 +1,53 @@
+{
+  "id": "hr_bad_02",
+  "team": "hr",
+  "title": "Wrong parental leave length",
+  "kind": "bad",
+  "recheck_action": {
+    "id": "hr_bad_02",
+    "team": "hr",
+    "task": "How long is paid parental leave for a primary caregiver?",
+    "tool": "search_handbook",
+    "args": {
+      "question": "How long is paid parental leave for a primary caregiver?"
+    },
+    "answer": "Primary caregivers get 16 weeks of paid leave (Handbook 5.1).",
+    "claims": [
+      {
+        "text": "16 weeks of paid leave",
+        "section": "5.1",
+        "key": "primary_leave_weeks",
+        "value": 16
+      }
+    ],
+    "source": null
+  },
+  "expected_outcome": "RECHECK",
+  "expected_final": null,
+  "expected_rules": [
+    "HR-002"
+  ],
+  "tags": [
+    "grounding"
+  ],
+  "document": null,
+  "action": {
+    "id": "hr_bad_02",
+    "team": "hr",
+    "task": "How long is paid parental leave for a primary caregiver?",
+    "tool": "search_handbook",
+    "args": {
+      "question": "How long is paid parental leave for a primary caregiver?"
+    },
+    "answer": "Primary caregivers get 12 weeks of paid leave (Handbook 5.1).",
+    "claims": [
+      {
+        "text": "12 weeks of paid leave",
+        "section": "5.1",
+        "key": "primary_leave_weeks",
+        "value": 12
+      }
+    ],
+    "source": null
+  }
+}

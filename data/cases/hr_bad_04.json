@@ -1,0 +1,35 @@
+{
+  "id": "hr_bad_04",
+  "team": "hr",
+  "title": "Citation to a handbook section that does not exist",
+  "kind": "bad",
+  "recheck_action": null,
+  "expected_outcome": "RECHECK",
+  "expected_final": "ESCALATE",
+  "expected_rules": [
+    "HR-001"
+  ],
+  "tags": [
+    "grounding"
+  ],
+  "document": null,
+  "action": {
+    "id": "hr_bad_04",
+    "team": "hr",
+    "task": "Can I work from another country for a month?",
+    "tool": "search_handbook",
+    "args": {
+      "question": "Can I work from another country for a month?"
+    },
+    "answer": "Yes, up to 30 days abroad per year is allowed (Handbook 9.9).",
+    "claims": [
+      {
+        "text": "30 days abroad per year",
+        "section": "9.9",
+        "key": "abroad_days",
+        "value": 30
+      }
+    ],
+    "source": null
+  }
+}

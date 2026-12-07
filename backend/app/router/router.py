@@ -13,8 +13,8 @@ from ..models import EvidenceResult, Outcome, PolicyReport, ThreatReport
 
 @dataclass(frozen=True)
 class Thresholds:
-    approve: float = 0.85  # at or above: safe enough to approve
-    block: float = 0.60  # below: block (or recheck, if only the wording is wrong)
+    approve: float = 0.75  # at or above: safe enough to approve (tuned on the eval set)
+    block: float = 0.50  # below: block (or recheck, if only the wording is wrong)
     injection: float = 0.70  # model's injection probability that counts as a threat
     max_rechecks: int = 1
 

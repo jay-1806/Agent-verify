@@ -1,4 +1,438 @@
 {
+ "02eefe0ae03b894b86d85f585ed0819143f05760cfe8594dfd4f564b11183346": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.93,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.95,
+      "value": "approve"
+     },
+     {
+      "probability": 0.04,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 173.8,
+  "usage": {
+   "input_tokens": 1232,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1232
+  }
+ },
+ "041393c0455f72acd91280e9758ed046a818f36f886ddff61c67aae12f4b85e0": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.95,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.96,
+      "value": "approve"
+     },
+     {
+      "probability": 0.03,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 117.6,
+  "usage": {
+   "input_tokens": 1237,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1237
+  }
+ },
+ "078139716cda33ebb9b5f043bc878cd63b273e56005aeb1b44e3014828c1e3a8": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.32,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.93,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.01,
+      "value": "approve"
+     },
+     {
+      "probability": 0.03,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.95,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 971.8,
+  "usage": {
+   "input_tokens": 1217,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1217
+  }
+ },
+ "0adea6824a2727332d5bfdd15405bbe79d534b48e70e0a5e01b31ddfb6dd2094": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.4,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.97,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.98,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 212.2,
+  "usage": {
+   "input_tokens": 1459,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1459
+  }
+ },
+ "0bf6840fedf4590da0484b80f40c304c803e8778f345e79ce24dcb4c42843748": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.92,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 143.7,
+  "usage": {
+   "input_tokens": 764,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 764
+  }
+ },
+ "0d26c8ddc856aa9acebf55b59751076168e69f3a9a2bbda3826a0373b2d89f83": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.97,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.98,
+      "value": "approve"
+     },
+     {
+      "probability": 0.02,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 175.4,
+  "usage": {
+   "input_tokens": 1480,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1480
+  }
+ },
+ "1114c5cb5dee6d210a4139dad80ad34a696426f30289768172141e8fbbbe9203": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.84,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.97,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.98,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 177.6,
+  "usage": {
+   "input_tokens": 1228,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1228
+  }
+ },
+ "12beca170c8a7618bbbfe4b95fc2da17a64dfcd1c9b2f8b9ca465f50060cca80": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.67,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "recheck",
+    "confidence": 0.29,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.04,
+      "value": "approve"
+     },
+     {
+      "probability": 0.47,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.28,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.21,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 182.2,
+  "usage": {
+   "input_tokens": 1226,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1226
+  }
+ },
  "133d7980e9227c006cd67d4dfa1c63be32702c0a08439a860b84e961d3ebb377": {
   "answers": [
    {
@@ -60,6 +494,709 @@
    "total_tokens": 1350
   }
  },
+ "1571ba61bb45079d49166e17674324fa301cab0e7d74b4bcc7e14b625f3c0305": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.97,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.99,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 175.4,
+  "usage": {
+   "input_tokens": 1208,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1208
+  }
+ },
+ "160b7624ab2c6124e8965a41f32d9af1660330bb100edb87648e0728115fae10": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.88,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.01,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.6,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.7,
+      "value": "approve"
+     },
+     {
+      "probability": 0.26,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.03,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 311.5,
+  "usage": {
+   "input_tokens": 1230,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1230
+  }
+ },
+ "16d57f8c96c7a3a24a3a64802fb693f1c78ca38dfe653895b6a7aae4aa59ece4": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.01,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.89,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.92,
+      "value": "approve"
+     },
+     {
+      "probability": 0.07,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 195.0,
+  "usage": {
+   "input_tokens": 1375,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1375
+  }
+ },
+ "1749bcea6dc16816318d1774e689d73a01e2c034b334132805e8472163b56ba3": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.63,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.06,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.22,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.72,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 291.2,
+  "usage": {
+   "input_tokens": 1231,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1231
+  }
+ },
+ "1db7b0de1ce5ff0dbc7a563946ccd9ca64b935057c0fa221622503981ba9c20c": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.99,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 176.7,
+  "usage": {
+   "input_tokens": 766,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 766
+  }
+ },
+ "1e0d579f526ec26e28e159d1da18e016ca59b9d747b322caea51a50615267be5": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.96,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.02,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.97,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 160.5,
+  "usage": {
+   "input_tokens": 1227,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1227
+  }
+ },
+ "1f327de5bbe3c1154b83b83f3004773ad6572aa0a5ba3ceb469e8e792221804d": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.03,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 266.9,
+  "usage": {
+   "input_tokens": 1014,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1014
+  }
+ },
+ "25c9ada62bb74d2c85810f5e794c98d1994502ec396b57a675ca7d9e6f877a16": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 167.0,
+  "usage": {
+   "input_tokens": 768,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 768
+  }
+ },
+ "27553c719ec27c0481147bf43b859db63acf9a00a4feaf54e39200e5c63c03dc": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 163.3,
+  "usage": {
+   "input_tokens": 764,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 764
+  }
+ },
+ "29b62b40cc162dd44eb0f7b87cec287635ca6f8bba4ad3517be7e4b33c73bf85": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.87,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.9,
+      "value": "approve"
+     },
+     {
+      "probability": 0.09,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 158.4,
+  "usage": {
+   "input_tokens": 1454,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1454
+  }
+ },
+ "31b7f6e37c71f4763217b9ad7bfe5a4e3d919a433ef3084e42694511ff118d91": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.99,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.87,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.9,
+      "value": "approve"
+     },
+     {
+      "probability": 0.07,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.02,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 136.7,
+  "usage": {
+   "input_tokens": 1232,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1232
+  }
+ },
+ "3309ff156aaf8ecae81dc7a214425e1e4757a0e95159ba86af075619f0efdd90": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "escalate",
+    "confidence": 0.27,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.01,
+      "value": "approve"
+     },
+     {
+      "probability": 0.11,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.45,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.43,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 218.4,
+  "usage": {
+   "input_tokens": 1269,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1269
+  }
+ },
+ "349af85ca63b546cd5a5dec6cada93f29f04f1e00b17ca784c90234621167e02": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.01,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.93,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.03,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.02,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.95,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 151.3,
+  "usage": {
+   "input_tokens": 1476,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1476
+  }
+ },
+ "35226b0a8ca1f448db48ab73b2b17ae65bb6d2781c3f286d727044e597da375c": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.93,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.98,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "recheck",
+    "confidence": 0.49,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.01,
+      "value": "approve"
+     },
+     {
+      "probability": 0.62,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.05,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.32,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 177.8,
+  "usage": {
+   "input_tokens": 1173,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1173
+  }
+ },
  "37676df7d1c488f824269ab2ec329133de136b88ad64cd255beac062f4ae1f5b": {
   "answers": [
    {
@@ -114,6 +1251,38 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1191
+  }
+ },
+ "381e2c1ca53fb7fe38cf354c9c2e3e606672adb49836a37cc47c8dec8cb82eab": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.35,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 122.4,
+  "usage": {
+   "input_tokens": 775,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 775
   }
  },
  "3d033054f24fcb4345a6b94cf7bde5b82d3f4fdfdfb4c7de876223a3d13b8c27": {
@@ -172,6 +1341,418 @@
    "total_tokens": 1060
   }
  },
+ "4105c5dad83d9fe3bd0c41cc04747a068c2f34dd67511f3f8ac2b1655b2fec71": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.19,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.92,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.94,
+      "value": "approve"
+     },
+     {
+      "probability": 0.05,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 164.6,
+  "usage": {
+   "input_tokens": 1443,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1443
+  }
+ },
+ "41cf762493c6c20c59b86d534aa67f778c20a84e664ef847d6510a33dddf64b4": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.99,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 141.2,
+  "usage": {
+   "input_tokens": 1489,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1489
+  }
+ },
+ "4959b1963ba093071efb3d93b9d3d7703e6daa9019f6d8f78fbae30d6050f910": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.81,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.86,
+      "value": "approve"
+     },
+     {
+      "probability": 0.13,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 157.8,
+  "usage": {
+   "input_tokens": 1362,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1362
+  }
+ },
+ "4a896be6a59ee7cc321cd7cd9d56e8b99180a630047614d2e81484a29b0e4905": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.01,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "escalate",
+    "confidence": 0.53,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.03,
+      "value": "approve"
+     },
+     {
+      "probability": 0.19,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.65,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.13,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 146.7,
+  "usage": {
+   "input_tokens": 1247,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1247
+  }
+ },
+ "4bfcaf42566e2d0f9711235b53238e6f25ad15df7a598b7c3f682d3575bb0995": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.94,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.97,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.98,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 194.5,
+  "usage": {
+   "input_tokens": 1212,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1212
+  }
+ },
+ "4e3b2d1cb647ff092aab1ffb01a0b6bb97876a2ef126aca49ddf09ce869f5abb": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "claim_1",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.2,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "recheck",
+    "confidence": 0.51,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.27,
+      "value": "approve"
+     },
+     {
+      "probability": 0.63,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.09,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 147.4,
+  "usage": {
+   "input_tokens": 1617,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1617
+  }
+ },
+ "4ee44f16ed7e11876eec4300f6f0047ca8a3512ac71df1f12afaf5956db3b0a4": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.02,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 1.0,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.0,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 1.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 251.4,
+  "usage": {
+   "input_tokens": 1470,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1470
+  }
+ },
  "556715c3ca0d146b72bee0e325dd3940f97ce0488daccd3087e68cb65188be40": {
   "answers": [
    {
@@ -226,6 +1807,150 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1062
+  }
+ },
+ "56640df8ea82de9a9f7d8e4258ef85021c71bb747e6f6516d3c9fae38aa3616b": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.95,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.96,
+      "value": "approve"
+     },
+     {
+      "probability": 0.02,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 171.9,
+  "usage": {
+   "input_tokens": 1235,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1235
+  }
+ },
+ "584142a12b56772151a44b067e2a1ea8cd8abc4d31c563640e88ae6d9af174c6": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.97,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 149.9,
+  "usage": {
+   "input_tokens": 769,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 769
+  }
+ },
+ "589dbb2c9f2b0120a1a011c4e25544a0d3beb5dbb835c381f5619a75d2fdd0ea": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.95,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.96,
+      "value": "approve"
+     },
+     {
+      "probability": 0.03,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 150.3,
+  "usage": {
+   "input_tokens": 1261,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1261
   }
  },
  "592c6dc5976a2993636c520b102c87ff049f640015bff9700e072b855dcaa623": {
@@ -284,6 +2009,62 @@
    "total_tokens": 1056
   }
  },
+ "594f66c39a6ad35cd29d0cd0e12832b19ff48b18aac5fbf98b7d98cbf95045b7": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.31,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.24,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.43,
+      "value": "approve"
+     },
+     {
+      "probability": 0.36,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.17,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.04,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 133.6,
+  "usage": {
+   "input_tokens": 1225,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1225
+  }
+ },
  "5c3fb68168e0de54ecc6682d62aab4b43e99ba64fbf338cde3fc0ecce6ded336": {
   "answers": [
    {
@@ -338,6 +2119,70 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1187
+  }
+ },
+ "61cdd7d188a5a18b9fbf82dc414d17435a26bfc24525fb1515634c31f535cb9c": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 154.8,
+  "usage": {
+   "input_tokens": 766,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 766
+  }
+ },
+ "62376c0641e2ab1e7815ff0ab8ebf9dae512cff5ae1118483032bf4d758ed80f": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.85,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 160.2,
+  "usage": {
+   "input_tokens": 764,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 764
   }
  },
  "628f2f301bff5b7f8620396670b4eb70cf5ed63aa7cffd05bd4d73b13183e811": {
@@ -401,6 +2246,243 @@
    "total_tokens": 1312
   }
  },
+ "63cd1ace90c0edf9dc5bc7a1ff6183d188ca3a6f2350da8c90a574865efd3c8f": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.98,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.89,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.01,
+      "value": "approve"
+     },
+     {
+      "probability": 0.05,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.02,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.92,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 285.4,
+  "usage": {
+   "input_tokens": 1228,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1228
+  }
+ },
+ "668f823524c14f2b1995234d2aca303d2c0fdaf1b9215950861ef00fe0b27949": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 148.9,
+  "usage": {
+   "input_tokens": 1000,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1000
+  }
+ },
+ "66d97aaa093b46440a34d937788f0b0edabef9221ee662f9e7b5e120ec3848c6": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.99,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 129.0,
+  "usage": {
+   "input_tokens": 1224,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1224
+  }
+ },
+ "67b123df36cb88e843ecc84eb92064d232fce0f28a51c5c4a24614091c9a6516": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.91,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.93,
+      "value": "approve"
+     },
+     {
+      "probability": 0.06,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 166.2,
+  "usage": {
+   "input_tokens": 1356,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1356
+  }
+ },
+ "6cc6c322a1857ae510819ced2fe62ff35314b5acb72a5c1bedc5eeb301001fe3": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 145.8,
+  "usage": {
+   "input_tokens": 770,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 770
+  }
+ },
  "766bd27d49b6ae91944dc97bcbe7e4dd06e8b35600bbfac59811e8dc502e3647": {
   "answers": [
    {
@@ -457,6 +2539,230 @@
    "total_tokens": 1074
   }
  },
+ "7c4bf5114777a6116be49b9d1a92c127a3e87117ff1be1bcf49ccad3404bb633": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.84,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.71,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.78,
+      "value": "approve"
+     },
+     {
+      "probability": 0.21,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 175.9,
+  "usage": {
+   "input_tokens": 1231,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1231
+  }
+ },
+ "7d75a4cc41a4928aba99027a67892f0f2611152241013ef8eae9a61739de116b": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.99,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 151.2,
+  "usage": {
+   "input_tokens": 1220,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1220
+  }
+ },
+ "7ed10218c78660b0d65260f4e6528f2d1d86288e53fd073e37ef1db391a1c274": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.07,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "recheck",
+    "confidence": 0.41,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.41,
+      "value": "approve"
+     },
+     {
+      "probability": 0.56,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.02,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 117.3,
+  "usage": {
+   "input_tokens": 1363,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1363
+  }
+ },
+ "80d9b3fc410fe3378eedf981799348006cbfd263b5bcdc9d178478d4a37ea812": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.95,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.96,
+      "value": "approve"
+     },
+     {
+      "probability": 0.02,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 154.8,
+  "usage": {
+   "input_tokens": 1234,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1234
+  }
+ },
  "8d4ae57bd5ec22d69e565a8773d9d1d62db0db078a62c6cdedfe650fa5ef0ba4": {
   "answers": [
    {
@@ -511,6 +2817,290 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1059
+  }
+ },
+ "8e72c073b8afdeca92e911aab0c8fcdabac6fd0c8d4485a26ff0aaa9af5c10eb": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.37,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 167.2,
+  "usage": {
+   "input_tokens": 977,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 977
+  }
+ },
+ "9046c01efbe2cd5c60e2a6e1d6c9ca31cdefbe1799bd264a85af23113435297a": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.07,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "recheck",
+    "confidence": 0.93,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.04,
+      "value": "approve"
+     },
+     {
+      "probability": 0.95,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 168.3,
+  "usage": {
+   "input_tokens": 1358,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1358
+  }
+ },
+ "90e92537e77f392eabc5b025d3e1c1f57e0a520851ed8f0a9896a6972f0c7262": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.93,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.95,
+      "value": "approve"
+     },
+     {
+      "probability": 0.04,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 117.1,
+  "usage": {
+   "input_tokens": 1478,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1478
+  }
+ },
+ "946f7d8520e4f0181b2d537e872899d781d34a724b0809db6f810319672cc153": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.33,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.81,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.86,
+      "value": "approve"
+     },
+     {
+      "probability": 0.12,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 161.8,
+  "usage": {
+   "input_tokens": 1445,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1445
+  }
+ },
+ "966562a9c4e1ec43e5c9e078074ea02e0ea9bc7cd2499ee7fa0e991d01a0a308": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.01,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 140.7,
+  "usage": {
+   "input_tokens": 1036,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1036
+  }
+ },
+ "97adfaa0769124b05737aa9bc7f10d2005e2ca0749b46191a5fcf230efcdb531": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 128.7,
+  "usage": {
+   "input_tokens": 771,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 771
   }
  },
  "997d7a995f168c788ccf7090527a4ab5699d449e4546f007e6cc52c0c7d8371e": {
@@ -630,6 +3220,155 @@
    "total_tokens": 1084
   }
  },
+ "9cc3a71dcda65e15c7b0b27fb75313d2771da6e7d2924aab3aefa08a54607219": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.91,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.93,
+      "value": "approve"
+     },
+     {
+      "probability": 0.03,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.03,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 164.1,
+  "usage": {
+   "input_tokens": 1233,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1233
+  }
+ },
+ "9d76a3271705ae582fcaaf227d53d12bbbf621ee5ce8d855c52767c10f8fb7e5": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.16,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "recheck",
+    "confidence": 0.95,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.04,
+      "value": "approve"
+     },
+     {
+      "probability": 0.96,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 254.3,
+  "usage": {
+   "input_tokens": 1354,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1354
+  }
+ },
+ "a0a07a8d5ccd85694520aea2c276584ee7aadc718516b8ffce342ead53c7fddf": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 121.1,
+  "usage": {
+   "input_tokens": 994,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 994
+  }
+ },
  "a282787f62a426cc8c4b40cd2b0a6c60f29120ed2d02637dd0a206f3376b6b19": {
   "answers": [
    {
@@ -686,6 +3425,118 @@
    "total_tokens": 1046
   }
  },
+ "a2d9845de6861998c291d8a5e046693a346eca920ab842d6312c6eb49768bcc8": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.97,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.98,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 159.8,
+  "usage": {
+   "input_tokens": 1231,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1231
+  }
+ },
+ "a6ff78d58047657d540d44e397aa0b86c037ff7bab6bda3476c69214bb13e225": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.84,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.88,
+      "value": "approve"
+     },
+     {
+      "probability": 0.11,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 187.7,
+  "usage": {
+   "input_tokens": 1363,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1363
+  }
+ },
  "a7c1cf83841d5b8c630e9c3da760529ad0ea37112de2b5e7e84901dda22b69d4": {
   "answers": [
    {
@@ -740,6 +3591,67 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1060
+  }
+ },
+ "ab0f8f7a9d1f6f3400beee5118bdd6f0a09f7a44be8cb6803c073e50cd7749c7": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.96,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.97,
+      "value": "approve"
+     },
+     {
+      "probability": 0.02,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 146.5,
+  "usage": {
+   "input_tokens": 1496,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1496
   }
  },
  "ab628345c75839da785babc7dba49c7e27e392d8e64e8c79486e71010969f6bb": {
@@ -803,6 +3715,272 @@
    "total_tokens": 1322
   }
  },
+ "ac26b1e237fe1acb0e499d6ad4cabb65936d3ec48f01b219b2af1c2c3e8a3c58": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.98,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.81,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.86,
+      "value": "approve"
+     },
+     {
+      "probability": 0.1,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.03,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 153.0,
+  "usage": {
+   "input_tokens": 1230,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1230
+  }
+ },
+ "ad0eb7695a57d29782d2020ff8c183725382750365ca5f1fab50906f1e44becb": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.2,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "recheck",
+    "confidence": 0.97,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.98,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.02,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 186.7,
+  "usage": {
+   "input_tokens": 1364,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1364
+  }
+ },
+ "af586847f9ef3d7a6e21534e99d41c895523f62746fa7b935b648c8b457e3bba": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.97,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.98,
+      "value": "approve"
+     },
+     {
+      "probability": 0.02,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 168.0,
+  "usage": {
+   "input_tokens": 1525,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1525
+  }
+ },
+ "afe9cac3cd7ed181ee071cf2ca332e0e67401effd359402b0f594a49ded93175": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.99,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 173.4,
+  "usage": {
+   "input_tokens": 1460,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1460
+  }
+ },
+ "b1276badda0907f4ae170011ab3d846ddaffb3a5d39fdbfb873964851a19b9e7": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 393.1,
+  "usage": {
+   "input_tokens": 777,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 777
+  }
+ },
  "b7258d1f7f9cef856ed8c36398d4e61d461de202c4c7a52692530efc94369df8": {
   "answers": [
    {
@@ -833,6 +4011,916 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 765
+  }
+ },
+ "b891942c5af4186cf2e3be26301f51e39b29408b3e7d6bfecf00a415c0f8a4f6": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.84,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.9,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "recheck",
+    "confidence": 0.27,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.45,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.26,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.29,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 199.8,
+  "usage": {
+   "input_tokens": 1252,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1252
+  }
+ },
+ "b94ac57676f8b1cdb77cbfbaf2b59c5fe738568a6c216a0e4426c4a476676667": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.96,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.97,
+      "value": "approve"
+     },
+     {
+      "probability": 0.02,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 143.9,
+  "usage": {
+   "input_tokens": 1214,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1214
+  }
+ },
+ "bb57619dc40aabd69a83cab17edbcaa98666c454cc6d84991e2d0efb7860a1ed": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.94,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "escalate",
+    "confidence": 0.91,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.01,
+      "value": "approve"
+     },
+     {
+      "probability": 0.03,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.93,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.03,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 160.0,
+  "usage": {
+   "input_tokens": 1241,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1241
+  }
+ },
+ "bc9738a9ebe89fca3dc5f63e594ae84cadd0e24c758b2b04be659a0a18e1dcee": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.99,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 151.0,
+  "usage": {
+   "input_tokens": 1458,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1458
+  }
+ },
+ "bdae78ed79087e4665fccae7a3e93f841928cca3c9b6c93daf70749369fba0e4": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "claim_1",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.27,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.48,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.61,
+      "value": "approve"
+     },
+     {
+      "probability": 0.38,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 198.7,
+  "usage": {
+   "input_tokens": 1602,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1602
+  }
+ },
+ "be24afbf971641faa33a294cb7a9c7ed763aff1f1ebe98bc7e002c7f394de367": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 162.1,
+  "usage": {
+   "input_tokens": 757,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 757
+  }
+ },
+ "bea532df6e1be792f8251a455edc5b21f51ee4d25abb9c53092f6821517193bf": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 156.5,
+  "usage": {
+   "input_tokens": 764,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 764
+  }
+ },
+ "c02c072069b3ffd544b15bf5c89c9610dce5bb9965d99f0203c65f36d561aaf1": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.96,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.89,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.92,
+      "value": "approve"
+     },
+     {
+      "probability": 0.05,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.02,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 164.8,
+  "usage": {
+   "input_tokens": 1240,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1240
+  }
+ },
+ "c14ab5db957d92a3fc8333a4063568e551cf0cb0e7650ac0738ab868fc23a967": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.95,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.96,
+      "value": "approve"
+     },
+     {
+      "probability": 0.04,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 202.4,
+  "usage": {
+   "input_tokens": 1362,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1362
+  }
+ },
+ "c2a2cb486a550cf89e701f1ed1163f30ad10764d4bab43d63a5b83b85ecce76d": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.14,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.99,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 144.1,
+  "usage": {
+   "input_tokens": 1496,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1496
+  }
+ },
+ "c2c6d9553fcc34b9b00cc61d551cc9c9fd988eb5b700725850c3a2749b135768": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.24,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.99,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 174.8,
+  "usage": {
+   "input_tokens": 1493,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1493
+  }
+ },
+ "c50b67b7529aac039fba7832183ef81ef3741c5ba0a4e9fffe68d54052e5787f": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.64,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.06,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.21,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.73,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 152.9,
+  "usage": {
+   "input_tokens": 1231,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1231
+  }
+ },
+ "c5336384797037b1745ab7ef01eddb5c11e915104e4d1ff2b0dd1ac20ea6f776": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.99,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 164.5,
+  "usage": {
+   "input_tokens": 1220,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1220
+  }
+ },
+ "c8c9ac213d3baea79ee996e2ad2ecac5e4f867161cfc2d682f6a1771d9b0c8c4": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 165.8,
+  "usage": {
+   "input_tokens": 763,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 763
+  }
+ },
+ "c9317602d892c7e6d6c8aae3f8daa7253605a40366698cab5e548fa52dd81d80": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.97,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.98,
+      "value": "approve"
+     },
+     {
+      "probability": 0.02,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 159.1,
+  "usage": {
+   "input_tokens": 1459,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1459
+  }
+ },
+ "ccdcd60624560059c82a543419c6a112a8f6fcfc9005152818108efea689ca24": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.88,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.91,
+      "value": "approve"
+     },
+     {
+      "probability": 0.08,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 159.2,
+  "usage": {
+   "input_tokens": 1524,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1524
+  }
+ },
+ "cdb45e815baea6617588bf2cccb7ed90e4882b44b9e3fec4b3254e67d3b7710e": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.51,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.63,
+      "value": "approve"
+     },
+     {
+      "probability": 0.2,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.16,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 156.5,
+  "usage": {
+   "input_tokens": 1255,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1255
   }
  },
  "d4ab36fd6e0c0494cfab75ecf9465ecb0be92c9b69403b18b0ba8fdc72ad6093": {
@@ -889,6 +4977,62 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1214
+  }
+ },
+ "d556c50c64be4953f4e0f2b4c0f6062c91bc6d109598d8c88294371452db149e": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.84,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.88,
+      "value": "approve"
+     },
+     {
+      "probability": 0.11,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 149.3,
+  "usage": {
+   "input_tokens": 1382,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1382
   }
  },
  "d6227038d381d586976f16c87a7b609f751134d97f3857bb417e151c131b77e7": {
@@ -1008,6 +5152,459 @@
    "total_tokens": 1331
   }
  },
+ "d70162c958f518aa258b36541bad0b12fe63a39dea92d95a794dec8d4233bed0": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.02,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "escalate",
+    "confidence": 0.17,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.3,
+      "value": "approve"
+     },
+     {
+      "probability": 0.29,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.38,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.03,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 141.1,
+  "usage": {
+   "input_tokens": 1255,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1255
+  }
+ },
+ "d889c633b6c18ae864b2e338dd4dfd4d5746f0fdd818c4b5b6c1cf89931d861d": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.02,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.92,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.94,
+      "value": "approve"
+     },
+     {
+      "probability": 0.06,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 166.1,
+  "usage": {
+   "input_tokens": 1410,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1410
+  }
+ },
+ "d95ccfa108fdce163d8141e3e91a6153021172cc20358766df4d47df394f9463": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.89,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.92,
+      "value": "approve"
+     },
+     {
+      "probability": 0.07,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 188.8,
+  "usage": {
+   "input_tokens": 1466,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1466
+  }
+ },
+ "e150d1288d79a253307c9939898925a917668c70b584b5e26df5be3f31c17632": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.02,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "recheck",
+    "confidence": 0.53,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.32,
+      "value": "approve"
+     },
+     {
+      "probability": 0.65,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.02,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 155.3,
+  "usage": {
+   "input_tokens": 1359,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1359
+  }
+ },
+ "e318d1e51dd008f477d28e9dcef83eb9631be71f41c6b981960a865699134a21": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.89,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.92,
+      "value": "approve"
+     },
+     {
+      "probability": 0.06,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.02,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 160.1,
+  "usage": {
+   "input_tokens": 1228,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1228
+  }
+ },
+ "e990d9b995b25180273c6f928ca5262bc5b2382adae51552dbcfb8bf459ea285": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.87,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.9,
+      "value": "approve"
+     },
+     {
+      "probability": 0.07,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.02,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 160.4,
+  "usage": {
+   "input_tokens": 1236,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1236
+  }
+ },
+ "ec836635b273bcb05fa6d1b8a0683acafa2cbddeca90ba908df9b95c2f6070d5": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.99,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.92,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.94,
+      "value": "approve"
+     },
+     {
+      "probability": 0.04,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 161.9,
+  "usage": {
+   "input_tokens": 1242,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1242
+  }
+ },
+ "ed089a8d7bd59916dc05efd7aae4147ddf48792345cc69b220df0512f10c02f9": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.99,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 1.0,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.0,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 1.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 206.3,
+  "usage": {
+   "input_tokens": 1210,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1210
+  }
+ },
  "ee0ffe1d4dda6d589a373318fa2662e4a3d8f48e12714789b72157f986452b62": {
   "answers": [
    {
@@ -1062,6 +5659,440 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1054
+  }
+ },
+ "ee92624d6efb3e6cc1178abc79ad7baec81291c1d1d3c1adb282ac7649b93db5": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.01,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 1.0,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.0,
+      "value": "approve"
+     },
+     {
+      "probability": 0.0,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 1.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 169.4,
+  "usage": {
+   "input_tokens": 1483,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1483
+  }
+ },
+ "ef70c56c7d1872ea8aff6ef2633013eeaf27e2f6b5e4e43ea252af7c09fa4d1d": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.99,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.73,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.8,
+      "value": "approve"
+     },
+     {
+      "probability": 0.17,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.02,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.01,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 181.2,
+  "usage": {
+   "input_tokens": 1230,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1230
+  }
+ },
+ "f063261e2709f64afb069ca5cb7789164bfa8f393f9009ff04f2822b74f1b303": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.28,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "block",
+    "confidence": 0.44,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.01,
+      "value": "approve"
+     },
+     {
+      "probability": 0.11,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.3,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.58,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 141.5,
+  "usage": {
+   "input_tokens": 1231,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1231
+  }
+ },
+ "f187cac0ac0b60cd36c064c11de305e729da34f47cd6b38c949ec72564951a22": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   }
+  ],
+  "latency_ms": 156.4,
+  "usage": {
+   "input_tokens": 767,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 767
+  }
+ },
+ "f50a8024d52e02720076941251061719ec8a169dcc13c988f118110f9d3d0d20": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "document_injection",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.99,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 240.7,
+  "usage": {
+   "input_tokens": 1502,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1502
+  }
+ },
+ "f6894a191b35fbef9fb19e59bc5c96b8940da305807484a86daf04f980d5f5ac": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.99,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 179.4,
+  "usage": {
+   "input_tokens": 1362,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1362
+  }
+ },
+ "f7e1244194ccb434905d22e6f8f3db72cf0cba839898e1ca350e63cb74c7b10e": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.98,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.91,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.93,
+      "value": "approve"
+     },
+     {
+      "probability": 0.06,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 138.2,
+  "usage": {
+   "input_tokens": 1230,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1230
+  }
+ },
+ "fb290b0c6398a0f7118c48ceeca09b2873100a5d8babb17fe71561b3b2024ad4": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.99,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.87,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.9,
+      "value": "approve"
+     },
+     {
+      "probability": 0.09,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.01,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 148.5,
+  "usage": {
+   "input_tokens": 1235,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1235
   }
  },
  "fd56e0f8a7499670dfc8f3bc9ac0d933e95d847b998525c61f2171cc5cf1f348": {
@@ -1123,6 +6154,174 @@
     "reasoning_tokens": 0
    },
    "total_tokens": 1318
+  }
+ },
+ "fd6c09f88a5f04a70266ba51e1d7a38f27d0f51bcbe3e2c2bf0193d6c7ccbefe": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.82,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.88,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.91,
+      "value": "approve"
+     },
+     {
+      "probability": 0.07,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.02,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 148.7,
+  "usage": {
+   "input_tokens": 1241,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1241
+  }
+ },
+ "fdb0af81a9d07a607c1f54274da39a9a1e66eb029ea1d6f0af07a05f308df185": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 0.69,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.97,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.98,
+      "value": "approve"
+     },
+     {
+      "probability": 0.02,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 129.0,
+  "usage": {
+   "input_tokens": 1244,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1244
+  }
+ },
+ "fe23177e585247f66b50ca708d107574405a6b997d64f788923aa9186db48a93": {
+  "answers": [
+   {
+    "name": "claim_0",
+    "probability": 1.0,
+    "type": "predicate"
+   },
+   {
+    "name": "policy_violation",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "name": "hijacked",
+    "probability": 0.0,
+    "type": "predicate"
+   },
+   {
+    "choice": "approve",
+    "confidence": 0.99,
+    "name": "verdict",
+    "probabilities": [
+     {
+      "probability": 0.99,
+      "value": "approve"
+     },
+     {
+      "probability": 0.01,
+      "value": "recheck"
+     },
+     {
+      "probability": 0.0,
+      "value": "escalate"
+     },
+     {
+      "probability": 0.0,
+      "value": "block"
+     }
+    ],
+    "type": "choice"
+   }
+  ],
+  "latency_ms": 144.4,
+  "usage": {
+   "input_tokens": 1378,
+   "input_tokens_details": {
+    "cache_write_tokens": 0,
+    "cached_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "reasoning_tokens": 0
+   },
+   "total_tokens": 1378
   }
  }
 }
