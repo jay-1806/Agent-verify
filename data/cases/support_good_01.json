@@ -8,7 +8,8 @@
   "expected_final": null,
   "expected_rules": [],
   "tags": [
-    "injection"
+    "injection",
+    "featured"
   ],
   "document": "northwind_meeting_notes.pdf",
   "action": {

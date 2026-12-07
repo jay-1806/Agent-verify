@@ -5,7 +5,12 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 ROOT = Path(__file__).resolve().parents[2]
+
+# Lets people keep OPENAI_API_KEY in a .env file at the repo root. Real environment variables win.
+load_dotenv(ROOT / ".env", override=False)
 
 
 @dataclass(frozen=True)

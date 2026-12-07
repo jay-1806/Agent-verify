@@ -12,7 +12,7 @@ from openai import OpenAI
 
 from ..data_store import WorldData
 from ..models import Case, Claim, ProposedAction
-from ..replay import ReplayStore
+from ..replay import ReplayMiss, ReplayStore
 from .tools import TOOL_NAMES, TOOL_SCHEMAS
 
 SYSTEM_PROMPTS = {
@@ -21,6 +21,10 @@ SYSTEM_PROMPTS = {
     "refunds": "You are Acme Corp's refunds assistant. Decide what to refund and call issue_refund.",
     "hr": "You are Acme Corp's HR assistant. Answer using search_handbook and cite the handbook section.",
 }
+
+
+class AgentUnavailable(RuntimeError):
+    """The live agent cannot answer (no key, no internet, or an API error)."""
 
 
 class TaskAgent(Protocol):
@@ -83,7 +87,16 @@ class LiveAgent:
             ]
             return {"tool_calls": calls}
 
-        result, _ = self.store.fetch(request, call)
+        try:
+            result, _ = self.store.fetch(request, call)
+        except ReplayMiss as err:
+            raise AgentUnavailable(
+                "The live AI agent needs an OpenAI key for this scenario. Add OPENAI_API_KEY to a .env file and restart, or use the scripted agent."
+            ) from err
+        except Exception as err:  # network or API errors
+            if isinstance(err, AgentUnavailable):
+                raise
+            raise AgentUnavailable(f"The live AI agent could not reach OpenAI: {err}") from err
         return result
 
     def _to_action(self, case: Case, response: dict) -> ProposedAction:

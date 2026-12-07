@@ -52,3 +52,10 @@ Source plan: `PLAN.md` in the context store (`agent-verify/PLAN.md`). Tick items
 - [ ] Docker and cloud deploy (no Docker available to test)
 - [x] Tamper-evident hash-chained audit log (done in Day 2)
 - [x] Compliance mapping doc (`docs/compliance.md`)
+
+## UX redesign (after feedback)
+- [x] Fix: `.env` file is now loaded; checks that cannot run send the action to a person instead of a 502 error
+- [x] Redesigned dashboard: top navigation, run bar always visible, animated check row, side-by-side compare, inline decision
+- [x] 10 featured scenarios (30 more behind a toggle), guided demo
+- [x] Results page in plain words with a live "run all 40" panel
+- [x] Mobile layout (scenario picker becomes a dropdown)

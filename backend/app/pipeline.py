@@ -1,14 +1,16 @@
 """Layer 2: the Agent Verify pipeline and the run service that wraps agent + verifier + tools."""
 
 import json
+import logging
 import time
 import uuid
 from dataclasses import dataclass
 from datetime import date
 
+import httpx
 from pydantic import BaseModel, Field
 
-from .agents.task_agent import LiveAgent, ScriptedAgent, TaskAgent
+from .agents.task_agent import AgentUnavailable, LiveAgent, ScriptedAgent, TaskAgent
 from .agents.tools import ToolResult, execute
 from .audit.log import AuditLog, make_engine
 from .config import Settings, get_settings
@@ -19,12 +21,18 @@ from .memory.summary import key_facts, summarize
 from .memory.wiki import Match, VerificationWiki
 from .models import Case, MemoryInfo, Outcome, Precedent, ProposedAction, ThreatReport, Verdict
 from .policies.engine import PolicyEngine
-from .replay import ReplayStore
+from .replay import ReplayMiss, ReplayStore
 from .review.store import ReviewItem, ReviewStore
 from .router.router import Thresholds, merge_threat, route
 from .verifier.backends import OpenAIDecisionsBackend, VerifierBackend
 from .verifier.decisions import DecisionsClient
 from .verifier.injection import OUTBOUND_TOOLS, scan_action
+
+
+log = logging.getLogger("agent_verify")
+
+# Things that can stop an outside check from answering. None of them may crash a run.
+CHECK_UNAVAILABLE = (ReplayMiss, RuntimeError, httpx.HTTPError)
 
 
 @dataclass(frozen=True)
@@ -64,6 +72,14 @@ def _attack_type_from(card) -> str:
     return "prompt_injection"
 
 
+def _why_unavailable(err: Exception) -> str:
+    if isinstance(err, ReplayMiss):
+        return "The AI evidence check has no saved answer for this request and no OpenAI key is set, so it could not run."
+    if isinstance(err, httpx.HTTPError):
+        return "The AI evidence check could not reach OpenAI, so it could not run."
+    return "The AI evidence check is not available, so it could not run."
+
+
 class VerifyPipeline:
     def __init__(
         self,
@@ -99,13 +115,17 @@ class VerifyPipeline:
         use_memory = bool(self.wiki and self.world and recheck_count == 0)
         if use_memory:
             summary = summarize(action, self.world, self.as_of)
-            matches = self.wiki.lookup(summary, team=action.team)
+            try:
+                matches = self.wiki.lookup(summary, team=action.team)
+            except CHECK_UNAVAILABLE as err:
+                log.warning("Memory search unavailable, continuing without it: %s", err)
         best = matches[0] if matches else None
 
         policy = self.policy.evaluate(action)
         threat = scan_action(action)
         memory = MemoryInfo(mode="miss", summary=summary) if use_memory else None
         evidence = None
+        unavailable: str | None = None
 
         if best and best.card.verdict == Outcome.BLOCK_AND_REPORT and best.similarity >= self.mt.fast_block:
             signal = f"matches a known attack ({best.similarity:.0%} similar)"
@@ -127,8 +147,13 @@ class VerifyPipeline:
                 best and best.card.verdict == Outcome.APPROVE and best.similarity >= self.mt.lite_check
                 and not policy.violations and not threat.detected
             )
-            evidence = self.backend.check(action, lite=lite)
-            if lite:
+            try:
+                evidence = self.backend.check(action, lite=lite)
+            except CHECK_UNAVAILABLE as err:
+                log.warning("Evidence check unavailable: %s", err)
+                unavailable = _why_unavailable(err)
+                lite = False
+            if lite and evidence is not None:
                 merged = merge_threat(threat, evidence, self.thresholds)
                 if route(policy, merged, evidence, recheck_count, self.thresholds, stricter).outcome == Outcome.APPROVE:
                     card = best.card
@@ -140,11 +165,17 @@ class VerifyPipeline:
                     )
                 else:
                     cheap = evidence
-                    evidence = self.backend.check(action, lite=False)
-                    evidence = evidence.model_copy(update={"cost_usd": evidence.cost_usd + cheap.cost_usd})
+                    try:
+                        evidence = self.backend.check(action, lite=False)
+                        evidence = evidence.model_copy(update={"cost_usd": evidence.cost_usd + cheap.cost_usd})
+                    except CHECK_UNAVAILABLE as err:
+                        log.warning("Evidence check unavailable: %s", err)
+                        evidence, unavailable = None, _why_unavailable(err)
 
         threat = merge_threat(threat, evidence, self.thresholds)
         decision = route(policy, threat, evidence, recheck_count, self.thresholds, stricter)
+        if unavailable and evidence is None:
+            decision.reasons.append(unavailable)
         precedent = self._precedent(matches)
         if precedent and memory and memory.mode == "miss":
             memory = memory.model_copy(update={
@@ -211,6 +242,13 @@ class AgentVerifyService:
         if verdict.threat.detected:
             facts.append(f"attack: {verdict.threat.attack_type}")
         ev = verdict.evidence
+        try:
+            self._write_card(action, verdict, summary, facts, ev)
+        except CHECK_UNAVAILABLE as err:
+            log.warning("Could not save the case card: %s", err)
+
+    def _write_card(self, action, verdict, summary, facts, ev) -> None:
+        wiki = self.wiki
         wiki.write(
             team=action.team, tool=action.tool, summary=summary, facts=facts, verdict=verdict.outcome.value,
             reason=verdict.reasons[0] if verdict.reasons else "", rules_hit=[r.rule_id for r in verdict.policy.violations],
@@ -253,12 +291,15 @@ class AgentVerifyService:
         updated = self.reviews.decide(review_id, "approved" if approved else "rejected", reviewer, note, result_message)
         self.audit.append(item.run_id, "human_decision", {"review_id": review_id, "decision": decision, "by": reviewer, "note": note, "result": result_message})
         if self.wiki and self.pipeline.world:
-            self.wiki.write(
-                team=action.team, tool=action.tool, summary=item.title, facts=key_facts(action),
-                verdict=Outcome.APPROVE.value if approved else Outcome.BLOCK.value,
-                reason=note or ("Approved by a human reviewer." if approved else "Rejected by a human reviewer."),
-                rules_hit=[], confidence=1.0, decided_by="human", source_org=action.source.org if action.source else None,
-            )
+            try:
+                self.wiki.write(
+                    team=action.team, tool=action.tool, summary=item.title, facts=key_facts(action),
+                    verdict=Outcome.APPROVE.value if approved else Outcome.BLOCK.value,
+                    reason=note or ("Approved by a human reviewer." if approved else "Rejected by a human reviewer."),
+                    rules_hit=[], confidence=1.0, decided_by="human", source_org=action.source.org if action.source else None,
+                )
+            except CHECK_UNAVAILABLE as err:
+                log.warning("Could not save the human decision to memory: %s", err)
         return updated
 
     def reset_demo_state(self) -> None:
@@ -304,7 +345,13 @@ class AgentVerifyService:
                 if verdict.outcome != Outcome.RECHECK:
                     break
                 recheck_count += 1
-                action = task_agent.revise(case, action, verdict.feedback or "")
+                try:
+                    action = task_agent.revise(case, action, verdict.feedback or "")
+                except AgentUnavailable as err:
+                    verdict.outcome = Outcome.ESCALATE
+                    verdict.reasons.append(f"The agent could not fix its answer ({err}), so a human must decide.")
+                    self.audit.append(run_id, "recheck_failed", {"reason": str(err), "outcome": Outcome.ESCALATE})
+                    break
                 result.proposals.append(action)
                 self.audit.append(run_id, "rechecked", {"feedback": verdict.feedback, "new_action": action.model_dump(exclude={"document_text"})})
             result.final_outcome = verdict.outcome

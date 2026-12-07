@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { api, type ReviewItem } from '../api'
-import { Card, Empty, PageTitle } from '../ui'
+import { Button, Empty, PageHeader, Panel, Pill, Skeleton, useToast, when } from '../ui'
 
-function ReviewCard({ item, onDone }: { item: ReviewItem; onDone: () => void }) {
+function Pending({ item, onDone }: { item: ReviewItem; onDone: () => void }) {
+  const toast = useToast()
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
   const action = JSON.parse(item.action_json)
@@ -11,81 +13,88 @@ function ReviewCard({ item, onDone }: { item: ReviewItem; onDone: () => void }) 
 
   async function decide(d: 'approve' | 'reject') {
     setBusy(true)
-    await api.decide(item.id, d, note)
-    onDone()
+    try {
+      await api.decide(item.id, d, note)
+      toast(d === 'approve' ? 'Approved. The action ran (simulated).' : 'Rejected. Nothing ran.')
+      onDone()
+    } catch (e) {
+      toast((e as Error).message, 'bad')
+      setBusy(false)
+    }
   }
 
   return (
-    <Card>
-      <div className="flex items-start justify-between gap-3">
+    <Panel className="p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="text-lg font-bold">{item.title}</h2>
+          <p className="text-sm text-muted">{item.team} team, raised {when(item.created_at)}</p>
+        </div>
+        <Pill tone="hold">Waiting for you</Pill>
+      </div>
+      <div className="mt-4 grid gap-6 md:grid-cols-2">
         <div>
-          <p className="font-semibold">{item.title}</p>
-          <p className="text-xs text-slate-500">Review #{item.id} · {item.team} · {new Date(item.created_at).toLocaleString()}</p>
+          <p className="text-sm font-medium text-muted">The agent wants to run</p>
+          <pre className="mt-1 overflow-x-auto rounded-lg bg-ink p-3 font-mono text-xs text-white">{action.tool}({JSON.stringify(action.args, null, 2)})</pre>
+          {action.answer && <p className="mt-2 text-sm text-muted">It said: “{action.answer}”</p>}
         </div>
-        <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-800">Needs a human</span>
+        <div>
+          <p className="text-sm font-medium text-muted">Why it stopped</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5">{reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
+        </div>
       </div>
-      <p className="mt-3 text-sm">Task: {action.task}</p>
-      <pre className="mt-2 overflow-x-auto rounded bg-slate-900 p-3 text-xs text-slate-100">{action.tool} {JSON.stringify(action.args)}</pre>
-      {action.answer && <p className="mt-2 text-sm italic text-slate-600">Agent said: "{action.answer}"</p>}
-      <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-        {reasons.map((r, i) => <li key={i}>{r}</li>)}
-      </ul>
       {precedent && (
-        <div className="mt-3 rounded-lg border border-sky-300 bg-sky-50 p-3 text-sm">
-          <p className="font-semibold text-sky-900">
-            A manager decided a similar case on {new Date(precedent.decided_at).toLocaleDateString()}: {precedent.verdict === 'APPROVE' ? 'approved' : 'rejected'}
-          </p>
-          <p className="mt-1 text-xs text-slate-600">{precedent.reason} ({Math.round(precedent.similarity * 100)}% similar)</p>
-          {item.recommendation && <p className="mt-1 text-xs font-semibold text-sky-800">Suggested decision: {item.recommendation}</p>}
-        </div>
+        <p className="mt-4 rounded-lg bg-hold-soft px-4 py-3 text-sm">
+          <span className="font-semibold">A person ruled on a similar case on {new Date(precedent.decided_at).toLocaleDateString()}: {precedent.verdict === 'APPROVE' ? 'approved' : 'rejected'}.</span>{' '}
+          “{precedent.reason}” ({Math.round(precedent.similarity * 100)}% alike). Suggested decision: {item.recommendation}.
+        </p>
       )}
-      <input
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-        placeholder="Reason (saved to memory and the audit log)"
-        className="mt-4 w-full rounded border border-slate-300 px-3 py-2 text-sm"
-      />
-      <div className="mt-3 flex gap-3">
-        <button disabled={busy} onClick={() => decide('approve')} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 ${item.recommendation === 'approve' ? 'bg-emerald-700 ring-2 ring-emerald-300' : 'bg-emerald-600'}`}>
-          Approve and run
-        </button>
-        <button disabled={busy} onClick={() => decide('reject')} className={`rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-50 ${item.recommendation === 'reject' ? 'bg-red-700 ring-2 ring-red-300' : 'bg-red-600'}`}>
-          Reject
-        </button>
+      <div className="mt-5 flex flex-wrap items-end gap-3">
+        <label className="min-w-64 flex-1 text-sm font-medium">
+          Reason
+          <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Saved to memory and the audit log" className="mt-1 w-full rounded-lg border border-line-strong px-3 py-2 font-normal outline-none focus:border-brand" />
+        </label>
+        <Button variant="ok" disabled={busy} onClick={() => decide('approve')} className={item.recommendation === 'approve' ? 'ring-2 ring-ok/40' : ''}>Approve and run</Button>
+        <Button variant="danger" disabled={busy} onClick={() => decide('reject')} className={item.recommendation === 'reject' ? 'ring-2 ring-bad/40' : ''}>Reject</Button>
       </div>
-    </Card>
+    </Panel>
   )
 }
 
 export default function ReviewPage() {
-  const [items, setItems] = useState<ReviewItem[]>([])
+  const [items, setItems] = useState<ReviewItem[] | null>(null)
   const load = () => api.reviews().then(setItems)
   useEffect(() => { load() }, [])
+
+  if (!items) return <Skeleton className="h-64" />
   const pending = items.filter((i) => i.status === 'pending')
   const done = items.filter((i) => i.status !== 'pending')
 
   return (
     <>
-      <PageTitle title="Human review queue" hint="Actions that broke a limit or could not be trusted wait here. Your decision is logged and remembered as precedent." />
+      <PageHeader title="Review queue" intro="Actions that broke a limit or could not be trusted wait here. Your decision is logged and remembered for similar cases." />
       <div className="space-y-4">
-        {pending.length === 0 && <Empty>Nothing waiting. Run the "$2,300 refund" case to create a review.</Empty>}
-        {pending.map((i) => <ReviewCard key={i.id} item={i} onDone={load} />)}
+        {pending.length === 0 && (
+          <Empty title="Nothing is waiting for you" action={<Link to="/" className="font-semibold text-brand underline">Run the $2,300 refund scenario</Link>}>
+            When an agent goes over a limit, the request lands here.
+          </Empty>
+        )}
+        {pending.map((i) => <Pending key={i.id} item={i} onDone={load} />)}
       </div>
       {done.length > 0 && (
         <>
-          <h2 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wide text-slate-500">Decided</h2>
-          <div className="space-y-3">
+          <h2 className="mb-3 mt-10 text-lg font-bold">Decided</h2>
+          <Panel className="divide-y divide-line">
             {done.map((i) => (
-              <Card key={i.id}>
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-semibold">#{i.id} {i.title}</p>
-                  <span className={`rounded-full px-3 py-1 text-xs font-semibold ${i.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>{i.status}</span>
+              <div key={i.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium">{i.title}</p>
+                  <p className="text-sm text-muted">{i.decision_note || 'No reason given'}. {i.result_message}</p>
                 </div>
-                <p className="mt-1 text-xs text-slate-500">{i.decided_by} · {i.decision_note || 'no note'}</p>
-                <p className="mt-1 text-xs">{i.result_message}</p>
-              </Card>
+                <Pill tone={i.status === 'approved' ? 'ok' : 'bad'}>{i.status === 'approved' ? 'Approved' : 'Rejected'}</Pill>
+              </div>
             ))}
-          </div>
+          </Panel>
         </>
       )}
     </>

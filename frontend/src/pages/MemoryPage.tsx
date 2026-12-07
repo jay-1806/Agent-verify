@@ -1,44 +1,48 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { api, type Card as CardT, type MemoryStats } from '../api'
-import { Card, Empty, PageTitle, Stat, money, ms } from '../ui'
+import { Empty, PageHeader, Panel, Pill, Skeleton, Stat, money, ms, when } from '../ui'
 
 export default function MemoryPage() {
-  const [cards, setCards] = useState<CardT[]>([])
+  const [cards, setCards] = useState<CardT[] | null>(null)
   const [stats, setStats] = useState<MemoryStats | null>(null)
-
   useEffect(() => {
     api.cards().then(setCards)
     api.memoryStats().then(setStats)
   }, [])
 
+  if (!cards || !stats) return <Skeleton className="h-64" />
   return (
     <>
-      <PageTitle title="Verification Wiki" hint="Short case cards from past decisions. Memory can make blocking faster and checks cheaper, never weaker: policy rules always run." />
-      {stats && (
-        <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
-          <Stat label="Case cards" value={String(stats.cards)} />
-          <Stat label="Hit rate" value={`${Math.round(stats.hit_rate * 100)}%`} sub={`${stats.hits} of ${stats.lookups} lookups`} />
-          <Stat label="Tokens saved" value={stats.saved_tokens.toLocaleString()} />
-          <Stat label="Time saved" value={ms(stats.saved_ms)} />
-          <Stat label="Money saved" value={money(stats.saved_usd)} />
-        </div>
+      <PageHeader title="Memory" intro="Agent Verify remembers past cases as short cards. Memory can make blocking faster and checks cheaper, but it never approves anything on its own. Rules always run." />
+      <Panel className="mb-6 grid grid-cols-2 gap-6 p-6 md:grid-cols-5">
+        <Stat value={stats.cards} label="Cards saved" />
+        <Stat value={`${Math.round(stats.hit_rate * 100)}%`} label="Reused" note={`${stats.hits} of ${stats.lookups} lookups`} />
+        <Stat value={stats.saved_tokens.toLocaleString()} label="Tokens saved" />
+        <Stat value={ms(stats.saved_ms)} label="Time saved" />
+        <Stat value={money(stats.saved_usd)} label="Money saved" />
+      </Panel>
+      {cards.length === 0 ? (
+        <Empty title="Memory is empty" action={<Link to="/" className="font-semibold text-brand underline">Run a scenario</Link>}>
+          Every checked case becomes a card, so a repeat can be handled faster.
+        </Empty>
+      ) : (
+        <Panel className="divide-y divide-line">
+          {cards.map((c) => (
+            <article key={c.id} className="flex flex-wrap items-start justify-between gap-4 px-6 py-4">
+              <div className="min-w-0 flex-1">
+                <p className="font-medium">{c.summary}</p>
+                <p className="mt-1 text-sm text-muted">
+                  {c.team} team, saved {when(c.created_at)}, decided by {c.decided_by === 'human' ? 'a person' : 'the system'}
+                  {c.times_matched > 0 && `, reused ${c.times_matched} time${c.times_matched === 1 ? '' : 's'}`}
+                </p>
+                {c.reason && <p className="mt-1 text-sm text-muted">{c.reason}</p>}
+              </div>
+              <Pill tone={c.verdict === 'APPROVE' ? 'ok' : 'bad'}>{c.verdict === 'APPROVE' ? 'Approved' : c.verdict === 'BLOCK_AND_REPORT' ? 'Blocked and reported' : 'Blocked'}</Pill>
+            </article>
+          ))}
+        </Panel>
       )}
-      {cards.length === 0 && <Empty>Memory is empty. Run a few cases and cards will appear here.</Empty>}
-      <div className="grid gap-4 md:grid-cols-2">
-        {cards.map((c) => (
-          <Card key={c.id}>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase text-slate-500">{c.team} · {c.id}</span>
-              <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${c.verdict === 'APPROVE' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>{c.verdict.replace(/_/g, ' ')}</span>
-            </div>
-            <p className="mt-2 text-sm">{c.summary}</p>
-            <p className="mt-2 text-xs text-slate-500">
-              Decided by {c.decided_by} · matched {c.times_matched}x{c.incident_id ? ` · incident #${c.incident_id}` : ''}
-            </p>
-            {c.reason && <p className="mt-1 text-xs text-slate-500">{c.reason}</p>}
-          </Card>
-        ))}
-      </div>
     </>
   )
 }

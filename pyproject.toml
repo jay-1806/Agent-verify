@@ -13,6 +13,7 @@ dependencies = [
   "sqlmodel>=0.0.20",
   "chromadb>=0.5",
   "pypdf>=4",
+  "python-dotenv>=1.0",
 ]
 
 [project.optional-dependencies]

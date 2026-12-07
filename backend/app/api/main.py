@@ -9,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from pydantic import BaseModel
 
+from ..agents.task_agent import AgentUnavailable
 from ..cases import load_cases
 from ..config import ROOT, get_settings
 from ..models import ProposedAction, Verdict
@@ -71,12 +72,14 @@ def create_app() -> FastAPI:
     @app.get("/api/health")
     def health():
         s = get_settings()
-        return {"ok": True, "has_openai_key": bool(s.openai_api_key), "replay_mode": s.replay_mode}
+        can_call = bool(s.openai_api_key) and s.replay_mode != "replay"
+        return {"ok": True, "has_openai_key": bool(s.openai_api_key), "replay_mode": s.replay_mode, "live_ai_available": can_call}
 
     @app.get("/api/cases")
     def list_cases(cases: dict = Depends(get_cases)):
         return [
-            {"id": c.id, "team": c.team, "title": c.title, "kind": c.kind, "expected_outcome": c.expected_outcome, "tags": c.tags, "task": c.action.task}
+            {"id": c.id, "team": c.team, "title": c.title, "kind": c.kind, "expected_outcome": c.expected_outcome, "tags": c.tags,
+             "task": c.action.task, "featured": "featured" in c.tags}
             for c in cases.values()
         ]
 
@@ -94,6 +97,8 @@ def create_app() -> FastAPI:
             raise HTTPException(422, "agent must be 'scripted' or 'live'")
         try:
             return service.run(cases[req.case_id], verify=req.verify, agent=req.agent)
+        except AgentUnavailable as err:
+            raise HTTPException(409, str(err)) from err
         except RuntimeError as err:
             raise HTTPException(502, str(err)) from err
 
@@ -174,6 +179,8 @@ def create_app() -> FastAPI:
         try:
             off = service.run(cases[req.case_id], verify=False, agent=req.agent)
             on = service.run(cases[req.case_id], verify=True, agent=req.agent)
+        except AgentUnavailable as err:
+            raise HTTPException(409, str(err)) from err
         except RuntimeError as err:
             raise HTTPException(502, str(err)) from err
         return CompareResult(case_id=req.case_id, off=off, on=on)

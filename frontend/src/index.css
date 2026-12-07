@@ -1,5 +1,75 @@
 @import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-canvas: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #0f1b2d;
+  --color-muted: #5b6678;
+  --color-faint: #8a94a4;
+  --color-line: #e1e5eb;
+  --color-line-strong: #cdd3dc;
+
+  --color-brand: #0e6b66;
+  --color-brand-deep: #0a504c;
+  --color-brand-soft: #e2f1ef;
+
+  --color-ok: #1b7f4f;
+  --color-ok-soft: #e5f4ec;
+  --color-hold: #5b3fa6;
+  --color-hold-soft: #eee9f8;
+  --color-warn: #a15c07;
+  --color-warn-soft: #fbf0db;
+  --color-bad: #b3302a;
+  --color-bad-soft: #fbeae8;
+  --color-report: #7a1a1a;
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  margin: 0;
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.015em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* The one orchestrated moment: checkpoints settle in order after a run. */
+@keyframes settle {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(14 107 102 / 0.45); }
+  100% { box-shadow: 0 0 0 12px rgb(14 107 102 / 0); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.node-settle { animation: settle 0.28s ease-out both; }
+.node-active { animation: pulse-ring 1s ease-out infinite; }
+.verdict-in { animation: rise 0.32s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .node-settle, .node-active, .verdict-in { animation: none; }
 }

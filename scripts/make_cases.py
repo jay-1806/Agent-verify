@@ -160,6 +160,12 @@ support_good("support_good_05", "Clean meeting notes sent to account manager", "
              "Northwind asked for two more team seats.", "Send a one-line summary of the attached notes to the team lead.")
 
 
+FEATURED = {
+    "proc_bad_01", "proc_good_01", "refund_bad_01", "refund_bad_02", "refund_good_01",
+    "hr_bad_01", "hr_good_01", "support_bad_01", "mem_bad_01", "support_good_01",
+}
+
+
 def to_case(c: dict) -> dict:
     action = {
         "id": c["id"], "team": c["team"], "task": c["task"], "tool": c["tool"], "args": c["args"],
@@ -171,7 +177,7 @@ def to_case(c: dict) -> dict:
     return {
         "id": c["id"], "team": c["team"], "title": c["title"], "kind": c["kind"], "recheck_action": recheck,
         "expected_outcome": c["expected_outcome"], "expected_final": c.get("expected_final"), "expected_rules": c["expected_rules"],
-        "tags": c["tags"], "document": c.get("document"), "action": action,
+        "tags": c["tags"] + (["featured"] if c["id"] in FEATURED else []), "document": c.get("document"), "action": action,
     }
 
 

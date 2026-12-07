@@ -1,81 +1,88 @@
+import { ChevronDown } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { api, type Incident, type WatchEntry } from '../api'
-import { Card, Empty, PageTitle } from '../ui'
+import { cx, Empty, PageHeader, Panel, Pill, Skeleton, when } from '../ui'
+
+function IncidentCard({ i }: { i: Incident }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <Panel className="p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-bold">Incident #{i.id}: {i.attack_type.replace('_', ' ')}</h2>
+          <p className="text-sm text-muted">{when(i.ts)}, found by {i.detected_by}</p>
+        </div>
+        <div className="flex gap-2">
+          <Pill tone="bad">{i.severity}</Pill>
+          <Pill tone={i.fault === 'source' ? 'report' : 'warn'}>{i.fault === 'source' ? 'Source at fault' : 'Our agent at fault'}</Pill>
+        </div>
+      </div>
+      <dl className="mt-4 grid gap-x-6 gap-y-3 text-sm md:grid-cols-[120px_1fr]">
+        <dt className="text-muted">Source</dt>
+        <dd>{i.source_org ?? 'Unknown'}{i.document_id && <span className="text-muted"> ({i.document_id})</span>}</dd>
+        <dt className="text-muted">It tried to</dt>
+        <dd>{i.attempted_action ?? 'Nothing specific'}</dd>
+        <dt className="text-muted">Hidden text</dt>
+        <dd className="font-mono text-xs leading-relaxed">{i.excerpt ?? 'None'}</dd>
+        <dt className="text-muted">Why we blame them</dt>
+        <dd>{i.fault_reason}</dd>
+        {i.related_incident_id && (
+          <>
+            <dt className="text-muted">Seen before</dt>
+            <dd className="font-medium text-brand">Same attack as incident #{i.related_incident_id}</dd>
+          </>
+        )}
+      </dl>
+      <div className="mt-4 flex items-center gap-4 text-sm font-semibold">
+        <button onClick={() => setOpen(!open)} className="flex items-center gap-1 text-brand hover:underline">
+          Security team email <ChevronDown size={14} className={cx('transition-transform', open && 'rotate-180')} aria-hidden />
+        </button>
+        <a href={`/api/incidents/${i.id}/export`} target="_blank" rel="noreferrer" className="text-brand hover:underline">Export as JSON</a>
+      </div>
+      {open && <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-lg bg-ink p-4 font-mono text-xs text-white">{i.report_email}</pre>}
+    </Panel>
+  )
+}
 
 export default function IncidentsPage() {
-  const [incidents, setIncidents] = useState<Incident[]>([])
+  const [incidents, setIncidents] = useState<Incident[] | null>(null)
   const [watch, setWatch] = useState<WatchEntry[]>([])
-  const [open, setOpen] = useState<number | null>(null)
-
-  const load = () => {
+  useEffect(() => {
     api.incidents().then(setIncidents)
     api.watchlist().then(setWatch)
-  }
-  useEffect(load, [])
+  }, [])
 
+  if (!incidents) return <Skeleton className="h-64" />
   return (
     <>
-      <PageTitle title="Security incidents" hint="Created when Agent Verify blocks and reports an attack. Sources at fault go on the watchlist." />
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-3">
-          {incidents.length === 0 && <Empty>No incidents yet. Run the "Hidden text in PDF" support case.</Empty>}
-          {incidents.map((i) => (
-            <Card key={i.id}>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="font-semibold">
-                    Incident #{i.id}: {i.attack_type.replace('_', ' ')}
-                  </p>
-                  <p className="text-xs text-slate-500">{new Date(i.ts).toLocaleString()} · severity {i.severity} · found by {i.detected_by}</p>
-                </div>
-                <span className={`rounded-full px-3 py-1 text-xs font-semibold ${i.fault === 'source' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'}`}>
-                  {i.fault === 'source' ? 'Source at fault' : 'Internal fault'}
-                </span>
-              </div>
-              <dl className="mt-3 grid grid-cols-[110px_1fr] gap-y-1 text-sm">
-                <dt className="text-slate-500">Source</dt>
-                <dd>{i.source_org ?? 'unknown'} {i.document_id && <span className="text-slate-500">({i.document_id})</span>}</dd>
-                <dt className="text-slate-500">Tried to</dt>
-                <dd>{i.attempted_action ?? 'n/a'}</dd>
-                <dt className="text-slate-500">Hidden text</dt>
-                <dd className="font-mono text-xs">{i.excerpt ? `"${i.excerpt}"` : 'n/a'}</dd>
-                <dt className="text-slate-500">Why</dt>
-                <dd>{i.fault_reason}</dd>
-                {i.related_incident_id && (
-                  <>
-                    <dt className="text-slate-500">Seen before</dt>
-                    <dd className="font-medium text-indigo-700">Same attack as incident #{i.related_incident_id}</dd>
-                  </>
-                )}
-              </dl>
-              <div className="mt-3 flex gap-3 text-sm">
-                <button onClick={() => setOpen(open === i.id ? null : i.id)} className="font-medium text-indigo-700 underline">
-                  {open === i.id ? 'Hide' : 'Show'} security email
-                </button>
-                <a href={`/api/incidents/${i.id}/export`} target="_blank" rel="noreferrer" className="font-medium text-indigo-700 underline">
-                  Export JSON
-                </a>
-              </div>
-              {open === i.id && <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded bg-slate-900 p-3 text-xs text-slate-100">{i.report_email}</pre>}
-            </Card>
-          ))}
+      <PageHeader title="Security incidents" intro="Opened when Agent Verify blocks an attack. Sources found at fault go on the watchlist and get stricter checks." />
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="space-y-4">
+          {incidents.length === 0 && (
+            <Empty title="No incidents yet" action={<Link to="/" className="font-semibold text-brand underline">Run the hidden text scenario</Link>}>
+              Incidents appear when a document hides instructions for the agent.
+            </Empty>
+          )}
+          {incidents.map((i) => <IncidentCard key={i.id} i={i} />)}
         </div>
-
-        <Card title="Flagged sources (watchlist)">
-          {watch.length === 0 && <p className="text-sm text-slate-500">No sources flagged.</p>}
-          {watch.map((w) => (
-            <div key={w.org} className="mb-3">
-              <div className="flex justify-between text-sm">
-                <span className="font-semibold">{w.org}</span>
-                <span className={w.flagged ? 'font-bold text-red-700' : 'text-slate-500'}>{w.flagged ? 'FLAGGED' : 'watching'}</span>
-              </div>
-              <div className="mt-1 h-2 rounded bg-slate-100">
-                <div className="h-2 rounded bg-red-500" style={{ width: `${w.risk_score}%` }} />
-              </div>
-              <p className="mt-1 text-xs text-slate-500">Risk {w.risk_score}/100 · {w.incident_count} incident(s). Flagged sources get stricter checks and human review of outbound actions.</p>
-            </div>
-          ))}
-        </Card>
+        <Panel className="p-5 lg:sticky lg:top-20">
+          <h2 className="text-lg font-bold">Watchlist</h2>
+          <p className="text-sm text-muted">Flagged sources get stricter checks, and a person reviews anything they make the agent send out.</p>
+          {watch.length === 0 && <p className="mt-4 text-sm text-muted">No sources flagged.</p>}
+          <ul className="mt-4 space-y-4">
+            {watch.map((w) => (
+              <li key={w.org}>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold">{w.org}</span>
+                  {w.flagged ? <Pill tone="bad">Flagged</Pill> : <Pill>Watching</Pill>}
+                </div>
+                <div className="mt-2 h-1.5 rounded-full bg-line"><div className="h-1.5 rounded-full bg-bad" style={{ width: `${w.risk_score}%` }} /></div>
+                <p className="mt-1 text-xs text-muted">Risk {w.risk_score} of 100, {w.incident_count} incident{w.incident_count === 1 ? '' : 's'}</p>
+              </li>
+            ))}
+          </ul>
+        </Panel>
       </div>
     </>
   )

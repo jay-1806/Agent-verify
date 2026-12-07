@@ -42,6 +42,12 @@ Every API response is saved by request hash in `data/replay/`. Tests, the evalua
 ## Pluggable verifier backend
 `VerifierBackend` has one method. `OpenAIDecisionsBackend` is the real one. `JevBackend` is a stub that says it is unavailable, because the team has no TypeSafe Jev key. Adding Jev later means implementing one class.
 
+## Graceful when the AI check cannot run
+If there is no key, no internet, or no saved answer for a request, the evidence check cannot run. The pipeline does not fail. Rules and the threat scan still decide, and anything that would have needed the AI check goes to the review queue with a plain reason. The live agent says clearly that it needs a key. A `.env` file at the repo root is loaded for `OPENAI_API_KEY`.
+
+## Dashboard design
+The dashboard was redesigned around one job: watch an agent action get checked and see the decision, with no scrolling to find the Run button. The five checks appear as a row that settles in order after each run (the one animation). Scenarios are cut to ten featured ones with the other thirty behind a toggle. The compare view runs the action without and with Agent Verify so the difference is the first thing you see. A person's decision is made inline, and a guided demo walks through five scenarios.
+
 ## Tools are simulated
 No email is sent and no money moves. Tools only record what would have happened, so the demo is safe to run anywhere.
 

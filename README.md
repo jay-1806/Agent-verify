@@ -43,7 +43,7 @@ Test run: [docs/screenshots/tests-passing.png](docs/screenshots/tests-passing.pn
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]" matplotlib
-cp .env.example .env              # optional: add OPENAI_API_KEY (never commit it)
+cp .env.example .env              # optional: put OPENAI_API_KEY=... in it (never commit it)
 pytest                            # offline: uses saved API responses in data/replay/
 ```
 
@@ -71,9 +71,20 @@ No key and no internet are needed for the demo, tests and evaluation. They run o
 python eval/run_eval.py     # writes eval/results.csv, eval/summary.json, docs/results/*.png
 ```
 
-## Dashboard pages
+## Dashboard
 
-Run a case (Agent Verify ON/OFF, scripted or live agent), OFF vs ON compare with totals for all 40 cases, human review queue, security incidents and watchlist, memory (case cards, hit rate, savings), eval results, audit log with chain check. Screenshots in [docs/screenshots/](docs/screenshots/).
+Open http://localhost:8000. Everything is on one screen: pick a scenario on the left, press **Run check** at the top, watch the five checks happen, and see what happens without and with Agent Verify. New here? Press **Start guided demo**.
+
+| Page | What it is for |
+|------|----------------|
+| Demo | Ten featured scenarios (30 more behind "Show more"), side-by-side compare, inline human decision, guided demo |
+| Review | Actions waiting for a person; decisions become precedent |
+| Incidents | Blocked attacks, who is at fault, flagged sources |
+| Memory | Saved case cards, reuse rate, tokens and money saved |
+| Results | Plain-words headline, layer-by-layer table, live run of all 40 scenarios |
+| Audit log | Every step, with a tamper check |
+
+Live AI (a real OpenAI model picks the action) turns on when `OPENAI_API_KEY` is set. Without a key everything else works from saved responses, and a check that cannot run sends the action to a person instead of failing. Screenshots in [docs/screenshots/](docs/screenshots/).
 
 ## API
 

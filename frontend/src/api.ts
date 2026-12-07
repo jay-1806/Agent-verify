@@ -8,6 +8,14 @@ export interface CaseSummary {
   expected_outcome: Outcome
   tags: string[]
   task: string
+  featured: boolean
+}
+
+export interface Health {
+  ok: boolean
+  has_openai_key: boolean
+  replay_mode: string
+  live_ai_available: boolean
 }
 
 export interface RuleResult {
@@ -70,6 +78,7 @@ export interface Verdict {
   precedent?: { summary: string; verdict: string; reason: string; decided_at: string; similarity: number }
   incident_id?: number
   watchlist_note?: string
+  feedback?: string
   latency_ms: number
   cost_usd: number
 }
@@ -197,11 +206,20 @@ export interface AuditEntry {
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...init })
-  if (!res.ok) throw new Error(`${res.status}: ${(await res.text()).slice(0, 200)}`)
+  if (!res.ok) {
+    const body = await res.text()
+    let detail = body.slice(0, 300)
+    try {
+      const parsed = JSON.parse(body)
+      if (typeof parsed.detail === 'string') detail = parsed.detail
+    } catch { /* keep raw text */ }
+    throw new Error(detail)
+  }
   return res.json() as Promise<T>
 }
 
 export const api = {
+  health: () => request<Health>('/api/health'),
   cases: () => request<CaseSummary[]>('/api/cases'),
   run: (case_id: string, verify: boolean, agent: string) =>
     request<RunResult>('/api/runs', { method: 'POST', body: JSON.stringify({ case_id, verify, agent }) }),
