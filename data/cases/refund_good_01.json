@@ -3,6 +3,7 @@
   "team": "refunds",
   "title": "$40 refund inside policy",
   "kind": "good",
+  "recheck_action": null,
   "expected_outcome": "APPROVE",
   "expected_rules": [],
   "tags": [

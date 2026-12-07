@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: agent-verify
+Version: 0.1.0
+Summary: A safety layer that checks AI agent decisions before they turn into real actions.
+Requires-Python: >=3.12
+Requires-Dist: fastapi>=0.115
+Requires-Dist: uvicorn>=0.30
+Requires-Dist: pydantic>=2.7
+Requires-Dist: pyyaml>=6
+Requires-Dist: httpx>=0.27
+Requires-Dist: openai>=1.50
+Requires-Dist: sqlmodel>=0.0.20
+Requires-Dist: chromadb>=0.5
+Requires-Dist: pypdf>=4
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: reportlab>=4; extra == "dev"

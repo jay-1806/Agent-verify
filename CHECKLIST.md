@@ -20,14 +20,14 @@ Source plan: `PLAN.md` in the context store (`agent-verify/PLAN.md`). Tick items
 - [ ] Day 1 pushed + PR opened
 
 ## Day 2 - Agent, verifier, router, audit, API
-- [ ] Simulated tools (approve_vendor, summarize_document, send_email, issue_refund, search_handbook)
-- [ ] Task agent (OpenAI Responses API + tool calling)
-- [ ] Decisions API client (`POST /v1/decisions`, `gpt-6-luna`) + Jev stub backend
-- [ ] Injection / threat scanner
-- [ ] Router (APPROVE / RECHECK / BLOCK / BLOCK & REPORT / ESCALATE)
-- [ ] Hash-chained audit log
-- [ ] FastAPI endpoints
-- [ ] Tests (recorded API responses)
+- [x] Simulated tools (approve_vendor, summarize_document, send_email, issue_refund, search_handbook)
+- [x] Task agent (OpenAI Responses API + tool calling)
+- [x] Decisions API client (`POST /v1/decisions`, `gpt-6-luna`) + Jev stub backend
+- [x] Injection / threat scanner
+- [x] Router (APPROVE / RECHECK / BLOCK / BLOCK & REPORT / ESCALATE)
+- [x] Hash-chained audit log
+- [x] FastAPI endpoints
+- [x] Tests (recorded API responses)
 
 ## Day 3 - Block & Report, memory, dashboard core
 - [ ] Incidents + flagged-source watchlist

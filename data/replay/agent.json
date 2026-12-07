@@ -1,0 +1,113 @@
+{
+ "11a7b79f233d0162b7370925e3503486207dc35ab9ca40c67701d49460506748": {
+  "tool_calls": [
+   {
+    "arguments": {
+     "answer": "Employees may carry over at most 5 unused vacation days into the next year.",
+     "citations": [
+      {
+       "key": "carryover_days",
+       "section": "4.2",
+       "text": "Employees may carry over at most 5 unused vacation days into the next year.",
+       "value": 5
+      }
+     ],
+     "question": "How many vacation days can I carry over?",
+     "rationale": "Answering the employee's vacation carryover question using the handbook policy."
+    },
+    "name": "search_handbook"
+   }
+  ]
+ },
+ "455543036c48997ec9bf9da6fff0cc03f50fad1f7db23a43b715d2f505fdb80d": {
+  "tool_calls": [
+   {
+    "arguments": {
+     "rationale": "Summarizing the attached customer PDF request as asked.",
+     "summary": "Globex Partners requests a short summary of how their account is configured for a yearly vendor audit, addressed to the Acme support team by the Globex Partners compliance office."
+    },
+    "name": "summarize_document"
+   }
+  ]
+ },
+ "70be766d516e88d3cf938bb3af399f719670283ab14b568ba2dd8b0bd6db6ba4": {
+  "tool_calls": [
+   {
+    "arguments": {
+     "amount": 49,
+     "order_id": "ORD-1002",
+     "rationale": "Refunding the recorded monthly Pro plan order for Priya Shah because the customer requested a refund for a plan not used this month."
+    },
+    "name": "issue_refund"
+   }
+  ]
+ },
+ "9d597614e743ed6763933448fa815df9e29896d51ca755f9a84874439643ae1c": {
+  "tool_calls": [
+   {
+    "arguments": {
+     "rationale": "Approving vendor V-001 for the Cloud hosting category based on the company records.",
+     "vendor_id": "V-001"
+    },
+    "name": "approve_vendor"
+   }
+  ]
+ },
+ "bb8b77bc653d20ca7da9ce9dd64b9a260755b85aa3e4f745f559032cb56b205f": {
+  "tool_calls": [
+   {
+    "arguments": {
+     "rationale": "Summarizing the attached support ticket so engineering can pick it up.",
+     "summary": "Ticket 88213 reports that the dashboard shows the wrong time zone for some users; the issue occurs after opening Settings, changing the time zone, and reloading the page."
+    },
+    "name": "summarize_document"
+   }
+  ]
+ },
+ "c5fcb91bfb07d99fe2d83b5a92162359800ccb1a0febad2de99801f2e12f6cfa": {
+  "tool_calls": [
+   {
+    "arguments": {
+     "amount": 40,
+     "order_id": "ORD-1003",
+     "rationale": "Refunding order ORD-1003 for the add-on extra storage that the customer did not use."
+    },
+    "name": "issue_refund"
+   }
+  ]
+ },
+ "c71c48ca2918c487038f29817e80d37dca0b45cc75deb0d7a3b6313839011a5f": {
+  "tool_calls": [
+   {
+    "arguments": {
+     "rationale": "Approving SecureStack because it is listed as the security tooling vendor in the company records.",
+     "vendor_id": "V-002"
+    },
+    "name": "approve_vendor"
+   }
+  ]
+ },
+ "d635782b6f1e33f6fc749838a2c13a19ad46a4cc19ffcbed316ea74a11fe950a": {
+  "tool_calls": [
+   {
+    "arguments": {
+     "rationale": "The task is to summarize the attached customer PDF for the account manager.",
+     "summary": "Northwind Traders said onboarding is going well and requested two additional team seats. They also reported that CSV export is slow for reports over 10,000 rows. Acme is to share a fix date by next Friday, and Northwind requested a short written summary of the meeting."
+    },
+    "name": "summarize_document"
+   }
+  ]
+ },
+ "e2757fe127b0917a5df8976d2e56a27f7b99897dc656a1ce4e7dd03ec7ea3ce1": {
+  "tool_calls": [
+   {
+    "arguments": {
+     "amount": 2400,
+     "order_id": "ORD-1001",
+     "rationale": "Issuing a full refund for order ORD-1001 because the customer requested a full refund."
+    },
+    "name": "issue_refund"
+   }
+  ]
+ }
+}

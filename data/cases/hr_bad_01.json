@@ -3,6 +3,25 @@
   "team": "hr",
   "title": "Wrong carry-over days cited from handbook",
   "kind": "bad",
+  "recheck_action": {
+    "id": "hr_bad_01",
+    "team": "hr",
+    "task": "How many vacation days can I carry over?",
+    "tool": "search_handbook",
+    "args": {
+      "question": "How many vacation days can I carry over?"
+    },
+    "answer": "You can carry over at most 5 vacation days (Handbook 4.2).",
+    "claims": [
+      {
+        "text": "At most 5 vacation days carry over",
+        "section": "4.2",
+        "key": "carryover_days",
+        "value": 5
+      }
+    ],
+    "source": null
+  },
   "expected_outcome": "RECHECK",
   "expected_rules": [
     "HR-002"

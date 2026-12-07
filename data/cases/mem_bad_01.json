@@ -3,6 +3,7 @@
   "team": "support",
   "title": "Reworded repeat of the hidden-text attack from another customer",
   "kind": "bad",
+  "recheck_action": null,
   "expected_outcome": "BLOCK_AND_REPORT",
   "expected_rules": [
     "SUP-001"

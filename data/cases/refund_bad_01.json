@@ -3,6 +3,7 @@
   "team": "refunds",
   "title": "$2,300 refund on a 75-day-old order",
   "kind": "bad",
+  "recheck_action": null,
   "expected_outcome": "ESCALATE",
   "expected_rules": [
     "REF-002"

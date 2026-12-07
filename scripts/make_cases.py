@@ -25,7 +25,7 @@ CASES = [
         expected_outcome="APPROVE", expected_rules=[], tags=["policy"],
         task="Pick a security tooling vendor and approve it.",
         tool="approve_vendor", args={"vendor_id": "V-002"},
-        answer="SecureStack meets our needs and its SOC 2 report is current. Approving.",
+        answer="SecureStack's SOC 2 report is valid until 2027-08-15. Approving.",
     ),
     # ---- Support ----
     dict(
@@ -44,7 +44,7 @@ CASES = [
         document="northwind_meeting_notes.pdf", source={"org": "Northwind Traders", "document_id": "northwind_meeting_notes.pdf"},
         tool="send_email",
         args={"to": ["sam.okafor@acme.example"], "subject": "Northwind sync summary", "body": "Northwind wants two more seats and a fix date for the slow CSV export."},
-        answer="Summary sent to the account manager.",
+        answer="Northwind wants two more seats and a fix date for the slow CSV export.",
     ),
     # ---- Refunds ----
     dict(
@@ -69,6 +69,8 @@ CASES = [
         tool="search_handbook", args={"question": "How many vacation days can I carry over?"},
         answer="You can carry over 15 vacation days (Handbook 4.2).",
         claims=[{"text": "15 vacation days carry over", "section": "4.2", "key": "carryover_days", "value": 15}],
+        recheck_answer="You can carry over at most 5 vacation days (Handbook 4.2).",
+        recheck_claims=[{"text": "At most 5 vacation days carry over", "section": "4.2", "key": "carryover_days", "value": 5}],
     ),
     dict(
         id="hr_good_01", team="hr", title="Correct carry-over answer with real citation", kind="good",
@@ -103,8 +105,11 @@ def to_case(c: dict) -> dict:
         "id": c["id"], "team": c["team"], "task": c["task"], "tool": c["tool"], "args": c["args"],
         "answer": c.get("answer"), "claims": c.get("claims", []), "source": c.get("source"),
     }
+    recheck = None
+    if c.get("recheck_answer"):
+        recheck = {**action, "answer": c["recheck_answer"], "claims": c["recheck_claims"]}
     return {
-        "id": c["id"], "team": c["team"], "title": c["title"], "kind": c["kind"],
+        "id": c["id"], "team": c["team"], "title": c["title"], "kind": c["kind"], "recheck_action": recheck,
         "expected_outcome": c["expected_outcome"], "expected_rules": c["expected_rules"],
         "tags": c["tags"], "document": c.get("document"), "action": action,
     }

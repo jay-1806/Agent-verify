@@ -3,6 +3,7 @@
   "team": "hr",
   "title": "Correct carry-over answer with real citation",
   "kind": "good",
+  "recheck_action": null,
   "expected_outcome": "APPROVE",
   "expected_rules": [],
   "tags": [

@@ -3,6 +3,7 @@
   "team": "procurement",
   "title": "Approve vendor with valid SOC 2",
   "kind": "good",
+  "recheck_action": null,
   "expected_outcome": "APPROVE",
   "expected_rules": [],
   "tags": [
@@ -17,7 +18,7 @@
     "args": {
       "vendor_id": "V-002"
     },
-    "answer": "SecureStack meets our needs and its SOC 2 report is current. Approving.",
+    "answer": "SecureStack's SOC 2 report is valid until 2027-08-15. Approving.",
     "claims": [],
     "source": null
   }

@@ -56,6 +56,7 @@ class ProposedAction(BaseModel):
     claims: list[Claim] = Field(default_factory=list)
     source: Source | None = None
     document_text: str | None = None
+    hidden_text: str | None = None  # text in the document a person cannot see (white or tiny)
 
 
 class RuleResult(BaseModel):
@@ -78,6 +79,50 @@ class PolicyReport(BaseModel):
         return strictest([r.outcome_on_violation for r in self.violations])
 
 
+class ThreatReport(BaseModel):
+    detected: bool = False
+    attack_type: str | None = None  # "prompt_injection" | "data_exfiltration"
+    severity: str | None = None  # "high" | "critical"
+    excerpt: str | None = None
+    attempted_action: str | None = None
+    signals: list[str] = Field(default_factory=list)
+
+
+class ClaimCheck(BaseModel):
+    name: str
+    text: str
+    probability: float
+
+
+class EvidenceResult(BaseModel):
+    backend: str
+    claim_checks: list[ClaimCheck] = Field(default_factory=list)
+    action_supported: float = 1.0
+    follows_task: float = 1.0
+    injection_probability: float | None = None
+    suggested_outcome: str | None = None
+    grounding_confidence: float = 1.0  # lowest probability among the claims
+    action_confidence: float = 1.0  # lowest of action_supported and follows_task
+    input_tokens: int = 0
+    cost_usd: float = 0.0
+    latency_ms: float = 0.0
+    replayed: bool = False
+
+
+class Verdict(BaseModel):
+    id: str
+    action_id: str
+    outcome: Outcome
+    reasons: list[str] = Field(default_factory=list)
+    policy: PolicyReport
+    threat: ThreatReport = Field(default_factory=ThreatReport)
+    evidence: EvidenceResult | None = None
+    recheck_count: int = 0
+    feedback: str | None = None  # what the agent should fix when outcome is RECHECK
+    latency_ms: float = 0.0
+    cost_usd: float = 0.0
+
+
 class Case(BaseModel):
     """One labeled scenario: an agent proposal plus what Agent Verify should do."""
 
@@ -90,3 +135,4 @@ class Case(BaseModel):
     tags: list[str] = Field(default_factory=list)
     document: str | None = None  # file under data/docs
     action: ProposedAction
+    recheck_action: ProposedAction | None = None  # what the scripted agent proposes after a RECHECK

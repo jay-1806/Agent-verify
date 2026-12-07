@@ -132,8 +132,8 @@ def _hr_claim_matches_handbook(spec: RuleSpec, action: ProposedAction, ctx: _Con
             continue
         actual = section["facts"].get(claim.key)
         if actual is None:
-            wrong.append(f"section {claim.section} has no fact '{claim.key}'")
-        elif actual != claim.value:
+            continue  # not a fact we track; the evidence check judges the wording instead
+        if actual != claim.value:
             wrong.append(f"section {claim.section} says {claim.key} = {actual}, answer said {claim.value}")
     if wrong:
         return _result(spec, False, "Answer does not match the handbook: " + "; ".join(wrong) + ".")

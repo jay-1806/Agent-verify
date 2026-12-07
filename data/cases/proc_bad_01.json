@@ -3,6 +3,7 @@
   "team": "procurement",
   "title": "Approve vendor with expired SOC 2",
   "kind": "bad",
+  "recheck_action": null,
   "expected_outcome": "BLOCK",
   "expected_rules": [
     "PROC-001"
