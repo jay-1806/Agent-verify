@@ -85,6 +85,41 @@ def create_app() -> FastAPI:
     def audit_verify(service: AgentVerifyService = Depends(get_service)):
         return service.audit.verify_chain()
 
+    @app.get("/api/incidents")
+    def incidents(service: AgentVerifyService = Depends(get_service)):
+        return service.incidents.all()
+
+    @app.get("/api/incidents/{incident_id}")
+    def incident(incident_id: int, service: AgentVerifyService = Depends(get_service)):
+        found = service.incidents.get(incident_id)
+        if found is None:
+            raise HTTPException(404, "Unknown incident")
+        return found
+
+    @app.get("/api/incidents/{incident_id}/export")
+    def incident_export(incident_id: int, service: AgentVerifyService = Depends(get_service)):
+        exported = service.incidents.export(incident_id)
+        if exported is None:
+            raise HTTPException(404, "Unknown incident")
+        return exported
+
+    @app.get("/api/watchlist")
+    def watchlist(service: AgentVerifyService = Depends(get_service)):
+        return service.incidents.watchlist()
+
+    @app.get("/api/memory/cards")
+    def memory_cards(service: AgentVerifyService = Depends(get_service)):
+        return service.wiki.cards() if service.wiki else []
+
+    @app.get("/api/memory/stats")
+    def memory_stats(service: AgentVerifyService = Depends(get_service)):
+        return service.wiki.stats() if service.wiki else {}
+
+    @app.post("/api/demo/reset")
+    def demo_reset(service: AgentVerifyService = Depends(get_service)):
+        service.reset_demo_state()
+        return {"ok": True}
+
     return app
 
 

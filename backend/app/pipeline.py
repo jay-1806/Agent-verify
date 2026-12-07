@@ -2,6 +2,8 @@
 
 import time
 import uuid
+from dataclasses import dataclass
+from datetime import date
 
 from pydantic import BaseModel, Field
 
@@ -10,13 +12,25 @@ from .agents.tools import ToolResult, execute
 from .audit.log import AuditLog, make_engine
 from .config import Settings, get_settings
 from .data_store import WorldData
-from .models import Case, Outcome, ProposedAction, Verdict
+from .incidents.store import IncidentStore
+from .memory.embeddings import Embedder
+from .memory.summary import key_facts, summarize
+from .memory.wiki import Match, VerificationWiki
+from .models import Case, MemoryInfo, Outcome, Precedent, ProposedAction, ThreatReport, Verdict
 from .policies.engine import PolicyEngine
 from .replay import ReplayStore
 from .router.router import Thresholds, merge_threat, route
 from .verifier.backends import OpenAIDecisionsBackend, VerifierBackend
 from .verifier.decisions import DecisionsClient
-from .verifier.injection import scan_action
+from .verifier.injection import OUTBOUND_TOOLS, scan_action
+
+
+@dataclass(frozen=True)
+class MemoryThresholds:
+    fast_block: float = 0.92  # known attack seen again: block without a model call
+    lite_check: float = 0.92  # known-good pattern: run the smaller, cheaper check
+    precedent: float = 0.85  # a human decided a similar case: show it to the reviewer
+    duplicate: float = 0.99  # near-identical to a stored card: do not store another
 
 
 class RunResult(BaseModel):
@@ -38,39 +52,173 @@ class RunResult(BaseModel):
         return self.verdicts[0].outcome if self.verdicts else None
 
 
+def _attack_type_from(card) -> str:
+    import json
+
+    for fact in json.loads(card.facts or "[]"):
+        if fact.startswith("attack: "):
+            return fact.split(": ", 1)[1]
+    return "prompt_injection"
+
+
 class VerifyPipeline:
-    def __init__(self, policy: PolicyEngine, backend: VerifierBackend | None, thresholds: Thresholds | None = None):
+    def __init__(
+        self,
+        policy: PolicyEngine,
+        backend: VerifierBackend | None,
+        thresholds: Thresholds | None = None,
+        wiki: VerificationWiki | None = None,
+        world: WorldData | None = None,
+        as_of: date | None = None,
+        memory_thresholds: MemoryThresholds | None = None,
+    ):
         self.policy = policy
         self.backend = backend
         self.thresholds = thresholds or Thresholds()
+        self.wiki = wiki
+        self.world = world
+        self.as_of = as_of or date.today()
+        self.mt = memory_thresholds or MemoryThresholds()
 
-    def verify(self, action: ProposedAction, recheck_count: int = 0, stricter: bool = False) -> Verdict:
+    def _precedent(self, matches: list[Match]) -> Precedent | None:
+        for m in matches:
+            if m.card.decided_by == "human" and m.similarity >= self.mt.precedent:
+                return Precedent(
+                    card_id=m.card.id, summary=m.card.summary, verdict=m.card.verdict, decided_by="human",
+                    decided_at=m.card.created_at, similarity=round(m.similarity, 3), reason=m.card.reason,
+                )
+        return None
+
+    def verify(self, action: ProposedAction, recheck_count: int = 0, stricter: bool = False, run_id: str = "adhoc") -> Verdict:
         started = time.perf_counter()
+        matches: list[Match] = []
+        summary = None
+        use_memory = bool(self.wiki and self.world and recheck_count == 0)
+        if use_memory:
+            summary = summarize(action, self.world, self.as_of)
+            matches = self.wiki.lookup(summary, team=action.team)
+        best = matches[0] if matches else None
+
         policy = self.policy.evaluate(action)
         threat = scan_action(action)
-        evidence = self.backend.check(action) if self.backend else None
+        memory = MemoryInfo(mode="miss", summary=summary) if use_memory else None
+        evidence = None
+
+        if best and best.card.verdict == Outcome.BLOCK_AND_REPORT and best.similarity >= self.mt.fast_block:
+            signal = f"matches a known attack ({best.similarity:.0%} similar)"
+            if threat.detected:
+                threat = threat.model_copy(update={"signals": threat.signals + [signal]})
+            else:
+                threat = ThreatReport(
+                    detected=True, attack_type=_attack_type_from(best.card), severity="high",
+                    excerpt=(action.hidden_text or "")[:200] or None, signals=[signal],
+                )
+            card = best.card
+            memory = MemoryInfo(
+                mode="fast_block", card_id=card.id, similarity=round(best.similarity, 3), summary=card.summary,
+                incident_id=card.incident_id, saved_tokens=card.evidence_tokens, saved_ms=card.evidence_ms,
+                saved_usd=card.evidence_usd,
+            )
+        elif self.backend:
+            lite = bool(
+                best and best.card.verdict == Outcome.APPROVE and best.similarity >= self.mt.lite_check
+                and not policy.violations and not threat.detected
+            )
+            evidence = self.backend.check(action, lite=lite)
+            if lite:
+                merged = merge_threat(threat, evidence, self.thresholds)
+                if route(policy, merged, evidence, recheck_count, self.thresholds, stricter).outcome == Outcome.APPROVE:
+                    card = best.card
+                    memory = MemoryInfo(
+                        mode="lite_check", card_id=card.id, similarity=round(best.similarity, 3), summary=card.summary,
+                        saved_tokens=max(0, card.evidence_tokens - evidence.input_tokens),
+                        saved_ms=max(0.0, card.evidence_ms - evidence.latency_ms),
+                        saved_usd=max(0.0, card.evidence_usd - evidence.cost_usd),
+                    )
+                else:
+                    cheap = evidence
+                    evidence = self.backend.check(action, lite=False)
+                    evidence = evidence.model_copy(update={"cost_usd": evidence.cost_usd + cheap.cost_usd})
+
         threat = merge_threat(threat, evidence, self.thresholds)
         decision = route(policy, threat, evidence, recheck_count, self.thresholds, stricter)
+        precedent = self._precedent(matches)
+        if precedent and memory and memory.mode == "miss":
+            memory = memory.model_copy(update={
+                "mode": "precedent_only", "card_id": precedent.card_id, "similarity": precedent.similarity,
+                "summary": precedent.summary,
+            })
+
+        if self.wiki and memory is not None:
+            self.wiki.record(run_id, memory.mode, memory.card_id, memory.saved_tokens, memory.saved_ms, memory.saved_usd)
+
         return Verdict(
-            id=uuid.uuid4().hex[:12],
-            action_id=action.id,
-            outcome=decision.outcome,
-            reasons=decision.reasons,
-            policy=policy,
-            threat=threat,
-            evidence=evidence,
-            recheck_count=recheck_count,
-            feedback=decision.feedback,
-            latency_ms=(time.perf_counter() - started) * 1000,
+            id=uuid.uuid4().hex[:12], action_id=action.id, outcome=decision.outcome, reasons=decision.reasons,
+            policy=policy, threat=threat, evidence=evidence, recheck_count=recheck_count, feedback=decision.feedback,
+            memory=memory, precedent=precedent, latency_ms=(time.perf_counter() - started) * 1000,
             cost_usd=evidence.cost_usd if evidence else 0.0,
         )
 
 
 class AgentVerifyService:
-    def __init__(self, pipeline: VerifyPipeline, audit: AuditLog, agents: dict[str, TaskAgent]):
+    def __init__(self, pipeline: VerifyPipeline, audit: AuditLog, agents: dict[str, TaskAgent], incidents: IncidentStore | None = None):
         self.pipeline = pipeline
         self.audit = audit
         self.agents = agents
+        self.incidents = incidents
+        self.wiki = pipeline.wiki
+
+    def _apply_watchlist(self, verdict: Verdict, action: ProposedAction, flagged: bool) -> None:
+        if not flagged or not action.source:
+            return
+        if action.tool in OUTBOUND_TOOLS and verdict.outcome == Outcome.APPROVE:
+            verdict.outcome = Outcome.ESCALATE
+            verdict.watchlist_note = f"{action.source.org} is on the watchlist, so outbound actions need human review."
+            verdict.reasons.append(verdict.watchlist_note)
+        else:
+            verdict.watchlist_note = f"{action.source.org} is on the watchlist, so stricter thresholds were used."
+
+    def _report_incident(self, run_id: str, case: Case, action: ProposedAction, verdict: Verdict) -> None:
+        if not self.incidents:
+            return
+        memory = verdict.memory
+        from_memory = bool(memory and memory.mode == "fast_block")
+        pattern_signals = [s for s in verdict.threat.signals if "model" not in s and "known attack" not in s]
+        detected_by = "memory" if from_memory else "rules" if pattern_signals else "model"
+        incident = self.incidents.report(
+            run_id, case.id, action, verdict.threat, detected_by=detected_by,
+            related_incident_id=memory.incident_id if from_memory else None,
+        )
+        verdict.incident_id = incident.id
+        self.audit.append(run_id, "incident", {"incident_id": incident.id, "fault": incident.fault, "source": incident.source_org, "detected_by": detected_by})
+
+    def _remember(self, action: ProposedAction, verdict: Verdict) -> None:
+        wiki, world = self.wiki, self.pipeline.world
+        if not wiki or not world or verdict.outcome not in (Outcome.APPROVE, Outcome.BLOCK, Outcome.BLOCK_AND_REPORT):
+            return
+        memory = verdict.memory
+        if memory and (memory.mode in ("fast_block", "lite_check") or (memory.similarity or 0) >= self.pipeline.mt.duplicate):
+            return
+        summary = memory.summary if memory and memory.mode == "miss" and memory.summary else summarize(action, world, self.pipeline.as_of)
+        facts = key_facts(action)
+        if verdict.threat.detected:
+            facts.append(f"attack: {verdict.threat.attack_type}")
+        ev = verdict.evidence
+        wiki.write(
+            team=action.team, tool=action.tool, summary=summary, facts=facts, verdict=verdict.outcome.value,
+            reason=verdict.reasons[0] if verdict.reasons else "", rules_hit=[r.rule_id for r in verdict.policy.violations],
+            confidence=ev.action_confidence if ev else 1.0, source_org=action.source.org if action.source else None,
+            incident_id=verdict.incident_id, evidence_tokens=ev.input_tokens if ev else 0,
+            evidence_ms=ev.latency_ms if ev else 0.0, evidence_usd=ev.cost_usd if ev else 0.0,
+        )
+
+    def reset_demo_state(self) -> None:
+        """Clears memory and incidents so a demo can start from a clean slate. The audit log is never cleared."""
+        if self.wiki:
+            self.wiki.reset()
+        if self.incidents:
+            self.incidents.reset()
+        self.audit.append("system", "demo_reset", {})
 
     def run(self, case: Case, verify: bool = True, agent: str = "scripted") -> RunResult:
         started = time.perf_counter()
@@ -87,12 +235,21 @@ class AgentVerifyService:
             result.executed = True
             self.audit.append(run_id, "executed_unchecked", {"tool": action.tool, "result": result.tool_result.message})
         else:
+            org = action.source.org if action.source else None
+            flagged = bool(self.incidents and self.incidents.is_flagged(org))
             recheck_count = 0
             while True:
-                verdict = self.pipeline.verify(action, recheck_count)
+                verdict = self.pipeline.verify(action, recheck_count, stricter=flagged, run_id=run_id)
+                self._apply_watchlist(verdict, action, flagged)
+                if verdict.outcome == Outcome.BLOCK_AND_REPORT:
+                    self._report_incident(run_id, case, action, verdict)
                 result.verdicts.append(verdict)
                 result.total_cost_usd += verdict.cost_usd
-                self.audit.append(run_id, "verdict", {"outcome": verdict.outcome, "reasons": verdict.reasons, "threat": verdict.threat.model_dump(), "confidence": verdict.evidence.action_confidence if verdict.evidence else None})
+                self.audit.append(run_id, "verdict", {
+                    "outcome": verdict.outcome, "reasons": verdict.reasons, "threat": verdict.threat.model_dump(),
+                    "confidence": verdict.evidence.action_confidence if verdict.evidence else None,
+                    "memory": verdict.memory.model_dump() if verdict.memory else None,
+                })
                 if verdict.outcome != Outcome.RECHECK:
                     break
                 recheck_count += 1
@@ -100,6 +257,7 @@ class AgentVerifyService:
                 result.proposals.append(action)
                 self.audit.append(run_id, "rechecked", {"feedback": verdict.feedback, "new_action": action.model_dump(exclude={"document_text"})})
             result.final_outcome = verdict.outcome
+            self._remember(action, verdict)
             if verdict.outcome == Outcome.APPROVE:
                 result.tool_result = execute(action)
                 result.executed = True
@@ -111,22 +269,22 @@ class AgentVerifyService:
         return result
 
 
-def build_service(settings: Settings | None = None, replay_mode: str | None = None) -> AgentVerifyService:
+def build_service(settings: Settings | None = None, replay_mode: str | None = None, memory: bool = True) -> AgentVerifyService:
     settings = settings or get_settings()
     mode = replay_mode or settings.replay_mode
     can_call = bool(settings.openai_api_key)
+    replay = settings.data_dir / "replay"
     world = WorldData.load(settings)
-    decisions = DecisionsClient(
-        settings.openai_api_key,
-        ReplayStore(settings.data_dir / "replay" / "decisions.json", mode, can_call),
-        settings.decisions_model,
-    )
+    engine = make_engine(settings.db_url)
+    decisions = DecisionsClient(settings.openai_api_key, ReplayStore(replay / "decisions.json", mode, can_call), settings.decisions_model)
     backend = OpenAIDecisionsBackend(decisions, world, settings.as_of.isoformat())
-    pipeline = VerifyPipeline(PolicyEngine(world=world, as_of=settings.as_of), backend)
+    wiki = None
+    if memory:
+        embedder = Embedder(settings.openai_api_key, ReplayStore(replay / "embeddings.json", mode, can_call))
+        wiki = VerificationWiki(engine, embedder, settings.chroma_dir)
+    pipeline = VerifyPipeline(PolicyEngine(world=world, as_of=settings.as_of), backend, wiki=wiki, world=world, as_of=settings.as_of)
     agents: dict[str, TaskAgent] = {
         "scripted": ScriptedAgent(),
-        "live": LiveAgent(
-            settings.openai_api_key, ReplayStore(settings.data_dir / "replay" / "agent.json", mode, can_call), world, settings.agent_model
-        ),
+        "live": LiveAgent(settings.openai_api_key, ReplayStore(replay / "agent.json", mode, can_call), world, settings.agent_model),
     }
-    return AgentVerifyService(pipeline, AuditLog(make_engine(settings.db_url)), agents)
+    return AgentVerifyService(pipeline, AuditLog(engine), agents, IncidentStore(engine))

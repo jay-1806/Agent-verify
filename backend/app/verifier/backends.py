@@ -16,7 +16,7 @@ class VerifierBackend(ABC):
     name: str
 
     @abstractmethod
-    def check(self, action: ProposedAction) -> EvidenceResult: ...
+    def check(self, action: ProposedAction, lite: bool = False) -> EvidenceResult: ...
 
 
 class OpenAIDecisionsBackend(VerifierBackend):
@@ -27,9 +27,9 @@ class OpenAIDecisionsBackend(VerifierBackend):
         self.world = world
         self.as_of = as_of
 
-    def check(self, action: ProposedAction) -> EvidenceResult:
-        evidence = build_evidence(action, self.world, self.as_of)
-        questions, claims = build_questions(action)
+    def check(self, action: ProposedAction, lite: bool = False) -> EvidenceResult:
+        evidence = build_evidence(action, self.world, self.as_of, lite)
+        questions, claims = build_questions(action, lite)
         result = self.client.decide(build_input(evidence), questions)
 
         checks = [
@@ -60,5 +60,5 @@ class JevBackend(VerifierBackend):
 
     name = "typesafe-jev"
 
-    def check(self, action: ProposedAction) -> EvidenceResult:
+    def check(self, action: ProposedAction, lite: bool = False) -> EvidenceResult:
         raise BackendUnavailable("TypeSafe Jev is not configured (no API key). Use the OpenAI Decisions backend.")

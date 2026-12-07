@@ -109,6 +109,27 @@ class EvidenceResult(BaseModel):
     replayed: bool = False
 
 
+class MemoryInfo(BaseModel):
+    mode: str  # "miss" | "fast_block" | "lite_check" | "precedent_only"
+    card_id: str | None = None
+    similarity: float | None = None
+    summary: str | None = None
+    incident_id: int | None = None
+    saved_tokens: int = 0
+    saved_ms: float = 0.0
+    saved_usd: float = 0.0
+
+
+class Precedent(BaseModel):
+    card_id: str
+    summary: str
+    verdict: str
+    decided_by: str
+    decided_at: str
+    similarity: float
+    reason: str
+
+
 class Verdict(BaseModel):
     id: str
     action_id: str
@@ -119,6 +140,10 @@ class Verdict(BaseModel):
     evidence: EvidenceResult | None = None
     recheck_count: int = 0
     feedback: str | None = None  # what the agent should fix when outcome is RECHECK
+    memory: MemoryInfo | None = None
+    precedent: Precedent | None = None
+    incident_id: int | None = None
+    watchlist_note: str | None = None
     latency_ms: float = 0.0
     cost_usd: float = 0.0
 

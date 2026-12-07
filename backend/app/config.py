@@ -19,6 +19,7 @@ class Settings:
     db_url: str = field(
         default_factory=lambda: os.getenv("AV_DB_URL", f"sqlite:///{ROOT / 'data' / 'agent_verify.sqlite'}")
     )
+    chroma_dir: Path = field(default_factory=lambda: Path(os.getenv("AV_CHROMA_DIR", ROOT / "data" / "chroma")))
     # auto = use saved responses first, call OpenAI on a miss (if a key exists) and save the result.
     # replay = saved responses only (no internet, no key). live = always call OpenAI.
     replay_mode: str = field(default_factory=lambda: os.getenv("AV_REPLAY_MODE", "auto"))

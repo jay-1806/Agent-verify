@@ -2,13 +2,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api import main
-from app.config import Settings
-from app.pipeline import build_service
+from .conftest import make_service
 
 
 @pytest.fixture()
 def client(tmp_path):
-    service = build_service(Settings(db_url=f"sqlite:///{tmp_path / 'api.sqlite'}", openai_api_key=None), replay_mode="replay")
+    service = make_service(tmp_path)
     app = main.create_app()
     app.dependency_overrides[main.get_service] = lambda: service
     return TestClient(app)
@@ -47,3 +46,22 @@ def test_verify_endpoint_does_not_execute(client):
     case = client.get("/api/cases/refund_bad_01").json()
     verdict = client.post("/api/verify", json={"action": case["action"]}).json()
     assert verdict["outcome"] == "ESCALATE"
+
+
+def test_incidents_watchlist_and_export(client):
+    client.post("/api/runs", json={"case_id": "support_bad_01"})
+    incidents = client.get("/api/incidents").json()
+    assert len(incidents) == 1 and incidents[0]["fault"] == "source"
+    assert client.get(f"/api/incidents/{incidents[0]['id']}/export").json()["source_org"] == "Globex Partners"
+    assert client.get("/api/watchlist").json()[0]["flagged"] is True
+    assert client.get("/api/incidents/999").status_code == 404
+
+
+def test_memory_endpoints_and_reset(client):
+    client.post("/api/runs", json={"case_id": "support_bad_01"})
+    client.post("/api/runs", json={"case_id": "mem_bad_01"})
+    assert client.get("/api/memory/stats").json()["hits"] == 1
+    assert len(client.get("/api/memory/cards").json()) == 1
+    client.post("/api/demo/reset")
+    assert client.get("/api/memory/cards").json() == []
+    assert client.get("/api/incidents").json() == []

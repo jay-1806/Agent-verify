@@ -28,6 +28,8 @@ def make_engine(url: str):
     if url in ("sqlite://", "sqlite:///:memory:"):
         kwargs["poolclass"] = StaticPool
     engine = create_engine(url, **kwargs)
+    from .. import tables  # noqa: F401  (registers every table before they are created)
+
     SQLModel.metadata.create_all(engine)
     return engine
 

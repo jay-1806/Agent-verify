@@ -30,8 +30,8 @@ Source plan: `PLAN.md` in the context store (`agent-verify/PLAN.md`). Tick items
 - [x] Tests (recorded API responses)
 
 ## Day 3 - Block & Report, memory, dashboard core
-- [ ] Incidents + flagged-source watchlist
-- [ ] Verification Wiki memory (ChromaDB + embeddings)
+- [x] Incidents + flagged-source watchlist (backend + API)
+- [x] Verification Wiki memory (ChromaDB + embeddings)
 - [ ] Dashboard core pages (React + Vite + TS + Tailwind)
 
 ## Day 4 - Compare, review, eval, CI

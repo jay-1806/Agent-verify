@@ -49,7 +49,8 @@ class DecisionsClient:
             answers=answers,
             input_tokens=tokens,
             cost_usd=tokens * PRICE_PER_M_INPUT_TOKENS / 1_000_000,
-            latency_ms=(time.perf_counter() - started) * 1000,
+            # A saved response reports the latency of the original call, so offline numbers stay realistic.
+            latency_ms=raw.get("latency_ms") or (time.perf_counter() - started) * 1000,
             replayed=replayed,
             refused=[a.get("name", "?") for a in raw.get("answers", []) if a.get("type") == "refusal"],
         )
@@ -57,6 +58,7 @@ class DecisionsClient:
     def _call(self, payload: dict) -> dict:
         if not self.api_key:
             raise RuntimeError("OPENAI_API_KEY is not set")
+        started = time.perf_counter()
         response = httpx.post(
             URL,
             json=payload,
@@ -65,4 +67,8 @@ class DecisionsClient:
         )
         response.raise_for_status()
         body = response.json()
-        return {"answers": body.get("answers", []), "usage": body.get("usage", {})}
+        return {
+            "answers": body.get("answers", []),
+            "usage": body.get("usage", {}),
+            "latency_ms": round((time.perf_counter() - started) * 1000, 1),
+        }
