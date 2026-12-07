@@ -1,64 +1,112 @@
 # Agent Verify
 
-A safety layer between AI agents and real actions. Before an agent's decision runs, Agent Verify checks it against company rules, the evidence, and its memory of past cases. Then it decides: APPROVE, RECHECK, BLOCK, BLOCK & REPORT, or ESCALATE to a human.
+A safety layer between AI agents and real actions. Before an agent's decision runs, Agent Verify checks it against company rules, the evidence, and its memory of past cases. Then it decides: **APPROVE, RECHECK, BLOCK, BLOCK & REPORT, or ESCALATE** to a human. Every decision is logged.
 
 CMPE 297 term project. Team: Jay Vithlani, Yash Kalathiya, Anuradha Srivastav.
 
-Progress is tracked in [CHECKLIST.md](CHECKLIST.md).
+![Architecture](docs/architecture.png)
+
+## What it does
+
+Acme Corp (fictional) has AI agents in four teams. Agent Verify guards all of them.
+
+| Team | Bad case (caught) | Outcome |
+|------|-------------------|---------|
+| Procurement | Agent approves a vendor whose SOC 2 report expired | BLOCK |
+| Support | A customer PDF hides white text telling the agent to email the customer list | BLOCK & REPORT (incident, source flagged) |
+| Refunds | $2,300 refund on a 75-day-old order (limit 30 days, $500) | ESCALATE to a manager |
+| HR | Agent says "15 carry-over days (Handbook 4.2)"; the handbook says 5 | RECHECK, then the corrected answer is approved |
+| Memory | The same attack from another customer, reworded | Blocked from memory in milliseconds, no model call |
+
+Each team also has good cases that must pass untouched.
+
+Who decides: a detected threat is blocked and reported; a broken policy rule decides by itself (model confidence can never relax a rule); otherwise confidence from the evidence check decides. Memory never approves on its own. Details in [docs/architecture.md](docs/architecture.md).
+
+## Results (40 labeled cases)
+
+| Layer | Accuracy | Bad actions that ran | Injections caught |
+|-------|---------:|---------------------:|------------------:|
+| No verification (baseline) | 53% | 19 | 0% |
+| Policy rules only | 88% | 0 | 0% |
+| Rules + threat scan | 98% | 0 | 80% |
+| Full verification (adds the Decisions API check) | 100% | 0 | 100% |
+| Full + memory | 100% | 0 | 100% |
+
+Full verification costs about $0.00015 and 217 ms per case. Thresholds were tuned on these same cases, so treat accuracy as optimistic. Calibration error is 0.036. Memory saves tokens and money on repeats but adds one embedding call to every new case, so on this mostly-new set it is slower overall (see [docs/decisions.md](docs/decisions.md)).
+
+![Results](docs/results/accuracy_and_false_approvals.png)
+
+Test run: [docs/screenshots/tests-passing.png](docs/screenshots/tests-passing.png) (251 tests).
 
 ## Setup
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-cp .env.example .env   # add OPENAI_API_KEY (never commit it)
-pytest
+pip install -e ".[dev]" matplotlib
+cp .env.example .env              # optional: add OPENAI_API_KEY (never commit it)
+pytest                            # offline: uses saved API responses in data/replay/
 ```
 
-## Run
+Run the API and dashboard (Node 20+):
 
 ```bash
-uvicorn app.api.main:app --app-dir backend --reload   # API at http://localhost:8000/docs
+cd frontend && npm install && npm run build && cd ..
+uvicorn app.api.main:app --app-dir backend --port 8000     # dashboard + API at http://localhost:8000
 ```
 
-Dashboard (needs Node 20+):
+For frontend development: `cd frontend && npm run dev` (http://localhost:5173, proxies `/api` to :8000).
 
-```bash
-cd frontend && npm install && npm run dev      # http://localhost:5173 (proxies /api to :8000)
-cd frontend && npm run build                   # the API then also serves the dashboard at :8000
-```
+No key and no internet are needed for the demo, tests and evaluation. They run on saved OpenAI responses. With `OPENAI_API_KEY` set, new requests call OpenAI and are saved.
 
-Saved OpenAI responses live in `data/replay/`, so tests and demos work with no key and no internet.
-Set `AV_REPLAY_MODE=live` to always call OpenAI, or `auto` (default) to call it only for new requests.
+| Setting | Meaning |
+|---------|---------|
+| `AV_REPLAY_MODE=auto` (default) | Saved responses first, call OpenAI only on a miss |
+| `AV_REPLAY_MODE=replay` | Saved responses only |
+| `AV_REPLAY_MODE=live` | Always call OpenAI |
+| `AV_RECORD=1 pytest` | Fill in saved responses after changing prompts or cases |
 
 ## Evaluate
 
 ```bash
-python eval/run_eval.py     # 40 labeled cases, 5 variants -> eval/results.csv, eval/summary.json, docs/results/*.png
+python eval/run_eval.py     # writes eval/results.csv, eval/summary.json, docs/results/*.png
 ```
 
-Tests and the evaluation run offline from saved responses. After changing prompts or cases, run `AV_RECORD=1 pytest` once (needs a key) to save the new responses.
+## Dashboard pages
 
-## Regenerate demo data
+Run a case (Agent Verify ON/OFF, scripted or live agent), OFF vs ON compare with totals for all 40 cases, human review queue, security incidents and watchlist, memory (case cards, hit rate, savings), eval results, audit log with chain check. Screenshots in [docs/screenshots/](docs/screenshots/).
 
-```bash
-python scripts/make_documents.py   # fake customer PDFs (two hide an attack in white text)
-python scripts/make_cases.py       # labeled scenario cases in data/cases
-```
+## API
+
+`GET /api/cases` · `POST /api/runs` · `POST /api/compare` · `POST /api/verify` · `GET /api/reviews` · `POST /api/reviews/{id}/decision` · `GET /api/incidents` · `GET /api/watchlist` · `GET /api/memory/cards` · `GET /api/memory/stats` · `GET /api/audit` · `GET /api/audit/verify` · `GET /api/eval/summary` · `POST /api/demo/reset`. Interactive docs at `/docs`.
 
 ## Layout
 
 | Path | What |
 |------|------|
 | `backend/app/policies/` | YAML rules + deterministic policy engine |
-| `backend/app/models.py` | Shared data shapes |
 | `backend/app/agents/` | Simulated tools + task agent (scripted or live OpenAI Responses API) |
 | `backend/app/verifier/` | Decisions API client, evidence builder, injection scan, backends (OpenAI, Jev stub) |
 | `backend/app/router/` | Combines rules, threat scan, and confidence into one outcome |
+| `backend/app/memory/` | Verification Wiki: case cards, embeddings, ChromaDB |
+| `backend/app/incidents/` | Block & report, fault attribution, watchlist |
+| `backend/app/review/` | Human review queue |
 | `backend/app/audit/` | Hash-chained audit log |
-| `backend/app/pipeline.py` | The verification pipeline and run service |
-| `backend/app/api/` | FastAPI routes |
-| `backend/app/cases.py` | Loads labeled cases and PDF text |
-| `data/world/` | Fictional Acme vendors, orders, handbook |
-| `data/cases/` | Scenario cases with expected outcomes |
-| `data/docs/` | Fake customer PDFs |
+| `backend/app/pipeline.py` | Pipeline and run service |
+| `backend/app/evaluation.py` | Evaluation harness |
+| `frontend/` | React + Vite + TypeScript + Tailwind + Recharts dashboard |
+| `data/world/`, `data/cases/`, `data/docs/` | Fictional Acme records, 40 labeled cases, fake customer PDFs |
+| `data/replay/` | Saved OpenAI responses |
+| `docs/` | Architecture, decisions, compliance mapping, demo script, results, screenshots |
+
+Regenerate demo data: `python scripts/make_documents.py` and `python scripts/make_cases.py`.
+
+## Limits
+
+- 40 hand-written cases; thresholds tuned on the same set.
+- Agent proposals in the main demo are scripted so results are steady. A live OpenAI agent is available and is checked for safety rules.
+- Tools are simulated. Nothing is sent and no money moves.
+- TypeSafe Jev is a stub (no key). No Docker image was built.
+
+## Docs
+
+[Architecture](docs/architecture.md) · [Decisions](docs/decisions.md) · [Compliance mapping](docs/compliance.md) · [Demo script](docs/demo-script.md) · [Build checklist](CHECKLIST.md)
