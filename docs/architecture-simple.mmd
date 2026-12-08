@@ -1,0 +1,16 @@
+flowchart TB
+  A[Your agent] -->|"asks first · MCP, Python or REST"| V
+
+  subgraph V[Agent Verify]
+    direction LR
+    M[Memory] --> R[Rules] --> H[Hidden text] --> E[Evidence]
+  end
+
+  V --> G[Go ahead]
+  V --> W[Wait for a person]
+  V --> S[Stop]
+
+  G --> L[Audit log]
+  W --> L
+  S --> L
+  L --> D[Overview · Activity · Approvals · Incidents]
