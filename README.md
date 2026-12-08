@@ -2,6 +2,7 @@
 
 A control layer between AI agents and the real actions they can take. Before an agent pays an invoice, grants access, exports data, issues a refund or sends an email, it asks Agent Verify. Agent Verify checks the action against company policy, the company's records, the document the agent read, and its memory of past cases, then answers: **approve, send back, wait for a person, block, or block and report.** Every decision is logged and tamper-evident.
 
+Watch demo here: https://youtu.be/7nqSvtRW4jI
 ![Architecture](docs/architecture.png)
 
 ## What it does
