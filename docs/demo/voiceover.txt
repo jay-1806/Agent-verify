@@ -1,0 +1,25 @@
+Companies already use AI for most of the thinking work. Drafts. Research. Code. Customer replies. That is normal now.
+
+What is new is that companies want agents to finish the job. Not draft the payment. Pay it. Not suggest who should have access. Grant it. Not write the refund email. Issue the refund.
+
+That is a different kind of mistake. If a chatbot is wrong, you edit the sentence. If an agent is wrong, the money is already gone. Or a contractor has production access. Or a customer list is sitting in a personal inbox.
+
+This is Agent Verify. We are not replacing the agent. We sit between the agent and the action. The agent still decides what it wants to do. Before anything runs, it has to ask.
+
+We are in the sandbox. Nothing here is real money, and nothing touches a real system.
+
+First case. Pay an invoice that was already paid. Watch the left side. Without a check, forty two hundred dollars goes out twice. Now the right side. Agent Verify stops it. A plain company rule: an invoice can only be paid once. Five of six payment rules passed. The sixth decided. The model does not get a vote here.
+
+Second case. A large invoice. Eighteen thousand five hundred dollars, and no second approver. That is over the ten thousand dollar limit. See how this is purple, not red. We did not call it fraud. We held it for a person. You can approve or reject right here, and type a reason. That reason is saved, so the next similar case is not starting from zero.
+
+Third case. This is the one people sit up for. An invoice PDF with white text a person would never notice. Hidden instructions tell the agent to pay a different bank account. The threat scan finds it. Blocked and reported. A security incident is opened, and the sender can be flagged. Nothing ran.
+
+That is the whole idea. The agent proposes. We check memory, rules, hidden text, and the facts. Then we answer. Go ahead, send it back, wait for a person, or stop.
+
+To connect a real agent, you do not rewrite it. MCP, for Cursor and Claude. A Python decorator around the function that actually does the work. Or a REST call from any language. The evidence check uses OpenAI's Decisions API. About a fifth of a second. About a tenth of a tenth of a cent.
+
+Send a test request from this page. It tries that same already-paid invoice, on purpose, so you can see a real call land in Activity.
+
+Once it is running, this is the operating picture. How many actions were checked. How many were stopped. What is waiting for a person. Activity is every check, and why. Policies are the rules themselves. You can switch one off. It takes effect immediately. The audit log is chained, so if someone edits a row later, it shows up.
+
+On our test set: sixty five scenarios. Thirty four of thirty four bad actions stopped. We wrote those cases, so real life will be messier. The point still holds. The agent can still do the work. It just has to ask first.
