@@ -57,25 +57,30 @@ Full verification costs about $0.00015 and 208 ms per action. The scenarios were
 
 ![Results](docs/results/accuracy_and_false_approvals.png)
 
-## Setup
+## Run it on your laptop
+
+You need Python 3.12 and Node 20 or newer. From the repo:
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]" matplotlib
 cp .env.example .env              # optional: put OPENAI_API_KEY=... in it (never commit it)
 pytest                            # offline: uses saved API responses in data/replay/
-```
-
-Run it (Node 20+):
-
-```bash
 cd frontend && npm install && npm run build && cd ..
-uvicorn app.api.main:app --app-dir backend --port 8000     # app and API at http://localhost:8000
+uvicorn app.api.main:app --app-dir backend --port 8000
 ```
 
-For frontend development: `cd frontend && npm run dev` (http://localhost:5173, proxies `/api` to :8000).
+Then open http://localhost:8000. While you work on the dashboard you can run `cd frontend && npm run dev` instead; that serves http://localhost:5173 and forwards `/api` to port 8000.
 
-No key and no internet are needed to explore the sandbox, run the tests or the evaluation. They run on saved OpenAI responses. With `OPENAI_API_KEY` set, new requests (your own actions, new documents) call OpenAI and are saved. Without it, a check that cannot run sends the action to a person instead of failing. Set `AV_API_KEY` to require a key on `/api/v1/*`.
+You do not need a key or the internet to try the sandbox, the tests, or the evaluation. They reuse saved OpenAI responses. If you put an `OPENAI_API_KEY` in `.env`, new actions (your own wording, a new PDF) call OpenAI and the reply is saved. If a live call cannot run, the action is sent to a person instead of failing. Set `AV_API_KEY` if you want `/api/v1/*` to require a key.
+
+## Host it on Render (free)
+
+This repo includes a Dockerfile. In [Render](https://dashboard.render.com), click **New → Web Service**, pick this GitHub repo and the `main` branch, set the language to **Docker** and the instance to **Free**, and set the health check path to `/api/health`. You can add `OPENAI_API_KEY` as an environment variable; it is optional.
+
+The first visit after the service has been idle can take about a minute. On the free plan the machine sleeps after 15 minutes with no traffic, and anything it wrote to disk (the local database and case memory) is gone when it wakes up.
+
+A few environment variables change how the live model is used:
 
 | Setting | Meaning |
 |---------|---------|
@@ -113,7 +118,7 @@ python eval/run_eval.py     # writes eval/results.csv, eval/summary.json, docs/r
 - One shared API key, no users or roles yet.
 - 65 hand-written scenarios; thresholds tuned on the same set.
 - Tools are simulated: Agent Verify decides, it does not move money.
-- TypeSafe Jev is a stub (no key). No Docker image was built.
+- TypeSafe Jev is a stub (no key). There is a Dockerfile for Render and other Docker hosts.
 - The MCP server is tested with a real MCP client, not yet with the ChatGPT or Claude apps.
 
 ## Docs
