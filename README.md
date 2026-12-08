@@ -43,6 +43,12 @@ See [docs/integration.md](docs/integration.md) for setup, what "enforced" really
 
 ![Sandbox](docs/screenshots/payment-blocked.png)
 
+## Watch, present, write up
+
+- **3-minute video** of the live app (sandbox, Connect, Overview, Activity, Policies, Audit, Evaluation): [docs/demo/agent_verify_product_demo.mp4](docs/demo/agent_verify_product_demo.mp4). How it was recorded is in [docs/demo/README.md](docs/demo/README.md).
+- **Demo deck** (Jay / Yash / Anuradha): [docs/Agent-Verify-demo.pptx](docs/Agent-Verify-demo.pptx). What to say is in [docs/presentation-script.md](docs/presentation-script.md) and in the slide notes.
+- **Project report** (15 pages, Word): [docs/Agent-Verify-Project-Report.docx](docs/Agent-Verify-Project-Report.docx).
+
 ## Results (65 labeled scenarios)
 
 | Layer | Accuracy | Bad actions that ran | Injections caught |
@@ -110,7 +116,8 @@ python eval/run_eval.py     # writes eval/results.csv, eval/summary.json, docs/r
 | `frontend/` | React + Vite + TypeScript + Tailwind app |
 | `data/world/`, `data/cases/`, `data/docs/` | Sample company records, 65 labeled scenarios, sample PDFs |
 | `data/replay/` | Saved OpenAI responses |
-| `docs/` | Architecture, integration, decisions, compliance mapping, presentation script, results, screenshots |
+| `docs/` | Architecture, integration, decisions, compliance mapping, demo deck, speaker script, project report, results, screenshots |
+| `docs/demo/` | 3-minute product video, voiceover script, recorder |
 
 ## Limits
 
@@ -123,4 +130,4 @@ python eval/run_eval.py     # writes eval/results.csv, eval/summary.json, docs/r
 
 ## Docs
 
-[Architecture](docs/architecture.md) · [Integration](docs/integration.md) · [Decisions](docs/decisions.md) · [Compliance mapping](docs/compliance.md) · [Presentation script](docs/presentation-script.md) · [Build checklist](CHECKLIST.md)
+[Architecture](docs/architecture.md) · [Integration](docs/integration.md) · [Decisions](docs/decisions.md) · [Compliance mapping](docs/compliance.md) · [3-minute video](docs/demo/agent_verify_product_demo.mp4) · [Demo deck](docs/Agent-Verify-demo.pptx) · [Speaker script](docs/presentation-script.md) · [Project report](docs/Agent-Verify-Project-Report.docx) · [Build checklist](CHECKLIST.md)
